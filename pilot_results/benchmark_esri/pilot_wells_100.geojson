@@ -1,0 +1,1605 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.4344866,
+          30.1481787
+        ]
+      },
+      "properties": {
+        "pilot_idx": 1,
+        "cluster": "basra",
+        "osm_id": 9376625257,
+        "truth_polygon": "way/1566735945"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.4510197,
+          30.151105
+        ]
+      },
+      "properties": {
+        "pilot_idx": 2,
+        "cluster": "basra",
+        "osm_id": 9376625255,
+        "truth_polygon": "way/1566735967"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.4554995,
+          30.1534196
+        ]
+      },
+      "properties": {
+        "pilot_idx": 3,
+        "cluster": "basra",
+        "osm_id": 9376625254,
+        "truth_polygon": "way/1566735968"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.4604174,
+          30.151684
+        ]
+      },
+      "properties": {
+        "pilot_idx": 4,
+        "cluster": "basra",
+        "osm_id": 9376625253,
+        "truth_polygon": "way/1566735969"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.4203033,
+          30.1600175
+        ]
+      },
+      "properties": {
+        "pilot_idx": 5,
+        "cluster": "basra",
+        "osm_id": 9376625264,
+        "truth_polygon": "way/1566735940"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.3688011,
+          30.1659872
+        ]
+      },
+      "properties": {
+        "pilot_idx": 6,
+        "cluster": "basra",
+        "osm_id": 9380212689,
+        "truth_polygon": "way/1527260531"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.3949641,
+          30.1900437
+        ]
+      },
+      "properties": {
+        "pilot_idx": 7,
+        "cluster": "basra",
+        "osm_id": 14100814450,
+        "truth_polygon": "way/1550324796"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.4203315,
+          30.1873831
+        ]
+      },
+      "properties": {
+        "pilot_idx": 8,
+        "cluster": "basra",
+        "osm_id": 13014928064,
+        "truth_polygon": "way/1550326585"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.4096949,
+          30.1970868
+        ]
+      },
+      "properties": {
+        "pilot_idx": 9,
+        "cluster": "basra",
+        "osm_id": 9373839365,
+        "truth_polygon": "way/1550324805"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.3997895,
+          30.2092993
+        ]
+      },
+      "properties": {
+        "pilot_idx": 10,
+        "cluster": "basra",
+        "osm_id": 13014928033,
+        "truth_polygon": "way/1566735916"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.389551,
+          30.2376028
+        ]
+      },
+      "properties": {
+        "pilot_idx": 11,
+        "cluster": "basra",
+        "osm_id": 6910688716,
+        "truth_polygon": "way/1550304963"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.3940964,
+          30.2431376
+        ]
+      },
+      "properties": {
+        "pilot_idx": 12,
+        "cluster": "basra",
+        "osm_id": 6910688711,
+        "truth_polygon": "way/1550328863"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.3962537,
+          30.2372385
+        ]
+      },
+      "properties": {
+        "pilot_idx": 13,
+        "cluster": "basra",
+        "osm_id": 6910688717,
+        "truth_polygon": "way/1550328861"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.3964597,
+          30.2392568
+        ]
+      },
+      "properties": {
+        "pilot_idx": 14,
+        "cluster": "basra",
+        "osm_id": 13014928045,
+        "truth_polygon": "way/1550328862"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.3900628,
+          30.2452512
+        ]
+      },
+      "properties": {
+        "pilot_idx": 15,
+        "cluster": "basra",
+        "osm_id": 6910688710,
+        "truth_polygon": "way/1566580634"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.3753117,
+          30.2644164
+        ]
+      },
+      "properties": {
+        "pilot_idx": 16,
+        "cluster": "basra",
+        "osm_id": 14101614286,
+        "truth_polygon": "way/1566740995"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.3922343,
+          30.2581367
+        ]
+      },
+      "properties": {
+        "pilot_idx": 17,
+        "cluster": "basra",
+        "osm_id": 14267054758,
+        "truth_polygon": "way/1566740983"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.3685003,
+          30.2749312
+        ]
+      },
+      "properties": {
+        "pilot_idx": 18,
+        "cluster": "basra",
+        "osm_id": 14265292449,
+        "truth_polygon": "way/1566580629"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.385559,
+          30.2739696
+        ]
+      },
+      "properties": {
+        "pilot_idx": 19,
+        "cluster": "basra",
+        "osm_id": 6910688701,
+        "truth_polygon": "way/1566580626"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.3877438,
+          30.2662754
+        ]
+      },
+      "properties": {
+        "pilot_idx": 20,
+        "cluster": "basra",
+        "osm_id": 14101614254,
+        "truth_polygon": "way/1550409088"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.364301,
+          30.3226185
+        ]
+      },
+      "properties": {
+        "pilot_idx": 21,
+        "cluster": "basra",
+        "osm_id": 6910761834,
+        "truth_polygon": "way/1566740967"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.3691192,
+          30.3153833
+        ]
+      },
+      "properties": {
+        "pilot_idx": 22,
+        "cluster": "basra",
+        "osm_id": 6910761831,
+        "truth_polygon": "way/1550409106"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.3695502,
+          30.3222613
+        ]
+      },
+      "properties": {
+        "pilot_idx": 23,
+        "cluster": "basra",
+        "osm_id": 13930747962,
+        "truth_polygon": "way/1550409107"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.3559996,
+          30.3273857
+        ]
+      },
+      "properties": {
+        "pilot_idx": 24,
+        "cluster": "basra",
+        "osm_id": 6910761836,
+        "truth_polygon": "way/1550409113"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.3509703,
+          30.3353194
+        ]
+      },
+      "properties": {
+        "pilot_idx": 25,
+        "cluster": "basra",
+        "osm_id": 6910761846,
+        "truth_polygon": "way/1566740964"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.366253,
+          30.3368028
+        ]
+      },
+      "properties": {
+        "pilot_idx": 26,
+        "cluster": "basra",
+        "osm_id": 6910761840,
+        "truth_polygon": "way/1550409117"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.3500119,
+          30.3455539
+        ]
+      },
+      "properties": {
+        "pilot_idx": 27,
+        "cluster": "basra",
+        "osm_id": 13014928012,
+        "truth_polygon": "way/1536952617"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.3507432,
+          30.369888
+        ]
+      },
+      "properties": {
+        "pilot_idx": 28,
+        "cluster": "basra",
+        "osm_id": 6910761877,
+        "truth_polygon": "way/1550409130"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.3691901,
+          30.3694935
+        ]
+      },
+      "properties": {
+        "pilot_idx": 29,
+        "cluster": "basra",
+        "osm_id": 13014928019,
+        "truth_polygon": "way/1566740948"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.4417108,
+          30.3729952
+        ]
+      },
+      "properties": {
+        "pilot_idx": 30,
+        "cluster": "basra",
+        "osm_id": 14000920441,
+        "truth_polygon": "way/1536949835"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.4405098,
+          30.3772543
+        ]
+      },
+      "properties": {
+        "pilot_idx": 31,
+        "cluster": "basra",
+        "osm_id": 14267054581,
+        "truth_polygon": "way/1566740956"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.4542887,
+          30.3881836
+        ]
+      },
+      "properties": {
+        "pilot_idx": 32,
+        "cluster": "basra",
+        "osm_id": 14000920462,
+        "truth_polygon": "way/1536949838"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.4354798,
+          30.420582
+        ]
+      },
+      "properties": {
+        "pilot_idx": 33,
+        "cluster": "basra",
+        "osm_id": 13088946431,
+        "truth_polygon": "way/1536951232"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.3324832,
+          30.4441844
+        ]
+      },
+      "properties": {
+        "pilot_idx": 34,
+        "cluster": "basra",
+        "osm_id": 8873083101,
+        "truth_polygon": "relation/21083067"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.3177213,
+          30.4533832
+        ]
+      },
+      "properties": {
+        "pilot_idx": 35,
+        "cluster": "basra",
+        "osm_id": 8873083563,
+        "truth_polygon": "way/1536951244"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.6042169,
+          30.4568388
+        ]
+      },
+      "properties": {
+        "pilot_idx": 36,
+        "cluster": "basra",
+        "osm_id": 13100487321,
+        "truth_polygon": "way/1432591899"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.6160055,
+          30.4946154
+        ]
+      },
+      "properties": {
+        "pilot_idx": 37,
+        "cluster": "basra",
+        "osm_id": 13106570975,
+        "truth_polygon": "way/1526524804"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.5723211,
+          30.517337
+        ]
+      },
+      "properties": {
+        "pilot_idx": 38,
+        "cluster": "basra",
+        "osm_id": 14101689979,
+        "truth_polygon": "way/1550415672"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.5723633,
+          30.51962
+        ]
+      },
+      "properties": {
+        "pilot_idx": 39,
+        "cluster": "basra",
+        "osm_id": 13100487374,
+        "truth_polygon": "way/1550415671"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.5594183,
+          30.5252098
+        ]
+      },
+      "properties": {
+        "pilot_idx": 40,
+        "cluster": "basra",
+        "osm_id": 13074203821,
+        "truth_polygon": "way/1550415676"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.5867111,
+          30.5273952
+        ]
+      },
+      "properties": {
+        "pilot_idx": 41,
+        "cluster": "basra",
+        "osm_id": 13100487382,
+        "truth_polygon": "way/1579531762"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.3121717,
+          30.5406137
+        ]
+      },
+      "properties": {
+        "pilot_idx": 42,
+        "cluster": "basra",
+        "osm_id": 13045385602,
+        "truth_polygon": "way/1527205601"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.3188679,
+          30.5390474
+        ]
+      },
+      "properties": {
+        "pilot_idx": 43,
+        "cluster": "basra",
+        "osm_id": 13045317100,
+        "truth_polygon": "way/1527205602"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.6093425,
+          30.5422012
+        ]
+      },
+      "properties": {
+        "pilot_idx": 44,
+        "cluster": "basra",
+        "osm_id": 14101671611,
+        "truth_polygon": "way/1550413092"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.6343576,
+          30.5432878
+        ]
+      },
+      "properties": {
+        "pilot_idx": 45,
+        "cluster": "basra",
+        "osm_id": 14101671623,
+        "truth_polygon": "way/1550413094"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.5653597,
+          30.5731122
+        ]
+      },
+      "properties": {
+        "pilot_idx": 46,
+        "cluster": "basra",
+        "osm_id": 13119110289,
+        "truth_polygon": "way/1550413107"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.5738615,
+          30.581107
+        ]
+      },
+      "properties": {
+        "pilot_idx": 47,
+        "cluster": "basra",
+        "osm_id": 13084971790,
+        "truth_polygon": "way/1550413114"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.5461972,
+          30.5903832
+        ]
+      },
+      "properties": {
+        "pilot_idx": 48,
+        "cluster": "basra",
+        "osm_id": 13119110294,
+        "truth_polygon": "way/1550415651"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.3417715,
+          30.6301973
+        ]
+      },
+      "properties": {
+        "pilot_idx": 49,
+        "cluster": "basra",
+        "osm_id": 13014262325,
+        "truth_polygon": "way/1527193101"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.3301744,
+          30.6372305
+        ]
+      },
+      "properties": {
+        "pilot_idx": 50,
+        "cluster": "basra",
+        "osm_id": 13014224883,
+        "truth_polygon": "way/1416162961"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          44.2076542,
+          35.4918204
+        ]
+      },
+      "properties": {
+        "pilot_idx": 1,
+        "cluster": "kirkuk",
+        "osm_id": 11001998980,
+        "truth_polygon": "way/1533361218"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          44.1306001,
+          35.5028809
+        ]
+      },
+      "properties": {
+        "pilot_idx": 2,
+        "cluster": "kirkuk",
+        "osm_id": 6880497801,
+        "truth_polygon": "way/1433327973"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          44.106223,
+          35.510814
+        ]
+      },
+      "properties": {
+        "pilot_idx": 3,
+        "cluster": "kirkuk",
+        "osm_id": 6880466727,
+        "truth_polygon": "way/1433327971"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          44.1780174,
+          35.506888
+        ]
+      },
+      "properties": {
+        "pilot_idx": 4,
+        "cluster": "kirkuk",
+        "osm_id": 11002005915,
+        "truth_polygon": "way/1533361221"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          44.118835,
+          35.5321335
+        ]
+      },
+      "properties": {
+        "pilot_idx": 5,
+        "cluster": "kirkuk",
+        "osm_id": 6880486495,
+        "truth_polygon": "way/1433327957"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          44.1254979,
+          35.5278954
+        ]
+      },
+      "properties": {
+        "pilot_idx": 6,
+        "cluster": "kirkuk",
+        "osm_id": 6880489349,
+        "truth_polygon": "way/1433327958"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          44.0612028,
+          35.5854336
+        ]
+      },
+      "properties": {
+        "pilot_idx": 7,
+        "cluster": "kirkuk",
+        "osm_id": 4560179940,
+        "truth_polygon": "way/460345954"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          44.0681047,
+          35.5891755
+        ]
+      },
+      "properties": {
+        "pilot_idx": 8,
+        "cluster": "kirkuk",
+        "osm_id": 4560179922,
+        "truth_polygon": "way/460345953"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          44.0738214,
+          35.5873188
+        ]
+      },
+      "properties": {
+        "pilot_idx": 9,
+        "cluster": "kirkuk",
+        "osm_id": 4560179923,
+        "truth_polygon": "way/460345952"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          44.0743966,
+          35.5945187
+        ]
+      },
+      "properties": {
+        "pilot_idx": 10,
+        "cluster": "kirkuk",
+        "osm_id": 4560179927,
+        "truth_polygon": "way/460345957"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          44.0187456,
+          35.603121
+        ]
+      },
+      "properties": {
+        "pilot_idx": 11,
+        "cluster": "kirkuk",
+        "osm_id": 4560180056,
+        "truth_polygon": "way/460345987"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          44.026641,
+          35.6036453
+        ]
+      },
+      "properties": {
+        "pilot_idx": 12,
+        "cluster": "kirkuk",
+        "osm_id": 4560180057,
+        "truth_polygon": "way/460345989"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          44.0448021,
+          35.6138336
+        ]
+      },
+      "properties": {
+        "pilot_idx": 13,
+        "cluster": "kirkuk",
+        "osm_id": 4560180007,
+        "truth_polygon": "way/460345974"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          44.0008111,
+          35.6214562
+        ]
+      },
+      "properties": {
+        "pilot_idx": 14,
+        "cluster": "kirkuk",
+        "osm_id": 4560180142,
+        "truth_polygon": "way/460341979"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          44.0232423,
+          35.6214704
+        ]
+      },
+      "properties": {
+        "pilot_idx": 15,
+        "cluster": "kirkuk",
+        "osm_id": 4560180082,
+        "truth_polygon": "way/460345948"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          44.0232423,
+          35.6340504
+        ]
+      },
+      "properties": {
+        "pilot_idx": 16,
+        "cluster": "kirkuk",
+        "osm_id": 4560180135,
+        "truth_polygon": "way/460346002"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          44.030458,
+          35.6257631
+        ]
+      },
+      "properties": {
+        "pilot_idx": 17,
+        "cluster": "kirkuk",
+        "osm_id": 4560180098,
+        "truth_polygon": "way/460345947"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          43.9693303,
+          35.6386792
+        ]
+      },
+      "properties": {
+        "pilot_idx": 18,
+        "cluster": "kirkuk",
+        "osm_id": 6880497287,
+        "truth_polygon": "way/1433325156"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          43.9490799,
+          35.6547394
+        ]
+      },
+      "properties": {
+        "pilot_idx": 19,
+        "cluster": "kirkuk",
+        "osm_id": 4558712751,
+        "truth_polygon": "way/460197424"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          43.9098725,
+          35.6556247
+        ]
+      },
+      "properties": {
+        "pilot_idx": 20,
+        "cluster": "kirkuk",
+        "osm_id": 4558712633,
+        "truth_polygon": "way/460197405"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          43.9115464,
+          35.6647155
+        ]
+      },
+      "properties": {
+        "pilot_idx": 21,
+        "cluster": "kirkuk",
+        "osm_id": 4560180340,
+        "truth_polygon": "way/460346021"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          43.9360918,
+          35.6603237
+        ]
+      },
+      "properties": {
+        "pilot_idx": 22,
+        "cluster": "kirkuk",
+        "osm_id": 4560180293,
+        "truth_polygon": "way/460346016"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          43.945795,
+          35.6552812
+        ]
+      },
+      "properties": {
+        "pilot_idx": 23,
+        "cluster": "kirkuk",
+        "osm_id": 4558712737,
+        "truth_polygon": "way/460197421"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          43.958463,
+          35.6608702
+        ]
+      },
+      "properties": {
+        "pilot_idx": 24,
+        "cluster": "kirkuk",
+        "osm_id": 4558712689,
+        "truth_polygon": "way/460197413"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          43.8823736,
+          35.6687709
+        ]
+      },
+      "properties": {
+        "pilot_idx": 25,
+        "cluster": "kirkuk",
+        "osm_id": 4558712208,
+        "truth_polygon": "way/460197372"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          43.8867969,
+          35.6677272
+        ]
+      },
+      "properties": {
+        "pilot_idx": 26,
+        "cluster": "kirkuk",
+        "osm_id": 4558712217,
+        "truth_polygon": "way/460197375"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          43.9917513,
+          35.665103
+        ]
+      },
+      "properties": {
+        "pilot_idx": 27,
+        "cluster": "kirkuk",
+        "osm_id": 13173392419,
+        "truth_polygon": "way/1433322407"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          43.9162246,
+          35.6848296
+        ]
+      },
+      "properties": {
+        "pilot_idx": 28,
+        "cluster": "kirkuk",
+        "osm_id": 4560075494,
+        "truth_polygon": "way/460334183"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          43.9206478,
+          35.6842616
+        ]
+      },
+      "properties": {
+        "pilot_idx": 29,
+        "cluster": "kirkuk",
+        "osm_id": 4560075493,
+        "truth_polygon": "way/460334185"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          43.9220094,
+          35.6752458
+        ]
+      },
+      "properties": {
+        "pilot_idx": 30,
+        "cluster": "kirkuk",
+        "osm_id": 4560075288,
+        "truth_polygon": "way/460334184"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          43.8439793,
+          35.6882286
+        ]
+      },
+      "properties": {
+        "pilot_idx": 31,
+        "cluster": "kirkuk",
+        "osm_id": 4558712418,
+        "truth_polygon": "way/460197388"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          43.8883743,
+          35.6928909
+        ]
+      },
+      "properties": {
+        "pilot_idx": 32,
+        "cluster": "kirkuk",
+        "osm_id": 4558712031,
+        "truth_polygon": "way/460197365"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          43.890407,
+          35.7048953
+        ]
+      },
+      "properties": {
+        "pilot_idx": 33,
+        "cluster": "kirkuk",
+        "osm_id": 4558712480,
+        "truth_polygon": "way/460197396"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          43.831601,
+          35.7060362
+        ]
+      },
+      "properties": {
+        "pilot_idx": 34,
+        "cluster": "kirkuk",
+        "osm_id": 4560074513,
+        "truth_polygon": "way/460334139"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          43.8342832,
+          35.7085626
+        ]
+      },
+      "properties": {
+        "pilot_idx": 35,
+        "cluster": "kirkuk",
+        "osm_id": 4560074511,
+        "truth_polygon": "way/460334140"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          43.8502076,
+          35.7131613
+        ]
+      },
+      "properties": {
+        "pilot_idx": 36,
+        "cluster": "kirkuk",
+        "osm_id": 4558712281,
+        "truth_polygon": "way/460197381"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          43.8297556,
+          35.7184412
+        ]
+      },
+      "properties": {
+        "pilot_idx": 37,
+        "cluster": "kirkuk",
+        "osm_id": 4560074497,
+        "truth_polygon": "way/460334134"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          43.8363431,
+          35.7174656
+        ]
+      },
+      "properties": {
+        "pilot_idx": 38,
+        "cluster": "kirkuk",
+        "osm_id": 4560074496,
+        "truth_polygon": "way/460334133"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          43.8505235,
+          35.7355526
+        ]
+      },
+      "properties": {
+        "pilot_idx": 39,
+        "cluster": "kirkuk",
+        "osm_id": 4558397618,
+        "truth_polygon": "way/460162569"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          44.0297085,
+          35.7432552
+        ]
+      },
+      "properties": {
+        "pilot_idx": 40,
+        "cluster": "kirkuk",
+        "osm_id": 4559320284,
+        "truth_polygon": "way/460255539"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          44.0306532,
+          35.7408421
+        ]
+      },
+      "properties": {
+        "pilot_idx": 41,
+        "cluster": "kirkuk",
+        "osm_id": 4558398764,
+        "truth_polygon": "way/460162628"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          44.0388404,
+          35.7367913
+        ]
+      },
+      "properties": {
+        "pilot_idx": 42,
+        "cluster": "kirkuk",
+        "osm_id": 4558398758,
+        "truth_polygon": "way/460162618"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          44.0472806,
+          35.7399181
+        ]
+      },
+      "properties": {
+        "pilot_idx": 43,
+        "cluster": "kirkuk",
+        "osm_id": 4558398694,
+        "truth_polygon": "way/460174732"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          44.0236429,
+          35.7567609
+        ]
+      },
+      "properties": {
+        "pilot_idx": 44,
+        "cluster": "kirkuk",
+        "osm_id": 4558508886,
+        "truth_polygon": "way/460174723"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          44.0188077,
+          35.7738918
+        ]
+      },
+      "properties": {
+        "pilot_idx": 45,
+        "cluster": "kirkuk",
+        "osm_id": 7519628765,
+        "truth_polygon": "way/1433329938"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          43.9462443,
+          35.8135808
+        ]
+      },
+      "properties": {
+        "pilot_idx": 46,
+        "cluster": "kirkuk",
+        "osm_id": 4558649193,
+        "truth_polygon": "way/460189709"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          43.9493351,
+          35.8141271
+        ]
+      },
+      "properties": {
+        "pilot_idx": 47,
+        "cluster": "kirkuk",
+        "osm_id": 4558649199,
+        "truth_polygon": "way/460189713"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          43.9560848,
+          35.8115242
+        ]
+      },
+      "properties": {
+        "pilot_idx": 48,
+        "cluster": "kirkuk",
+        "osm_id": 4558649160,
+        "truth_polygon": "way/306379965"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          43.9375661,
+          35.8174153
+        ]
+      },
+      "properties": {
+        "pilot_idx": 49,
+        "cluster": "kirkuk",
+        "osm_id": 4558649272,
+        "truth_polygon": "way/460189726"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          43.8077294,
+          35.8958191
+        ]
+      },
+      "properties": {
+        "pilot_idx": 50,
+        "cluster": "kirkuk",
+        "osm_id": 4559320037,
+        "truth_polygon": "way/460255520"
+      }
+    }
+  ]
+}
