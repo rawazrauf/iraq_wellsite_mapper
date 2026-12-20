@@ -1,0 +1,1505 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.4261263,
+          30.1120266
+        ]
+      },
+      "properties": {
+        "pilot_idx": 1,
+        "cluster": "rumaila",
+        "osm_id": 9376604235
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.4078849,
+          30.1430794
+        ]
+      },
+      "properties": {
+        "pilot_idx": 2,
+        "cluster": "rumaila",
+        "osm_id": 9380190213
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.3764382,
+          30.1583444
+        ]
+      },
+      "properties": {
+        "pilot_idx": 3,
+        "cluster": "rumaila",
+        "osm_id": 9380212683
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.4247062,
+          30.1697061
+        ]
+      },
+      "properties": {
+        "pilot_idx": 4,
+        "cluster": "rumaila",
+        "osm_id": 13014928073
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.404928,
+          30.2255399
+        ]
+      },
+      "properties": {
+        "pilot_idx": 5,
+        "cluster": "rumaila",
+        "osm_id": 6910688722
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.3654264,
+          30.2905202
+        ]
+      },
+      "properties": {
+        "pilot_idx": 6,
+        "cluster": "rumaila",
+        "osm_id": 6910688757
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.3447826,
+          30.2963486
+        ]
+      },
+      "properties": {
+        "pilot_idx": 7,
+        "cluster": "rumaila",
+        "osm_id": 6910688761
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.3664026,
+          30.3022707
+        ]
+      },
+      "properties": {
+        "pilot_idx": 8,
+        "cluster": "rumaila",
+        "osm_id": 6910698471
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.3811939,
+          30.305345
+        ]
+      },
+      "properties": {
+        "pilot_idx": 9,
+        "cluster": "rumaila",
+        "osm_id": 6910698468
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.3215589,
+          30.3216568
+        ]
+      },
+      "properties": {
+        "pilot_idx": 10,
+        "cluster": "rumaila",
+        "osm_id": 13930747958
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.3309075,
+          30.3214888
+        ]
+      },
+      "properties": {
+        "pilot_idx": 11,
+        "cluster": "rumaila",
+        "osm_id": 13930747957
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.3403442,
+          30.3199565
+        ]
+      },
+      "properties": {
+        "pilot_idx": 12,
+        "cluster": "rumaila",
+        "osm_id": 8873102558
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.342013,
+          30.369986
+        ]
+      },
+      "properties": {
+        "pilot_idx": 13,
+        "cluster": "rumaila",
+        "osm_id": 13930737714
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.3227723,
+          30.3947568
+        ]
+      },
+      "properties": {
+        "pilot_idx": 14,
+        "cluster": "rumaila",
+        "osm_id": 13088848779
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.3508941,
+          30.3876452
+        ]
+      },
+      "properties": {
+        "pilot_idx": 15,
+        "cluster": "rumaila",
+        "osm_id": 14000954253
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.3231608,
+          30.412334
+        ]
+      },
+      "properties": {
+        "pilot_idx": 16,
+        "cluster": "rumaila",
+        "osm_id": 13088946448
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.3685731,
+          30.4196177
+        ]
+      },
+      "properties": {
+        "pilot_idx": 17,
+        "cluster": "rumaila",
+        "osm_id": 8873126300
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.3293792,
+          30.4285993
+        ]
+      },
+      "properties": {
+        "pilot_idx": 18,
+        "cluster": "rumaila",
+        "osm_id": 8873083575
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.370724,
+          30.4344033
+        ]
+      },
+      "properties": {
+        "pilot_idx": 19,
+        "cluster": "rumaila",
+        "osm_id": 8873102552
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.3801004,
+          30.434218
+        ]
+      },
+      "properties": {
+        "pilot_idx": 20,
+        "cluster": "rumaila",
+        "osm_id": 8873102553
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.3151249,
+          30.444268
+        ]
+      },
+      "properties": {
+        "pilot_idx": 21,
+        "cluster": "rumaila",
+        "osm_id": 13088946452
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.3288664,
+          30.4590124
+        ]
+      },
+      "properties": {
+        "pilot_idx": 22,
+        "cluster": "rumaila",
+        "osm_id": 13128418052
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.2859661,
+          30.5004009
+        ]
+      },
+      "properties": {
+        "pilot_idx": 23,
+        "cluster": "rumaila",
+        "osm_id": 13045413239
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.3072625,
+          30.50854
+        ]
+      },
+      "properties": {
+        "pilot_idx": 24,
+        "cluster": "rumaila",
+        "osm_id": 13045413223
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.3269413,
+          30.5468096
+        ]
+      },
+      "properties": {
+        "pilot_idx": 25,
+        "cluster": "rumaila",
+        "osm_id": 13045385606
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.329909,
+          30.5538795
+        ]
+      },
+      "properties": {
+        "pilot_idx": 26,
+        "cluster": "rumaila",
+        "osm_id": 13014262578
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.37449,
+          30.5479006
+        ]
+      },
+      "properties": {
+        "pilot_idx": 27,
+        "cluster": "rumaila",
+        "osm_id": 13014262582
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.2922947,
+          30.5584155
+        ]
+      },
+      "properties": {
+        "pilot_idx": 28,
+        "cluster": "rumaila",
+        "osm_id": 13045413271
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.2942,
+          30.5575806
+        ]
+      },
+      "properties": {
+        "pilot_idx": 29,
+        "cluster": "rumaila",
+        "osm_id": 13045413270
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.2943374,
+          30.5672149
+        ]
+      },
+      "properties": {
+        "pilot_idx": 30,
+        "cluster": "rumaila",
+        "osm_id": 13045413283
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.3388132,
+          30.5698715
+        ]
+      },
+      "properties": {
+        "pilot_idx": 31,
+        "cluster": "rumaila",
+        "osm_id": 13045413285
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.3199927,
+          30.6005886
+        ]
+      },
+      "properties": {
+        "pilot_idx": 32,
+        "cluster": "rumaila",
+        "osm_id": 13014262528
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.3005977,
+          30.6098417
+        ]
+      },
+      "properties": {
+        "pilot_idx": 33,
+        "cluster": "rumaila",
+        "osm_id": 8873137521
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.2818713,
+          30.6227353
+        ]
+      },
+      "properties": {
+        "pilot_idx": 34,
+        "cluster": "rumaila",
+        "osm_id": 13014262314
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.2913012,
+          30.6224749
+        ]
+      },
+      "properties": {
+        "pilot_idx": 35,
+        "cluster": "rumaila",
+        "osm_id": 13014262487
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.3212036,
+          30.6404646
+        ]
+      },
+      "properties": {
+        "pilot_idx": 36,
+        "cluster": "rumaila",
+        "osm_id": 13014262481
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.3430771,
+          30.6352563
+        ]
+      },
+      "properties": {
+        "pilot_idx": 37,
+        "cluster": "rumaila",
+        "osm_id": 13014262474
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.3676267,
+          30.6385009
+        ]
+      },
+      "properties": {
+        "pilot_idx": 38,
+        "cluster": "rumaila",
+        "osm_id": 13014262335
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.3839658,
+          30.6386277
+        ]
+      },
+      "properties": {
+        "pilot_idx": 39,
+        "cluster": "rumaila",
+        "osm_id": 13014262338
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.3867416,
+          30.6549466
+        ]
+      },
+      "properties": {
+        "pilot_idx": 40,
+        "cluster": "rumaila",
+        "osm_id": 13014262506
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.3626206,
+          30.6559732
+        ]
+      },
+      "properties": {
+        "pilot_idx": 41,
+        "cluster": "rumaila",
+        "osm_id": 13045413324
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.3118439,
+          30.6840217
+        ]
+      },
+      "properties": {
+        "pilot_idx": 42,
+        "cluster": "rumaila",
+        "osm_id": 13045413338
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.3402343,
+          30.6923436
+        ]
+      },
+      "properties": {
+        "pilot_idx": 43,
+        "cluster": "rumaila",
+        "osm_id": 13014262400
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.3437031,
+          30.6870149
+        ]
+      },
+      "properties": {
+        "pilot_idx": 44,
+        "cluster": "rumaila",
+        "osm_id": 13014262403
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.3773078,
+          30.6940376
+        ]
+      },
+      "properties": {
+        "pilot_idx": 45,
+        "cluster": "rumaila",
+        "osm_id": 13014262365
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.3962066,
+          30.6937333
+        ]
+      },
+      "properties": {
+        "pilot_idx": 46,
+        "cluster": "rumaila",
+        "osm_id": 13014262340
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.273767,
+          30.6959461
+        ]
+      },
+      "properties": {
+        "pilot_idx": 47,
+        "cluster": "rumaila",
+        "osm_id": 13014262385
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.3092518,
+          30.7029984
+        ]
+      },
+      "properties": {
+        "pilot_idx": 48,
+        "cluster": "rumaila",
+        "osm_id": 13014262353
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.3868612,
+          30.7021019
+        ]
+      },
+      "properties": {
+        "pilot_idx": 49,
+        "cluster": "rumaila",
+        "osm_id": 13014262343
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47.2748618,
+          30.7356817
+        ]
+      },
+      "properties": {
+        "pilot_idx": 50,
+        "cluster": "rumaila",
+        "osm_id": 13974347260
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          44.4442285,
+          35.4426074
+        ]
+      },
+      "properties": {
+        "pilot_idx": 1,
+        "cluster": "kirkuk",
+        "osm_id": 6910659404
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          44.4410184,
+          35.4455462
+        ]
+      },
+      "properties": {
+        "pilot_idx": 2,
+        "cluster": "kirkuk",
+        "osm_id": 6914926104
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          44.4200827,
+          35.464703
+        ]
+      },
+      "properties": {
+        "pilot_idx": 3,
+        "cluster": "kirkuk",
+        "osm_id": 6910688999
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          44.4204612,
+          35.4607896
+        ]
+      },
+      "properties": {
+        "pilot_idx": 4,
+        "cluster": "kirkuk",
+        "osm_id": 6910688998
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          44.1686377,
+          35.4882845
+        ]
+      },
+      "properties": {
+        "pilot_idx": 5,
+        "cluster": "kirkuk",
+        "osm_id": 7519626717
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          44.1333922,
+          35.5117868
+        ]
+      },
+      "properties": {
+        "pilot_idx": 6,
+        "cluster": "kirkuk",
+        "osm_id": 13173435457
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          44.3706919,
+          35.5067658
+        ]
+      },
+      "properties": {
+        "pilot_idx": 7,
+        "cluster": "kirkuk",
+        "osm_id": 11001134995
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          44.3725971,
+          35.5114929
+        ]
+      },
+      "properties": {
+        "pilot_idx": 8,
+        "cluster": "kirkuk",
+        "osm_id": 6932932621
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          44.375121,
+          35.5120977
+        ]
+      },
+      "properties": {
+        "pilot_idx": 9,
+        "cluster": "kirkuk",
+        "osm_id": 6932932620
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          44.3787876,
+          35.5075257
+        ]
+      },
+      "properties": {
+        "pilot_idx": 10,
+        "cluster": "kirkuk",
+        "osm_id": 6932932619
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          44.3798386,
+          35.5148527
+        ]
+      },
+      "properties": {
+        "pilot_idx": 11,
+        "cluster": "kirkuk",
+        "osm_id": 7013577862
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          44.0940101,
+          35.5195157
+        ]
+      },
+      "properties": {
+        "pilot_idx": 12,
+        "cluster": "kirkuk",
+        "osm_id": 6880467267
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          44.0958235,
+          35.5152774
+        ]
+      },
+      "properties": {
+        "pilot_idx": 13,
+        "cluster": "kirkuk",
+        "osm_id": 6880484325
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          44.3697924,
+          35.5192691
+        ]
+      },
+      "properties": {
+        "pilot_idx": 14,
+        "cluster": "kirkuk",
+        "osm_id": 11001131292
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          44.3700382,
+          35.5153049
+        ]
+      },
+      "properties": {
+        "pilot_idx": 15,
+        "cluster": "kirkuk",
+        "osm_id": 6932961050
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          44.0946583,
+          35.5291107
+        ]
+      },
+      "properties": {
+        "pilot_idx": 16,
+        "cluster": "kirkuk",
+        "osm_id": 6880479678
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          44.1113393,
+          35.5288204
+        ]
+      },
+      "properties": {
+        "pilot_idx": 17,
+        "cluster": "kirkuk",
+        "osm_id": 6880496802
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          44.1247361,
+          35.5313353
+        ]
+      },
+      "properties": {
+        "pilot_idx": 18,
+        "cluster": "kirkuk",
+        "osm_id": 14338992846
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          44.3485832,
+          35.5394585
+        ]
+      },
+      "properties": {
+        "pilot_idx": 19,
+        "cluster": "kirkuk",
+        "osm_id": 6932936527
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          44.3495381,
+          35.5385047
+        ]
+      },
+      "properties": {
+        "pilot_idx": 20,
+        "cluster": "kirkuk",
+        "osm_id": 6932936526
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          44.3067408,
+          35.5492912
+        ]
+      },
+      "properties": {
+        "pilot_idx": 21,
+        "cluster": "kirkuk",
+        "osm_id": 6880471854
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          44.311018,
+          35.5517972
+        ]
+      },
+      "properties": {
+        "pilot_idx": 22,
+        "cluster": "kirkuk",
+        "osm_id": 6877567822
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          44.3167771,
+          35.5525301
+        ]
+      },
+      "properties": {
+        "pilot_idx": 23,
+        "cluster": "kirkuk",
+        "osm_id": 11012579391
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          44.3217687,
+          35.5536901
+        ]
+      },
+      "properties": {
+        "pilot_idx": 24,
+        "cluster": "kirkuk",
+        "osm_id": 6880479352
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          44.3276052,
+          35.5510658
+        ]
+      },
+      "properties": {
+        "pilot_idx": 25,
+        "cluster": "kirkuk",
+        "osm_id": 6880463238
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          44.3326375,
+          35.5477889
+        ]
+      },
+      "properties": {
+        "pilot_idx": 26,
+        "cluster": "kirkuk",
+        "osm_id": 6932961045
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          44.3380341,
+          35.5451526
+        ]
+      },
+      "properties": {
+        "pilot_idx": 27,
+        "cluster": "kirkuk",
+        "osm_id": 6932936531
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          44.287847,
+          35.5637008
+        ]
+      },
+      "properties": {
+        "pilot_idx": 28,
+        "cluster": "kirkuk",
+        "osm_id": 6880454663
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          44.2986535,
+          35.5584845
+        ]
+      },
+      "properties": {
+        "pilot_idx": 29,
+        "cluster": "kirkuk",
+        "osm_id": 6880488035
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          44.2998871,
+          35.5578856
+        ]
+      },
+      "properties": {
+        "pilot_idx": 30,
+        "cluster": "kirkuk",
+        "osm_id": 6880487783
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          44.2786409,
+          35.568729
+        ]
+      },
+      "properties": {
+        "pilot_idx": 31,
+        "cluster": "kirkuk",
+        "osm_id": 6880483781
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          44.2787671,
+          35.5720229
+        ]
+      },
+      "properties": {
+        "pilot_idx": 32,
+        "cluster": "kirkuk",
+        "osm_id": 6880497802
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          44.2867996,
+          35.5701167
+        ]
+      },
+      "properties": {
+        "pilot_idx": 33,
+        "cluster": "kirkuk",
+        "osm_id": 6880494090
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          44.0556009,
+          35.584597
+        ]
+      },
+      "properties": {
+        "pilot_idx": 34,
+        "cluster": "kirkuk",
+        "osm_id": 11191218449
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          44.2674074,
+          35.5766172
+        ]
+      },
+      "properties": {
+        "pilot_idx": 35,
+        "cluster": "kirkuk",
+        "osm_id": 6880481417
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          44.0230506,
+          35.6169649
+        ]
+      },
+      "properties": {
+        "pilot_idx": 36,
+        "cluster": "kirkuk",
+        "osm_id": 4560180081
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          43.8167523,
+          35.7071861
+        ]
+      },
+      "properties": {
+        "pilot_idx": 37,
+        "cluster": "kirkuk",
+        "osm_id": 4560074537
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          44.0246213,
+          35.7490658
+        ]
+      },
+      "properties": {
+        "pilot_idx": 38,
+        "cluster": "kirkuk",
+        "osm_id": 7519628793
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          44.0216264,
+          35.7718696
+        ]
+      },
+      "properties": {
+        "pilot_idx": 39,
+        "cluster": "kirkuk",
+        "osm_id": 4558508849
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          43.9807896,
+          35.7913254
+        ]
+      },
+      "properties": {
+        "pilot_idx": 40,
+        "cluster": "kirkuk",
+        "osm_id": 4558711841
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          43.9982256,
+          35.7902468
+        ]
+      },
+      "properties": {
+        "pilot_idx": 41,
+        "cluster": "kirkuk",
+        "osm_id": 4558508812
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          44.0051206,
+          35.7895477
+        ]
+      },
+      "properties": {
+        "pilot_idx": 42,
+        "cluster": "kirkuk",
+        "osm_id": 4558508792
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          44.010796,
+          35.7858541
+        ]
+      },
+      "properties": {
+        "pilot_idx": 43,
+        "cluster": "kirkuk",
+        "osm_id": 4558506968
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          43.9884986,
+          35.7972516
+        ]
+      },
+      "properties": {
+        "pilot_idx": 44,
+        "cluster": "kirkuk",
+        "osm_id": 4558711868
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          43.9946143,
+          35.8026844
+        ]
+      },
+      "properties": {
+        "pilot_idx": 45,
+        "cluster": "kirkuk",
+        "osm_id": 7519624173
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          43.9969734,
+          35.7951538
+        ]
+      },
+      "properties": {
+        "pilot_idx": 46,
+        "cluster": "kirkuk",
+        "osm_id": 4558508809
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          43.9504314,
+          35.817576
+        ]
+      },
+      "properties": {
+        "pilot_idx": 47,
+        "cluster": "kirkuk",
+        "osm_id": 4558649216
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          43.9123865,
+          35.8324381
+        ]
+      },
+      "properties": {
+        "pilot_idx": 48,
+        "cluster": "kirkuk",
+        "osm_id": 7519600670
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          43.9188351,
+          35.8287493
+        ]
+      },
+      "properties": {
+        "pilot_idx": 49,
+        "cluster": "kirkuk",
+        "osm_id": 7519629563
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          43.9338807,
+          35.8292571
+        ]
+      },
+      "properties": {
+        "pilot_idx": 50,
+        "cluster": "kirkuk",
+        "osm_id": 4559319987
+      }
+    }
+  ]
+}

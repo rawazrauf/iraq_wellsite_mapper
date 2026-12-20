@@ -1,0 +1,64 @@
+Configured: imagery=esri, z=18, chip=300.0m, SAM2=True, SAM3=False
+Querying https://overpass-api.de/api/interpreter (attempt 1)...
+  HTTP 502 from https://overpass-api.de/api/interpreter
+Querying https://overpass.kumi.systems/api/interpreter (attempt 1)...
+  Error from https://overpass.kumi.systems/api/interpreter: Expecting value: line 1 column 1 (char 0)
+Querying https://lz4.overpass-api.de/api/interpreter (attempt 1)...
+Total unmapped petroleum_well nodes in Iraq: 1990
+Excluded 36 mis-tagged / suspect nodes -> pilot_excluded_nodes.csv; 1954 wells remain
+Cluster 'rumaila': 821 unmapped wells in bbox -> sampled 50
+Cluster 'kirkuk': 193 unmapped wells in bbox -> sampled 50
+Querying https://overpass-api.de/api/interpreter (attempt 1)...
+  HTTP 502 from https://overpass-api.de/api/interpreter
+Querying https://overpass.kumi.systems/api/interpreter (attempt 1)...
+  Error from https://overpass.kumi.systems/api/interpreter: Expecting value: line 1 column 1 (char 0)
+Querying https://lz4.overpass-api.de/api/interpreter (attempt 1)...
+  HTTP 502 from https://lz4.overpass-api.de/api/interpreter
+Querying https://overpass-api.de/api/interpreter (attempt 2)...
+  HTTP 502 from https://overpass-api.de/api/interpreter
+Querying https://overpass.kumi.systems/api/interpreter (attempt 2)...
+  Error from https://overpass.kumi.systems/api/interpreter: Expecting value: line 1 column 1 (char 0)
+Querying https://lz4.overpass-api.de/api/interpreter (attempt 2)...
+  HTTP 502 from https://lz4.overpass-api.de/api/interpreter
+Querying https://overpass-api.de/api/interpreter (attempt 3)...
+  HTTP 502 from https://overpass-api.de/api/interpreter
+Querying https://overpass.kumi.systems/api/interpreter (attempt 3)...
+  Error from https://overpass.kumi.systems/api/interpreter: Expecting value: line 1 column 1 (char 0)
+Querying https://lz4.overpass-api.de/api/interpreter (attempt 3)...
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:272: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(WGS84_TO_UTM, poly_wgs)
+Querying https://overpass-api.de/api/interpreter (attempt 1)...
+  HTTP 502 from https://overpass-api.de/api/interpreter
+Querying https://overpass.kumi.systems/api/interpreter (attempt 1)...
+  Error from https://overpass.kumi.systems/api/interpreter: Expecting value: line 1 column 1 (char 0)
+Querying https://lz4.overpass-api.de/api/interpreter (attempt 1)...
+Loaded 1011 blocking OSM polygons (existing wellsites + landuse=industrial <= 10.0 ha); ignored 108 large oilfield landuse=industrial polygons.
+Fetching esri z18 chips:   0%|          | 0/100 [00:00<?, ?it/s]Fetching esri z18 chips:   1%|          | 1/100 [00:01<02:08,  1.29s/it]Fetching esri z18 chips:   3%|▎         | 3/100 [00:01<00:39,  2.46it/s]Fetching esri z18 chips:   5%|▌         | 5/100 [00:02<00:40,  2.36it/s]Fetching esri z18 chips:   7%|▋         | 7/100 [00:02<00:25,  3.60it/s]Fetching esri z18 chips:   9%|▉         | 9/100 [00:03<00:29,  3.06it/s]Fetching esri z18 chips:  10%|█         | 10/100 [00:03<00:25,  3.49it/s]Fetching esri z18 chips:  12%|█▏        | 12/100 [00:04<00:26,  3.30it/s]Fetching esri z18 chips:  13%|█▎        | 13/100 [00:04<00:25,  3.44it/s]Fetching esri z18 chips:  14%|█▍        | 14/100 [00:04<00:21,  3.99it/s]Fetching esri z18 chips:  15%|█▌        | 15/100 [00:05<00:28,  3.00it/s]Fetching esri z18 chips:  16%|█▌        | 16/100 [00:05<00:23,  3.51it/s]Fetching esri z18 chips:  17%|█▋        | 17/100 [00:05<00:26,  3.17it/s]Fetching esri z18 chips:  18%|█▊        | 18/100 [00:05<00:20,  3.92it/s]Fetching esri z18 chips:  19%|█▉        | 19/100 [00:06<00:29,  2.79it/s]Fetching esri z18 chips:  20%|██        | 20/100 [00:06<00:26,  3.01it/s]Fetching esri z18 chips:  21%|██        | 21/100 [00:06<00:22,  3.51it/s]Fetching esri z18 chips:  23%|██▎       | 23/100 [00:07<00:25,  3.03it/s]Fetching esri z18 chips:  24%|██▍       | 24/100 [00:07<00:26,  2.87it/s]Fetching esri z18 chips:  25%|██▌       | 25/100 [00:08<00:21,  3.41it/s]Fetching esri z18 chips:  27%|██▋       | 27/100 [00:08<00:22,  3.20it/s]Fetching esri z18 chips:  28%|██▊       | 28/100 [00:08<00:20,  3.49it/s]Fetching esri z18 chips:  29%|██▉       | 29/100 [00:09<00:19,  3.56it/s]Fetching esri z18 chips:  31%|███       | 31/100 [00:10<00:23,  2.99it/s]Fetching esri z18 chips:  32%|███▏      | 32/100 [00:10<00:19,  3.52it/s]Fetching esri z18 chips:  34%|███▍      | 34/100 [00:10<00:14,  4.63it/s]Fetching esri z18 chips:  35%|███▌      | 35/100 [00:11<00:22,  2.83it/s]Fetching esri z18 chips:  37%|███▋      | 37/100 [00:11<00:14,  4.23it/s]Fetching esri z18 chips:  38%|███▊      | 38/100 [00:11<00:17,  3.46it/s]Fetching esri z18 chips:  39%|███▉      | 39/100 [00:12<00:24,  2.51it/s]Fetching esri z18 chips:  42%|████▏     | 42/100 [00:13<00:18,  3.13it/s]Fetching esri z18 chips:  43%|████▎     | 43/100 [00:13<00:17,  3.21it/s]Fetching esri z18 chips:  44%|████▍     | 44/100 [00:13<00:18,  2.97it/s]Fetching esri z18 chips:  45%|████▌     | 45/100 [00:14<00:19,  2.83it/s]Fetching esri z18 chips:  46%|████▌     | 46/100 [00:14<00:18,  2.99it/s]Fetching esri z18 chips:  47%|████▋     | 47/100 [00:14<00:16,  3.12it/s]Fetching esri z18 chips:  48%|████▊     | 48/100 [00:15<00:19,  2.64it/s]Fetching esri z18 chips:  49%|████▉     | 49/100 [00:15<00:16,  3.11it/s]Fetching esri z18 chips:  50%|█████     | 50/100 [00:15<00:13,  3.82it/s]Fetching esri z18 chips:  51%|█████     | 51/100 [00:16<00:18,  2.68it/s]Fetching esri z18 chips:  52%|█████▏    | 52/100 [00:16<00:17,  2.80it/s]Fetching esri z18 chips:  53%|█████▎    | 53/100 [00:16<00:13,  3.36it/s]Fetching esri z18 chips:  54%|█████▍    | 54/100 [00:17<00:17,  2.66it/s]Fetching esri z18 chips:  55%|█████▌    | 55/100 [00:17<00:13,  3.37it/s]Fetching esri z18 chips:  56%|█████▌    | 56/100 [00:18<00:15,  2.89it/s]Fetching esri z18 chips:  57%|█████▋    | 57/100 [00:18<00:12,  3.51it/s]Fetching esri z18 chips:  58%|█████▊    | 58/100 [00:18<00:12,  3.48it/s]Fetching esri z18 chips:  59%|█████▉    | 59/100 [00:19<00:17,  2.28it/s]Fetching esri z18 chips:  62%|██████▏   | 62/100 [00:19<00:09,  3.91it/s]Fetching esri z18 chips:  63%|██████▎   | 63/100 [00:20<00:14,  2.50it/s]Fetching esri z18 chips:  66%|██████▌   | 66/100 [00:20<00:07,  4.31it/s]Fetching esri z18 chips:  67%|██████▋   | 67/100 [00:21<00:10,  3.16it/s]Fetching esri z18 chips:  68%|██████▊   | 68/100 [00:21<00:10,  2.93it/s]Fetching esri z18 chips:  69%|██████▉   | 69/100 [00:22<00:11,  2.81it/s]Fetching esri z18 chips:  70%|███████   | 70/100 [00:22<00:09,  3.26it/s]Fetching esri z18 chips:  71%|███████   | 71/100 [00:22<00:08,  3.24it/s]Fetching esri z18 chips:  73%|███████▎  | 73/100 [00:23<00:09,  2.81it/s]Fetching esri z18 chips:  75%|███████▌  | 75/100 [00:24<00:08,  3.07it/s]Fetching esri z18 chips:  76%|███████▌  | 76/100 [00:24<00:07,  3.13it/s]Fetching esri z18 chips:  77%|███████▋  | 77/100 [00:24<00:07,  2.90it/s]Fetching esri z18 chips:  78%|███████▊  | 78/100 [00:25<00:07,  3.12it/s]Fetching esri z18 chips:  79%|███████▉  | 79/100 [00:25<00:05,  3.51it/s]Fetching esri z18 chips:  80%|████████  | 80/100 [00:25<00:06,  2.90it/s]Fetching esri z18 chips:  81%|████████  | 81/100 [00:26<00:06,  3.05it/s]Fetching esri z18 chips:  82%|████████▏ | 82/100 [00:26<00:06,  2.87it/s]Fetching esri z18 chips:  83%|████████▎ | 83/100 [00:26<00:05,  3.33it/s]Fetching esri z18 chips:  84%|████████▍ | 84/100 [00:26<00:05,  3.08it/s]Fetching esri z18 chips:  85%|████████▌ | 85/100 [00:27<00:04,  3.49it/s]Fetching esri z18 chips:  86%|████████▌ | 86/100 [00:27<00:06,  2.32it/s]Fetching esri z18 chips:  88%|████████▊ | 88/100 [00:28<00:03,  3.67it/s]Fetching esri z18 chips:  90%|█████████ | 90/100 [00:29<00:03,  2.70it/s]Fetching esri z18 chips:  93%|█████████▎| 93/100 [00:29<00:01,  4.38it/s]Fetching esri z18 chips:  94%|█████████▍| 94/100 [00:30<00:01,  3.03it/s]Fetching esri z18 chips:  96%|█████████▌| 96/100 [00:30<00:01,  3.61it/s]Fetching esri z18 chips:  98%|█████████▊| 98/100 [00:31<00:00,  2.82it/s]Fetching esri z18 chips:  99%|█████████▉| 99/100 [00:31<00:00,  3.06it/s]Fetching esri z18 chips: 100%|██████████| 100/100 [00:32<00:00,  3.14it/s]Fetching esri z18 chips: 100%|██████████| 100/100 [00:32<00:00,  3.12it/s]
+Prepared 100 georeferenced chips. Sample size: 617x617 px
+Chips with missing esri tiles at z18: 0 (these are skipped, reason=no_imagery)
+Imagery capture dates: 2020-12-01 .. 2025-03-17 (100/100 known)
+Post-processing module ready.
+To use SamGeo 3, install it as:
+	pip install segment-geospatial[samgeo3]
+Loading SAM 2 (sam2-hiera-large) via samgeo...
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Traceback (most recent call last):
+  File "/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py", line 900, in <module>
+    model_results["sam2"] = run_sam2_pilot(chips)
+                            ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py", line 706, in run_sam2_pilot
+    sam2 = SamGeo2(model_id=SAM2_MODEL_ID, automatic=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/samgeo/samgeo2.py", line 214, in __init__
+    self.predictor = SAM2ImagePredictor.from_pretrained(
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/sam2/sam2_image_predictor.py", line 83, in from_pretrained
+    return cls(sam_model, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/sam2/sam2_image_predictor.py", line 44, in __init__
+    self._transforms = SAM2Transforms(
+                       ^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/sam2/utils/transforms.py", line 30, in __init__
+    self.transforms = torch.jit.script(
+                      ^^^^^^^^^^^^^^^^
+AttributeError: module 'torch.jit' has no attribute 'script'. Did you mean: '_script'?
