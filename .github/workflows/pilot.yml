@@ -14,6 +14,14 @@ on:
         default: "esri"
         type: choice
         options: [esri, bing]
+      mode:
+        description: "gap = unmapped wells, benchmark = accuracy test on mapped wellsites"
+        default: "benchmark"
+        type: choice
+        options: [gap, benchmark]
+
+concurrency:
+  group: pilot-${{ github.ref }}-${{ inputs.mode || 'benchmark' }}
 
 permissions:
   contents: write
@@ -25,6 +33,7 @@ jobs:
     env:
       RUN_SAM2: "1"
       RUN_SAM3: "0"
+      PILOT_MODE: ${{ inputs.mode || 'benchmark' }}
       SAM2_BUILD_CUDA: "0"
       PYTHONUNBUFFERED: "1"
     steps:
@@ -54,7 +63,7 @@ jobs:
       - name: Commit outputs
         if: always()
         run: |
-          OUT=pilot_results/${{ inputs.imagery || 'esri' }}
+          OUT=pilot_results/${{ inputs.mode || 'benchmark' }}_${{ inputs.imagery || 'esri' }}
           mkdir -p "$OUT"
           cp pilot_outputs/*.png pilot_outputs/*.geojson pilot_outputs/*.csv "$OUT"/ 2>/dev/null || true
           cp pilot_log.txt "$OUT"/ 2>/dev/null || true
@@ -64,4 +73,5 @@ jobs:
           git config user.email "github-actions@users.noreply.github.com"
           git add pilot_results data
           git commit -m "Pilot results (${{ inputs.imagery || 'esri' }}, SAM 2 CPU)" || echo "nothing to commit"
+          git pull --rebase -q || true
           git push
