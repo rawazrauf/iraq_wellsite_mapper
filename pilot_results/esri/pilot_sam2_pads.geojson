@@ -8,6 +8,153 @@
         "coordinates": [
           [
             [
+              44.4454525,
+              35.4420338
+            ],
+            [
+              44.4451962,
+              35.4435352
+            ],
+            [
+              44.4423543,
+              35.4432102
+            ],
+            [
+              44.4426107,
+              35.4417088
+            ],
+            [
+              44.4454525,
+              35.4420338
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "industrial": "wellsite",
+        "landuse": "industrial",
+        "_model": "sam2",
+        "_prompt": "box",
+        "_cluster": "kirkuk",
+        "_pilot_idx": 1,
+        "_well_ids": [
+          6910659404
+        ],
+        "_well_count": 1,
+        "_confidence": 0.679,
+        "_sam_iou": 0.569,
+        "_area_ha": 4.379,
+        "_rectangularity": 0.679,
+        "_aspect_ratio": 1.55,
+        "_imagery": "esri",
+        "_capture_date": "2023-09-27"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              44.4420795,
+              35.4463785
+            ],
+            [
+              44.4400862,
+              35.4464358
+            ],
+            [
+              44.4400098,
+              35.4446548
+            ],
+            [
+              44.4420031,
+              35.4445975
+            ],
+            [
+              44.4420795,
+              35.4463785
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "industrial": "wellsite",
+        "landuse": "industrial",
+        "_model": "sam2",
+        "_prompt": "box",
+        "_cluster": "kirkuk",
+        "_pilot_idx": 2,
+        "_well_ids": [
+          6914926104
+        ],
+        "_well_count": 1,
+        "_confidence": 0.662,
+        "_sam_iou": 0.141,
+        "_area_ha": 3.578,
+        "_rectangularity": 0.662,
+        "_aspect_ratio": 1.09,
+        "_imagery": "esri",
+        "_capture_date": "2023-09-27"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              44.4211025,
+              35.4640304
+            ],
+            [
+              44.4211608,
+              35.4655643
+            ],
+            [
+              44.4190174,
+              35.4656188
+            ],
+            [
+              44.4189591,
+              35.464085
+            ],
+            [
+              44.4211025,
+              35.4640304
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "industrial": "wellsite",
+        "landuse": "industrial",
+        "_model": "sam2",
+        "_prompt": "box",
+        "_cluster": "kirkuk",
+        "_pilot_idx": 3,
+        "_well_ids": [
+          6910688999
+        ],
+        "_well_count": 1,
+        "_confidence": 0.724,
+        "_sam_iou": 0.148,
+        "_area_ha": 3.312,
+        "_rectangularity": 0.724,
+        "_aspect_ratio": 1.14,
+        "_imagery": "esri",
+        "_capture_date": "2024-07-28"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
               44.419894,
               35.4607998
             ],
@@ -34,19 +181,265 @@
         "industrial": "wellsite",
         "landuse": "industrial",
         "_model": "sam2",
+        "_prompt": "point",
         "_cluster": "kirkuk",
         "_pilot_idx": 4,
         "_well_ids": [
           6910688998
         ],
         "_well_count": 1,
-        "_confidence": 0.416,
+        "_confidence": 0.643,
         "_sam_iou": 0.23,
         "_area_ha": 0.311,
         "_rectangularity": 0.643,
         "_aspect_ratio": 1.17,
         "_imagery": "esri",
         "_capture_date": "2024-07-28"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              44.1697088,
+              35.4882658
+            ],
+            [
+              44.1688691,
+              35.4891337
+            ],
+            [
+              44.1674282,
+              35.4882012
+            ],
+            [
+              44.1682679,
+              35.4873333
+            ],
+            [
+              44.1697088,
+              35.4882658
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "industrial": "wellsite",
+        "landuse": "industrial",
+        "_model": "sam2",
+        "_prompt": "box",
+        "_cluster": "kirkuk",
+        "_pilot_idx": 5,
+        "_well_ids": [
+          7519626717
+        ],
+        "_well_count": 1,
+        "_confidence": 0.711,
+        "_sam_iou": 0.747,
+        "_area_ha": 2.046,
+        "_rectangularity": 0.711,
+        "_aspect_ratio": 1.36,
+        "_imagery": "esri",
+        "_capture_date": "2022-07-29"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              44.3721461,
+              35.5127935
+            ],
+            [
+              44.3706426,
+              35.5115969
+            ],
+            [
+              44.3723536,
+              35.5101598
+            ],
+            [
+              44.373857,
+              35.5113565
+            ],
+            [
+              44.3721461,
+              35.5127935
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "industrial": "wellsite",
+        "landuse": "industrial",
+        "_model": "sam2",
+        "_prompt": "box",
+        "_cluster": "kirkuk",
+        "_pilot_idx": 8,
+        "_well_ids": [
+          6932932621
+        ],
+        "_well_count": 1,
+        "_confidence": 0.656,
+        "_sam_iou": 0.092,
+        "_area_ha": 4.232,
+        "_rectangularity": 0.656,
+        "_aspect_ratio": 1.17,
+        "_imagery": "esri",
+        "_capture_date": "2024-07-28"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              44.379693,
+              35.5084298
+            ],
+            [
+              44.377797,
+              35.5083603
+            ],
+            [
+              44.3778918,
+              35.5066321
+            ],
+            [
+              44.3797878,
+              35.5067016
+            ],
+            [
+              44.379693,
+              35.5084298
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "industrial": "wellsite",
+        "landuse": "industrial",
+        "_model": "sam2",
+        "_prompt": "box",
+        "_cluster": "kirkuk",
+        "_pilot_idx": 10,
+        "_well_ids": [
+          6932932619
+        ],
+        "_well_count": 1,
+        "_confidence": 0.687,
+        "_sam_iou": 0.226,
+        "_area_ha": 3.302,
+        "_rectangularity": 0.687,
+        "_aspect_ratio": 1.11,
+        "_imagery": "esri",
+        "_capture_date": "2024-07-28"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              44.3789081,
+              35.5156418
+            ],
+            [
+              44.3789403,
+              35.5138598
+            ],
+            [
+              44.3808374,
+              35.5138827
+            ],
+            [
+              44.3808052,
+              35.5156647
+            ],
+            [
+              44.3789081,
+              35.5156418
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "industrial": "wellsite",
+        "landuse": "industrial",
+        "_model": "sam2",
+        "_prompt": "box",
+        "_cluster": "kirkuk",
+        "_pilot_idx": 11,
+        "_well_ids": [
+          7013577862
+        ],
+        "_well_count": 1,
+        "_confidence": 0.708,
+        "_sam_iou": 0.223,
+        "_area_ha": 3.401,
+        "_rectangularity": 0.708,
+        "_aspect_ratio": 1.15,
+        "_imagery": "esri",
+        "_capture_date": "2024-07-28"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              44.0950096,
+              35.5189745
+            ],
+            [
+              44.0949314,
+              35.5204236
+            ],
+            [
+              44.0928659,
+              35.5203491
+            ],
+            [
+              44.0929441,
+              35.5189
+            ],
+            [
+              44.0950096,
+              35.5189745
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "industrial": "wellsite",
+        "landuse": "industrial",
+        "_model": "sam2",
+        "_prompt": "box",
+        "_cluster": "kirkuk",
+        "_pilot_idx": 12,
+        "_well_ids": [
+          6880467267
+        ],
+        "_well_count": 1,
+        "_confidence": 0.741,
+        "_sam_iou": 0.368,
+        "_area_ha": 3.016,
+        "_rectangularity": 0.741,
+        "_aspect_ratio": 1.17,
+        "_imagery": "esri",
+        "_capture_date": "2022-07-29"
       }
     },
     {
@@ -82,13 +475,14 @@
         "industrial": "wellsite",
         "landuse": "industrial",
         "_model": "sam2",
+        "_prompt": "point",
         "_cluster": "kirkuk",
         "_pilot_idx": 13,
         "_well_ids": [
           6880484325
         ],
         "_well_count": 1,
-        "_confidence": 0.347,
+        "_confidence": 0.649,
         "_sam_iou": 0.099,
         "_area_ha": 0.479,
         "_rectangularity": 0.649,
@@ -104,24 +498,24 @@
         "coordinates": [
           [
             [
-              44.095263,
-              35.5285895
+              44.371145,
+              35.5161219
             ],
             [
-              44.095464,
-              35.5295088
+              44.3691661,
+              35.5162368
             ],
             [
-              44.0939042,
-              35.5297367
+              44.3690185,
+              35.5145369
             ],
             [
-              44.0937032,
-              35.5288173
+              44.3709973,
+              35.514422
             ],
             [
-              44.095263,
-              35.5285895
+              44.371145,
+              35.5161219
             ]
           ]
         ]
@@ -130,19 +524,314 @@
         "industrial": "wellsite",
         "landuse": "industrial",
         "_model": "sam2",
+        "_prompt": "box",
+        "_cluster": "kirkuk",
+        "_pilot_idx": 15,
+        "_well_ids": [
+          6932961050
+        ],
+        "_well_count": 1,
+        "_confidence": 0.689,
+        "_sam_iou": 0.068,
+        "_area_ha": 3.4,
+        "_rectangularity": 0.689,
+        "_aspect_ratio": 1.05,
+        "_imagery": "esri",
+        "_capture_date": "2024-07-28"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              44.0933615,
+              35.5278012
+            ],
+            [
+              44.0951001,
+              35.5275524
+            ],
+            [
+              44.0955213,
+              35.5295193
+            ],
+            [
+              44.0937826,
+              35.529768
+            ],
+            [
+              44.0933615,
+              35.5278012
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "industrial": "wellsite",
+        "landuse": "industrial",
+        "_model": "sam2",
+        "_prompt": "point",
         "_cluster": "kirkuk",
         "_pilot_idx": 16,
         "_well_ids": [
           6880479678
         ],
         "_well_count": 1,
-        "_confidence": 0.675,
-        "_sam_iou": 0.671,
-        "_area_ha": 1.488,
-        "_rectangularity": 0.679,
-        "_aspect_ratio": 1.39,
+        "_confidence": 0.713,
+        "_sam_iou": 0.475,
+        "_area_ha": 3.544,
+        "_rectangularity": 0.713,
+        "_aspect_ratio": 1.38,
         "_imagery": "esri",
         "_capture_date": "2022-12-09"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              44.1121931,
+              35.5279789
+            ],
+            [
+              44.1126467,
+              35.5294401
+            ],
+            [
+              44.1106465,
+              35.529855
+            ],
+            [
+              44.1101929,
+              35.5283938
+            ],
+            [
+              44.1121931,
+              35.5279789
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "industrial": "wellsite",
+        "landuse": "industrial",
+        "_model": "sam2",
+        "_prompt": "box",
+        "_cluster": "kirkuk",
+        "_pilot_idx": 17,
+        "_well_ids": [
+          6880496802
+        ],
+        "_well_count": 1,
+        "_confidence": 0.698,
+        "_sam_iou": 0.355,
+        "_area_ha": 3.128,
+        "_rectangularity": 0.698,
+        "_aspect_ratio": 1.12,
+        "_imagery": "esri",
+        "_capture_date": "2022-12-09"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              44.1256987,
+              35.5320654
+            ],
+            [
+              44.1241762,
+              35.5322114
+            ],
+            [
+              44.1239871,
+              35.5308939
+            ],
+            [
+              44.1255096,
+              35.5307479
+            ],
+            [
+              44.1256987,
+              35.5320654
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "industrial": "wellsite",
+        "landuse": "industrial",
+        "_model": "sam2",
+        "_prompt": "box",
+        "_cluster": "kirkuk",
+        "_pilot_idx": 18,
+        "_well_ids": [
+          14338992846
+        ],
+        "_well_count": 1,
+        "_confidence": 0.64,
+        "_sam_iou": 0.185,
+        "_area_ha": 2.045,
+        "_rectangularity": 0.64,
+        "_aspect_ratio": 1.06,
+        "_imagery": "esri",
+        "_capture_date": "2022-12-09"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              44.3496041,
+              35.5390113
+            ],
+            [
+              44.3496486,
+              35.540351
+            ],
+            [
+              44.3470932,
+              35.5404077
+            ],
+            [
+              44.3470487,
+              35.539068
+            ],
+            [
+              44.3496041,
+              35.5390113
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "industrial": "wellsite",
+        "landuse": "industrial",
+        "_model": "sam2",
+        "_prompt": "box",
+        "_cluster": "kirkuk",
+        "_pilot_idx": 19,
+        "_well_ids": [
+          6932936527
+        ],
+        "_well_count": 1,
+        "_confidence": 0.758,
+        "_sam_iou": 0.172,
+        "_area_ha": 3.445,
+        "_rectangularity": 0.758,
+        "_aspect_ratio": 1.56,
+        "_imagery": "esri",
+        "_capture_date": "2024-07-28"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              44.3481621,
+              35.5390131
+            ],
+            [
+              44.3481758,
+              35.5376958
+            ],
+            [
+              44.3505431,
+              35.5377123
+            ],
+            [
+              44.3505294,
+              35.5390296
+            ],
+            [
+              44.3481621,
+              35.5390131
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "industrial": "wellsite",
+        "landuse": "industrial",
+        "_model": "sam2",
+        "_prompt": "box",
+        "_cluster": "kirkuk",
+        "_pilot_idx": 20,
+        "_well_ids": [
+          6932936526
+        ],
+        "_well_count": 1,
+        "_confidence": 0.7,
+        "_sam_iou": 0.24,
+        "_area_ha": 3.136,
+        "_rectangularity": 0.7,
+        "_aspect_ratio": 1.47,
+        "_imagery": "esri",
+        "_capture_date": "2024-07-28"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              44.3055321,
+              35.5493267
+            ],
+            [
+              44.3059026,
+              35.5485292
+            ],
+            [
+              44.3080711,
+              35.549202
+            ],
+            [
+              44.3077006,
+              35.5499996
+            ],
+            [
+              44.3055321,
+              35.5493267
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "industrial": "wellsite",
+        "landuse": "industrial",
+        "_model": "sam2",
+        "_prompt": "box",
+        "_cluster": "kirkuk",
+        "_pilot_idx": 21,
+        "_well_ids": [
+          6880471854
+        ],
+        "_well_count": 1,
+        "_confidence": 0.641,
+        "_sam_iou": 0.171,
+        "_area_ha": 1.989,
+        "_rectangularity": 0.641,
+        "_aspect_ratio": 2.22,
+        "_imagery": "esri",
+        "_capture_date": "2022-11-07"
       }
     },
     {
@@ -178,13 +867,14 @@
         "industrial": "wellsite",
         "landuse": "industrial",
         "_model": "sam2",
+        "_prompt": "point",
         "_cluster": "kirkuk",
         "_pilot_idx": 22,
         "_well_ids": [
           6877567822
         ],
         "_well_count": 1,
-        "_confidence": 0.774,
+        "_confidence": 0.615,
         "_sam_iou": 0.904,
         "_area_ha": 0.234,
         "_rectangularity": 0.615,
@@ -226,13 +916,14 @@
         "industrial": "wellsite",
         "landuse": "industrial",
         "_model": "sam2",
+        "_prompt": "point",
         "_cluster": "kirkuk",
         "_pilot_idx": 23,
         "_well_ids": [
           11012579391
         ],
         "_well_count": 1,
-        "_confidence": 0.293,
+        "_confidence": 0.639,
         "_sam_iou": 0.011,
         "_area_ha": 0.694,
         "_rectangularity": 0.639,
@@ -248,24 +939,24 @@
         "coordinates": [
           [
             [
-              44.3229964,
-              35.5527
+              44.3214808,
+              35.5540008
             ],
             [
-              44.3235081,
-              35.5533411
+              44.3212415,
+              35.553727
             ],
             [
-              44.3216579,
-              35.5543273
+              44.3218666,
+              35.5533622
             ],
             [
-              44.3211462,
-              35.5536863
+              44.3221058,
+              35.553636
             ],
             [
-              44.3229964,
-              35.5527
+              44.3214808,
+              35.5540008
             ]
           ]
         ]
@@ -274,17 +965,165 @@
         "industrial": "wellsite",
         "landuse": "industrial",
         "_model": "sam2",
+        "_prompt": "point",
         "_cluster": "kirkuk",
         "_pilot_idx": 24,
         "_well_ids": [
           6880479352
         ],
         "_well_count": 1,
-        "_confidence": 0.658,
-        "_sam_iou": 0.708,
-        "_area_ha": 1.7,
-        "_rectangularity": 0.597,
-        "_aspect_ratio": 2.36,
+        "_confidence": 0.755,
+        "_sam_iou": 0.182,
+        "_area_ha": 0.26,
+        "_rectangularity": 0.755,
+        "_aspect_ratio": 1.87,
+        "_imagery": "esri",
+        "_capture_date": "2022-11-07"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              44.327422,
+              35.5500993
+            ],
+            [
+              44.3282872,
+              35.5508095
+            ],
+            [
+              44.3271112,
+              35.5517663
+            ],
+            [
+              44.326246,
+              35.5510561
+            ],
+            [
+              44.327422,
+              35.5500993
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "industrial": "wellsite",
+        "landuse": "industrial",
+        "_model": "sam2",
+        "_prompt": "box",
+        "_cluster": "kirkuk",
+        "_pilot_idx": 25,
+        "_well_ids": [
+          6880463238
+        ],
+        "_well_count": 1,
+        "_confidence": 0.657,
+        "_sam_iou": 0.139,
+        "_area_ha": 1.672,
+        "_rectangularity": 0.657,
+        "_aspect_ratio": 1.35,
+        "_imagery": "esri",
+        "_capture_date": "2022-11-07"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              44.3336951,
+              35.5468724
+            ],
+            [
+              44.333611,
+              35.5486918
+            ],
+            [
+              44.331575,
+              35.5486289
+            ],
+            [
+              44.3316592,
+              35.5468095
+            ],
+            [
+              44.3336951,
+              35.5468724
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "industrial": "wellsite",
+        "landuse": "industrial",
+        "_model": "sam2",
+        "_prompt": "box",
+        "_cluster": "kirkuk",
+        "_pilot_idx": 26,
+        "_well_ids": [
+          6932961045
+        ],
+        "_well_count": 1,
+        "_confidence": 0.694,
+        "_sam_iou": 0.292,
+        "_area_ha": 3.729,
+        "_rectangularity": 0.694,
+        "_aspect_ratio": 1.09,
+        "_imagery": "esri",
+        "_capture_date": "2022-11-07"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              44.3393873,
+              35.5453827
+            ],
+            [
+              44.3387611,
+              35.5461328
+            ],
+            [
+              44.3367992,
+              35.5450389
+            ],
+            [
+              44.3374254,
+              35.5442887
+            ],
+            [
+              44.3393873,
+              35.5453827
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "industrial": "wellsite",
+        "landuse": "industrial",
+        "_model": "sam2",
+        "_prompt": "box",
+        "_cluster": "kirkuk",
+        "_pilot_idx": 27,
+        "_well_ids": [
+          6932936531
+        ],
+        "_well_count": 1,
+        "_confidence": 0.611,
+        "_sam_iou": 0.86,
+        "_area_ha": 2.168,
+        "_rectangularity": 0.611,
+        "_aspect_ratio": 2.14,
         "_imagery": "esri",
         "_capture_date": "2022-11-07"
       }
@@ -322,13 +1161,14 @@
         "industrial": "wellsite",
         "landuse": "industrial",
         "_model": "sam2",
+        "_prompt": "point",
         "_cluster": "kirkuk",
         "_pilot_idx": 28,
         "_well_ids": [
           6880454663
         ],
         "_well_count": 1,
-        "_confidence": 0.393,
+        "_confidence": 0.841,
         "_sam_iou": 0.027,
         "_area_ha": 0.754,
         "_rectangularity": 0.841,
@@ -370,13 +1210,14 @@
         "industrial": "wellsite",
         "landuse": "industrial",
         "_model": "sam2",
+        "_prompt": "point",
         "_cluster": "kirkuk",
         "_pilot_idx": 29,
         "_well_ids": [
           6880488035
         ],
         "_well_count": 1,
-        "_confidence": 0.368,
+        "_confidence": 0.586,
         "_sam_iou": 0.19,
         "_area_ha": 1.23,
         "_rectangularity": 0.586,
@@ -418,19 +1259,167 @@
         "industrial": "wellsite",
         "landuse": "industrial",
         "_model": "sam2",
+        "_prompt": "point",
         "_cluster": "kirkuk",
         "_pilot_idx": 30,
         "_well_ids": [
           6880487783
         ],
         "_well_count": 1,
-        "_confidence": 0.397,
+        "_confidence": 0.718,
         "_sam_iou": 0.134,
         "_area_ha": 0.89,
         "_rectangularity": 0.718,
         "_aspect_ratio": 1.35,
         "_imagery": "esri",
         "_capture_date": "2022-11-07"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              44.279538,
+              35.5677733
+            ],
+            [
+              44.2797551,
+              35.569272
+            ],
+            [
+              44.2778447,
+              35.5694567
+            ],
+            [
+              44.2776276,
+              35.567958
+            ],
+            [
+              44.279538,
+              35.5677733
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "industrial": "wellsite",
+        "landuse": "industrial",
+        "_model": "sam2",
+        "_prompt": "box",
+        "_cluster": "kirkuk",
+        "_pilot_idx": 31,
+        "_well_ids": [
+          6880483781
+        ],
+        "_well_count": 1,
+        "_confidence": 0.649,
+        "_sam_iou": 0.796,
+        "_area_ha": 2.918,
+        "_rectangularity": 0.649,
+        "_aspect_ratio": 1.04,
+        "_imagery": "esri",
+        "_capture_date": "2020-12-01"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              44.2797446,
+              35.5711727
+            ],
+            [
+              44.2800695,
+              35.5725755
+            ],
+            [
+              44.2778108,
+              35.5729247
+            ],
+            [
+              44.277486,
+              35.5715219
+            ],
+            [
+              44.2797446,
+              35.5711727
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "industrial": "wellsite",
+        "landuse": "industrial",
+        "_model": "sam2",
+        "_prompt": "box",
+        "_cluster": "kirkuk",
+        "_pilot_idx": 32,
+        "_well_ids": [
+          6880497802
+        ],
+        "_well_count": 1,
+        "_confidence": 0.708,
+        "_sam_iou": 0.195,
+        "_area_ha": 3.298,
+        "_rectangularity": 0.708,
+        "_aspect_ratio": 1.32,
+        "_imagery": "esri",
+        "_capture_date": "2020-12-01"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              44.2878028,
+              35.5708816
+            ],
+            [
+              44.2857566,
+              35.5712433
+            ],
+            [
+              44.2852787,
+              35.5694383
+            ],
+            [
+              44.2873248,
+              35.5690766
+            ],
+            [
+              44.2878028,
+              35.5708816
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "industrial": "wellsite",
+        "landuse": "industrial",
+        "_model": "sam2",
+        "_prompt": "box",
+        "_cluster": "kirkuk",
+        "_pilot_idx": 33,
+        "_well_ids": [
+          6880494090
+        ],
+        "_well_count": 1,
+        "_confidence": 0.732,
+        "_sam_iou": 0.129,
+        "_area_ha": 3.886,
+        "_rectangularity": 0.732,
+        "_aspect_ratio": 1.08,
+        "_imagery": "esri",
+        "_capture_date": "2020-12-01"
       }
     },
     {
@@ -466,19 +1455,118 @@
         "industrial": "wellsite",
         "landuse": "industrial",
         "_model": "sam2",
+        "_prompt": "point",
         "_cluster": "kirkuk",
         "_pilot_idx": 34,
         "_well_ids": [
           11191218449
         ],
         "_well_count": 1,
-        "_confidence": 0.357,
+        "_confidence": 0.754,
         "_sam_iou": 0.032,
         "_area_ha": 1.215,
         "_rectangularity": 0.754,
         "_aspect_ratio": 1.0,
         "_imagery": "esri",
         "_capture_date": "2022-12-09"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              44.2664373,
+              35.5758127
+            ],
+            [
+              44.268406,
+              35.5758126
+            ],
+            [
+              44.2684061,
+              35.5774968
+            ],
+            [
+              44.2664373,
+              35.5774968
+            ],
+            [
+              44.2664373,
+              35.5758127
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "industrial": "wellsite",
+        "landuse": "industrial",
+        "_model": "sam2",
+        "_prompt": "box",
+        "_cluster": "kirkuk",
+        "_pilot_idx": 35,
+        "_well_ids": [
+          6880481417
+        ],
+        "_well_count": 1,
+        "_confidence": 0.666,
+        "_sam_iou": 0.376,
+        "_area_ha": 3.332,
+        "_rectangularity": 0.666,
+        "_aspect_ratio": 1.05,
+        "_imagery": "esri",
+        "_capture_date": "2020-12-01"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              44.023921,
+              35.7485067
+            ],
+            [
+              44.0252616,
+              35.7487372
+            ],
+            [
+              44.024973,
+              35.7498525
+            ],
+            [
+              44.0236324,
+              35.749622
+            ],
+            [
+              44.023921,
+              35.7485067
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "industrial": "wellsite",
+        "landuse": "industrial",
+        "_model": "sam2",
+        "_prompt": "box",
+        "_cluster": "kirkuk",
+        "_pilot_idx": 38,
+        "_well_ids": [
+          7519628793
+        ],
+        "_well_count": 1,
+        "_confidence": 0.614,
+        "_sam_iou": 0.703,
+        "_area_ha": 1.566,
+        "_rectangularity": 0.614,
+        "_aspect_ratio": 1.02,
+        "_imagery": "esri",
+        "_capture_date": "2022-07-29"
       }
     },
     {
@@ -514,19 +1602,69 @@
         "industrial": "wellsite",
         "landuse": "industrial",
         "_model": "sam2",
+        "_prompt": "point",
         "_cluster": "kirkuk",
         "_pilot_idx": 45,
         "_well_ids": [
           7519624173
         ],
         "_well_count": 1,
-        "_confidence": 0.844,
+        "_confidence": 0.768,
         "_sam_iou": 0.906,
         "_area_ha": 0.229,
         "_rectangularity": 0.768,
         "_aspect_ratio": 1.78,
         "_imagery": "esri",
         "_capture_date": "2022-07-29"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              43.913842,
+              35.8324976
+            ],
+            [
+              43.9119757,
+              35.8338332
+            ],
+            [
+              43.9103476,
+              35.8323247
+            ],
+            [
+              43.9122139,
+              35.830989
+            ],
+            [
+              43.913842,
+              35.8324976
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "industrial": "wellsite",
+        "landuse": "industrial",
+        "_model": "sam2",
+        "_prompt": "box",
+        "_cluster": "kirkuk",
+        "_pilot_idx": 48,
+        "_well_ids": [
+          7519600670
+        ],
+        "_well_count": 1,
+        "_confidence": 0.635,
+        "_sam_iou": 0.058,
+        "_area_ha": 5.0,
+        "_rectangularity": 0.635,
+        "_aspect_ratio": 1.01,
+        "_imagery": "esri",
+        "_capture_date": "2022-07-18"
       }
     },
     {
@@ -562,13 +1700,14 @@
         "industrial": "wellsite",
         "landuse": "industrial",
         "_model": "sam2",
+        "_prompt": "point",
         "_cluster": "rumaila",
         "_pilot_idx": 1,
         "_well_ids": [
           9376604235
         ],
         "_well_count": 1,
-        "_confidence": 0.381,
+        "_confidence": 0.841,
         "_sam_iou": 0.004,
         "_area_ha": 1.862,
         "_rectangularity": 0.841,
@@ -610,17 +1749,67 @@
         "industrial": "wellsite",
         "landuse": "industrial",
         "_model": "sam2",
+        "_prompt": "point",
         "_cluster": "rumaila",
         "_pilot_idx": 2,
         "_well_ids": [
           9380190213
         ],
         "_well_count": 1,
-        "_confidence": 0.376,
+        "_confidence": 0.786,
         "_sam_iou": 0.041,
         "_area_ha": 1.151,
         "_rectangularity": 0.786,
         "_aspect_ratio": 1.54,
+        "_imagery": "esri",
+        "_capture_date": "2025-03-17"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              47.3754327,
+              30.157375
+            ],
+            [
+              47.3776696,
+              30.1573971
+            ],
+            [
+              47.3776456,
+              30.159223
+            ],
+            [
+              47.3754087,
+              30.1592008
+            ],
+            [
+              47.3754327,
+              30.157375
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "industrial": "wellsite",
+        "landuse": "industrial",
+        "_model": "sam2",
+        "_prompt": "box",
+        "_cluster": "rumaila",
+        "_pilot_idx": 3,
+        "_well_ids": [
+          9380212683
+        ],
+        "_well_count": 1,
+        "_confidence": 0.891,
+        "_sam_iou": 0.53,
+        "_area_ha": 4.364,
+        "_rectangularity": 0.891,
+        "_aspect_ratio": 1.06,
         "_imagery": "esri",
         "_capture_date": "2025-03-17"
       }
@@ -658,13 +1847,14 @@
         "industrial": "wellsite",
         "landuse": "industrial",
         "_model": "sam2",
+        "_prompt": "point",
         "_cluster": "rumaila",
         "_pilot_idx": 4,
         "_well_ids": [
           13014928073
         ],
         "_well_count": 1,
-        "_confidence": 0.308,
+        "_confidence": 0.67,
         "_sam_iou": 0.012,
         "_area_ha": 2.501,
         "_rectangularity": 0.67,
@@ -706,17 +1896,67 @@
         "industrial": "wellsite",
         "landuse": "industrial",
         "_model": "sam2",
+        "_prompt": "point",
         "_cluster": "rumaila",
         "_pilot_idx": 5,
         "_well_ids": [
           6910688722
         ],
         "_well_count": 1,
-        "_confidence": 0.366,
+        "_confidence": 0.813,
         "_sam_iou": 0.002,
         "_area_ha": 2.863,
         "_rectangularity": 0.813,
         "_aspect_ratio": 1.05,
+        "_imagery": "esri",
+        "_capture_date": "2025-03-17"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              47.3643753,
+              30.2897224
+            ],
+            [
+              47.3662752,
+              30.2895068
+            ],
+            [
+              47.3665609,
+              30.2914022
+            ],
+            [
+              47.364661,
+              30.2916179
+            ],
+            [
+              47.3643753,
+              30.2897224
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "industrial": "wellsite",
+        "landuse": "industrial",
+        "_model": "sam2",
+        "_prompt": "box",
+        "_cluster": "rumaila",
+        "_pilot_idx": 6,
+        "_well_ids": [
+          6910688757
+        ],
+        "_well_count": 1,
+        "_confidence": 0.754,
+        "_sam_iou": 0.056,
+        "_area_ha": 3.908,
+        "_rectangularity": 0.754,
+        "_aspect_ratio": 1.15,
         "_imagery": "esri",
         "_capture_date": "2025-03-17"
       }
@@ -754,13 +1994,14 @@
         "industrial": "wellsite",
         "landuse": "industrial",
         "_model": "sam2",
+        "_prompt": "point",
         "_cluster": "rumaila",
         "_pilot_idx": 7,
         "_well_ids": [
           6910688761
         ],
         "_well_count": 1,
-        "_confidence": 0.385,
+        "_confidence": 0.845,
         "_sam_iou": 0.008,
         "_area_ha": 2.076,
         "_rectangularity": 0.845,
@@ -802,13 +2043,14 @@
         "industrial": "wellsite",
         "landuse": "industrial",
         "_model": "sam2",
+        "_prompt": "point",
         "_cluster": "rumaila",
         "_pilot_idx": 8,
         "_well_ids": [
           6910698471
         ],
         "_well_count": 1,
-        "_confidence": 0.355,
+        "_confidence": 0.783,
         "_sam_iou": 0.006,
         "_area_ha": 2.857,
         "_rectangularity": 0.783,
@@ -850,13 +2092,14 @@
         "industrial": "wellsite",
         "landuse": "industrial",
         "_model": "sam2",
+        "_prompt": "point",
         "_cluster": "rumaila",
         "_pilot_idx": 9,
         "_well_ids": [
           6910698468
         ],
         "_well_count": 1,
-        "_confidence": 0.313,
+        "_confidence": 0.684,
         "_sam_iou": 0.01,
         "_area_ha": 3.875,
         "_rectangularity": 0.684,
@@ -898,13 +2141,14 @@
         "industrial": "wellsite",
         "landuse": "industrial",
         "_model": "sam2",
+        "_prompt": "point",
         "_cluster": "rumaila",
         "_pilot_idx": 11,
         "_well_ids": [
           13930747957
         ],
         "_well_count": 1,
-        "_confidence": 0.397,
+        "_confidence": 0.845,
         "_sam_iou": 0.031,
         "_area_ha": 3.365,
         "_rectangularity": 0.845,
@@ -946,13 +2190,14 @@
         "industrial": "wellsite",
         "landuse": "industrial",
         "_model": "sam2",
+        "_prompt": "point",
         "_cluster": "rumaila",
         "_pilot_idx": 12,
         "_well_ids": [
           8873102558
         ],
         "_well_count": 1,
-        "_confidence": 0.281,
+        "_confidence": 0.615,
         "_sam_iou": 0.007,
         "_area_ha": 3.248,
         "_rectangularity": 0.615,
@@ -994,13 +2239,14 @@
         "industrial": "wellsite",
         "landuse": "industrial",
         "_model": "sam2",
+        "_prompt": "point",
         "_cluster": "rumaila",
         "_pilot_idx": 13,
         "_well_ids": [
           13930737714
         ],
         "_well_count": 1,
-        "_confidence": 0.403,
+        "_confidence": 0.89,
         "_sam_iou": 0.004,
         "_area_ha": 3.948,
         "_rectangularity": 0.89,
@@ -1042,17 +2288,116 @@
         "industrial": "wellsite",
         "landuse": "industrial",
         "_model": "sam2",
+        "_prompt": "point",
         "_cluster": "rumaila",
         "_pilot_idx": 14,
         "_well_ids": [
           13088848779
         ],
         "_well_count": 1,
-        "_confidence": 0.387,
+        "_confidence": 0.84,
         "_sam_iou": 0.016,
         "_area_ha": 2.324,
         "_rectangularity": 0.84,
         "_aspect_ratio": 1.25,
+        "_imagery": "esri",
+        "_capture_date": "2025-01-15"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              47.3498457,
+              30.3867646
+            ],
+            [
+              47.3518154,
+              30.3867188
+            ],
+            [
+              47.3518697,
+              30.3884743
+            ],
+            [
+              47.3498999,
+              30.3885201
+            ],
+            [
+              47.3498457,
+              30.3867646
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "industrial": "wellsite",
+        "landuse": "industrial",
+        "_model": "sam2",
+        "_prompt": "box",
+        "_cluster": "rumaila",
+        "_pilot_idx": 15,
+        "_well_ids": [
+          14000954253
+        ],
+        "_well_count": 1,
+        "_confidence": 0.871,
+        "_sam_iou": 0.316,
+        "_area_ha": 3.689,
+        "_rectangularity": 0.871,
+        "_aspect_ratio": 1.03,
+        "_imagery": "esri",
+        "_capture_date": "2025-03-17"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              47.3221868,
+              30.4115359
+            ],
+            [
+              47.3239463,
+              30.4115359
+            ],
+            [
+              47.3239464,
+              30.413132
+            ],
+            [
+              47.3221868,
+              30.413132
+            ],
+            [
+              47.3221868,
+              30.4115359
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "industrial": "wellsite",
+        "landuse": "industrial",
+        "_model": "sam2",
+        "_prompt": "box",
+        "_cluster": "rumaila",
+        "_pilot_idx": 16,
+        "_well_ids": [
+          13088946448
+        ],
+        "_well_count": 1,
+        "_confidence": 0.904,
+        "_sam_iou": 0.965,
+        "_area_ha": 2.993,
+        "_rectangularity": 0.904,
+        "_aspect_ratio": 1.05,
         "_imagery": "esri",
         "_capture_date": "2025-01-15"
       }
@@ -1090,17 +2435,165 @@
         "industrial": "wellsite",
         "landuse": "industrial",
         "_model": "sam2",
+        "_prompt": "point",
         "_cluster": "rumaila",
         "_pilot_idx": 17,
         "_well_ids": [
           8873126300
         ],
         "_well_count": 1,
-        "_confidence": 0.805,
+        "_confidence": 0.872,
         "_sam_iou": 0.75,
         "_area_ha": 3.817,
         "_rectangularity": 0.872,
         "_aspect_ratio": 1.06,
+        "_imagery": "esri",
+        "_capture_date": "2024-12-22"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              47.3284042,
+              30.4293734
+            ],
+            [
+              47.3284042,
+              30.4278331
+            ],
+            [
+              47.3303729,
+              30.4278331
+            ],
+            [
+              47.3303729,
+              30.4293734
+            ],
+            [
+              47.3284042,
+              30.4293734
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "industrial": "wellsite",
+        "landuse": "industrial",
+        "_model": "sam2",
+        "_prompt": "box",
+        "_cluster": "rumaila",
+        "_pilot_idx": 18,
+        "_well_ids": [
+          8873083575
+        ],
+        "_well_count": 1,
+        "_confidence": 0.884,
+        "_sam_iou": 0.951,
+        "_area_ha": 3.231,
+        "_rectangularity": 0.884,
+        "_aspect_ratio": 1.11,
+        "_imagery": "esri",
+        "_capture_date": "2025-01-15"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              47.3697403,
+              30.4353317
+            ],
+            [
+              47.3696877,
+              30.4335321
+            ],
+            [
+              47.371787,
+              30.433486
+            ],
+            [
+              47.3718396,
+              30.4352856
+            ],
+            [
+              47.3697403,
+              30.4353317
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "industrial": "wellsite",
+        "landuse": "industrial",
+        "_model": "sam2",
+        "_prompt": "box",
+        "_cluster": "rumaila",
+        "_pilot_idx": 19,
+        "_well_ids": [
+          8873102552
+        ],
+        "_well_count": 1,
+        "_confidence": 0.961,
+        "_sam_iou": 0.098,
+        "_area_ha": 4.028,
+        "_rectangularity": 0.961,
+        "_aspect_ratio": 1.01,
+        "_imagery": "esri",
+        "_capture_date": "2024-12-22"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              47.3789692,
+              30.43528
+            ],
+            [
+              47.3789692,
+              30.4332819
+            ],
+            [
+              47.3812008,
+              30.4332819
+            ],
+            [
+              47.3812008,
+              30.43528
+            ],
+            [
+              47.3789692,
+              30.43528
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "industrial": "wellsite",
+        "landuse": "industrial",
+        "_model": "sam2",
+        "_prompt": "point",
+        "_cluster": "rumaila",
+        "_pilot_idx": 20,
+        "_well_ids": [
+          8873102553
+        ],
+        "_well_count": 1,
+        "_confidence": 0.857,
+        "_sam_iou": 0.008,
+        "_area_ha": 4.751,
+        "_rectangularity": 0.857,
+        "_aspect_ratio": 1.03,
         "_imagery": "esri",
         "_capture_date": "2024-12-22"
       }
@@ -1138,19 +2631,69 @@
         "industrial": "wellsite",
         "landuse": "industrial",
         "_model": "sam2",
+        "_prompt": "point",
         "_cluster": "rumaila",
         "_pilot_idx": 21,
         "_well_ids": [
           13088946452
         ],
         "_well_count": 1,
-        "_confidence": 0.375,
+        "_confidence": 0.828,
         "_sam_iou": 0.005,
         "_area_ha": 3.039,
         "_rectangularity": 0.828,
         "_aspect_ratio": 1.13,
         "_imagery": "esri",
         "_capture_date": "2025-01-15"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              47.3297285,
+              30.4597449
+            ],
+            [
+              47.3280041,
+              30.4598346
+            ],
+            [
+              47.3278927,
+              30.4582275
+            ],
+            [
+              47.3296171,
+              30.4581378
+            ],
+            [
+              47.3297285,
+              30.4597449
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "industrial": "wellsite",
+        "landuse": "industrial",
+        "_model": "sam2",
+        "_prompt": "box",
+        "_cluster": "rumaila",
+        "_pilot_idx": 22,
+        "_well_ids": [
+          13128418052
+        ],
+        "_well_count": 1,
+        "_confidence": 0.868,
+        "_sam_iou": 0.922,
+        "_area_ha": 2.962,
+        "_rectangularity": 0.868,
+        "_aspect_ratio": 1.08,
+        "_imagery": "esri",
+        "_capture_date": "2025-03-14"
       }
     },
     {
@@ -1186,13 +2729,14 @@
         "industrial": "wellsite",
         "landuse": "industrial",
         "_model": "sam2",
+        "_prompt": "point",
         "_cluster": "rumaila",
         "_pilot_idx": 23,
         "_well_ids": [
           13045413239
         ],
         "_well_count": 1,
-        "_confidence": 0.388,
+        "_confidence": 0.844,
         "_sam_iou": 0.015,
         "_area_ha": 2.855,
         "_rectangularity": 0.844,
@@ -1234,13 +2778,14 @@
         "industrial": "wellsite",
         "landuse": "industrial",
         "_model": "sam2",
+        "_prompt": "point",
         "_cluster": "rumaila",
         "_pilot_idx": 24,
         "_well_ids": [
           13045413223
         ],
         "_well_count": 1,
-        "_confidence": 0.764,
+        "_confidence": 0.765,
         "_sam_iou": 0.763,
         "_area_ha": 2.434,
         "_rectangularity": 0.765,
@@ -1256,24 +2801,24 @@
         "coordinates": [
           [
             [
-              47.3285384,
-              30.5529004
+              47.3280954,
+              30.545981
             ],
             [
-              47.330584,
-              30.5528595
+              47.3281088,
+              30.547784
             ],
             [
-              47.3306305,
-              30.5546011
+              47.325942,
+              30.5477961
             ],
             [
-              47.3285849,
-              30.554642
+              47.3259287,
+              30.545993
             ],
             [
-              47.3285384,
-              30.5529004
+              47.3280954,
+              30.545981
             ]
           ]
         ]
@@ -1282,17 +2827,67 @@
         "industrial": "wellsite",
         "landuse": "industrial",
         "_model": "sam2",
+        "_prompt": "point",
+        "_cluster": "rumaila",
+        "_pilot_idx": 25,
+        "_well_ids": [
+          13045385606
+        ],
+        "_well_count": 1,
+        "_confidence": 0.903,
+        "_sam_iou": 0.0,
+        "_area_ha": 4.158,
+        "_rectangularity": 0.903,
+        "_aspect_ratio": 1.04,
+        "_imagery": "esri",
+        "_capture_date": "2025-03-14"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              47.3285697,
+              30.5546825
+            ],
+            [
+              47.3284854,
+              30.5528706
+            ],
+            [
+              47.3309105,
+              30.5527861
+            ],
+            [
+              47.3309949,
+              30.554598
+            ],
+            [
+              47.3285697,
+              30.5546825
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "industrial": "wellsite",
+        "landuse": "industrial",
+        "_model": "sam2",
+        "_prompt": "point",
         "_cluster": "rumaila",
         "_pilot_idx": 26,
         "_well_ids": [
           13014262578
         ],
         "_well_count": 1,
-        "_confidence": 0.595,
-        "_sam_iou": 0.55,
-        "_area_ha": 3.793,
-        "_rectangularity": 0.65,
-        "_aspect_ratio": 1.02,
+        "_confidence": 0.83,
+        "_sam_iou": 0.914,
+        "_area_ha": 4.683,
+        "_rectangularity": 0.83,
+        "_aspect_ratio": 1.16,
         "_imagery": "esri",
         "_capture_date": "2025-03-14"
       }
@@ -1330,13 +2925,14 @@
         "industrial": "wellsite",
         "landuse": "industrial",
         "_model": "sam2",
+        "_prompt": "point",
         "_cluster": "rumaila",
         "_pilot_idx": 27,
         "_well_ids": [
           13014262582
         ],
         "_well_count": 1,
-        "_confidence": 0.855,
+        "_confidence": 0.88,
         "_sam_iou": 0.835,
         "_area_ha": 2.856,
         "_rectangularity": 0.88,
@@ -1378,17 +2974,67 @@
         "industrial": "wellsite",
         "landuse": "industrial",
         "_model": "sam2",
+        "_prompt": "point",
         "_cluster": "rumaila",
         "_pilot_idx": 28,
         "_well_ids": [
           13045413271
         ],
         "_well_count": 1,
-        "_confidence": 0.746,
+        "_confidence": 0.721,
         "_sam_iou": 0.766,
         "_area_ha": 3.975,
         "_rectangularity": 0.721,
         "_aspect_ratio": 1.61,
+        "_imagery": "esri",
+        "_capture_date": "2025-03-14"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              47.2931433,
+              30.5585242
+            ],
+            [
+              47.2930525,
+              30.5565498
+            ],
+            [
+              47.2952469,
+              30.5564742
+            ],
+            [
+              47.2953378,
+              30.5584486
+            ],
+            [
+              47.2931433,
+              30.5585242
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "industrial": "wellsite",
+        "landuse": "industrial",
+        "_model": "sam2",
+        "_prompt": "point",
+        "_cluster": "rumaila",
+        "_pilot_idx": 29,
+        "_well_ids": [
+          13045413270
+        ],
+        "_well_count": 1,
+        "_confidence": 0.619,
+        "_sam_iou": 0.444,
+        "_area_ha": 4.617,
+        "_rectangularity": 0.619,
+        "_aspect_ratio": 1.04,
         "_imagery": "esri",
         "_capture_date": "2025-03-14"
       }
@@ -1426,13 +3072,14 @@
         "industrial": "wellsite",
         "landuse": "industrial",
         "_model": "sam2",
+        "_prompt": "point",
         "_cluster": "rumaila",
         "_pilot_idx": 30,
         "_well_ids": [
           13045413283
         ],
         "_well_count": 1,
-        "_confidence": 0.731,
+        "_confidence": 0.867,
         "_sam_iou": 0.619,
         "_area_ha": 0.357,
         "_rectangularity": 0.867,
@@ -1474,13 +3121,14 @@
         "industrial": "wellsite",
         "landuse": "industrial",
         "_model": "sam2",
+        "_prompt": "point",
         "_cluster": "rumaila",
         "_pilot_idx": 31,
         "_well_ids": [
           13045413285
         ],
         "_well_count": 1,
-        "_confidence": 0.89,
+        "_confidence": 0.861,
         "_sam_iou": 0.914,
         "_area_ha": 3.48,
         "_rectangularity": 0.861,
@@ -1522,13 +3170,14 @@
         "industrial": "wellsite",
         "landuse": "industrial",
         "_model": "sam2",
+        "_prompt": "point",
         "_cluster": "rumaila",
         "_pilot_idx": 32,
         "_well_ids": [
           13014262528
         ],
         "_well_count": 1,
-        "_confidence": 0.362,
+        "_confidence": 0.801,
         "_sam_iou": 0.002,
         "_area_ha": 3.66,
         "_rectangularity": 0.801,
@@ -1570,13 +3219,14 @@
         "industrial": "wellsite",
         "landuse": "industrial",
         "_model": "sam2",
+        "_prompt": "point",
         "_cluster": "rumaila",
         "_pilot_idx": 33,
         "_well_ids": [
           8873137521
         ],
         "_well_count": 1,
-        "_confidence": 0.323,
+        "_confidence": 0.667,
         "_sam_iou": 0.041,
         "_area_ha": 2.541,
         "_rectangularity": 0.667,
@@ -1618,13 +3268,14 @@
         "industrial": "wellsite",
         "landuse": "industrial",
         "_model": "sam2",
+        "_prompt": "point",
         "_cluster": "rumaila",
         "_pilot_idx": 34,
         "_well_ids": [
           13014262314
         ],
         "_well_count": 1,
-        "_confidence": 0.264,
+        "_confidence": 0.583,
         "_sam_iou": 0.003,
         "_area_ha": 2.885,
         "_rectangularity": 0.583,
@@ -1666,13 +3317,14 @@
         "industrial": "wellsite",
         "landuse": "industrial",
         "_model": "sam2",
+        "_prompt": "point",
         "_cluster": "rumaila",
         "_pilot_idx": 35,
         "_well_ids": [
           13014262487
         ],
         "_well_count": 1,
-        "_confidence": 0.87,
+        "_confidence": 0.86,
         "_sam_iou": 0.879,
         "_area_ha": 3.411,
         "_rectangularity": 0.86,
@@ -1714,17 +3366,67 @@
         "industrial": "wellsite",
         "landuse": "industrial",
         "_model": "sam2",
+        "_prompt": "point",
         "_cluster": "rumaila",
         "_pilot_idx": 36,
         "_well_ids": [
           13014262481
         ],
         "_well_count": 1,
-        "_confidence": 0.838,
+        "_confidence": 0.866,
         "_sam_iou": 0.815,
         "_area_ha": 3.331,
         "_rectangularity": 0.866,
         "_aspect_ratio": 1.04,
+        "_imagery": "esri",
+        "_capture_date": "2025-03-14"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              47.3417913,
+              30.6343582
+            ],
+            [
+              47.3435829,
+              30.6337197
+            ],
+            [
+              47.3444756,
+              30.6355929
+            ],
+            [
+              47.3426839,
+              30.6362313
+            ],
+            [
+              47.3417913,
+              30.6343582
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "industrial": "wellsite",
+        "landuse": "industrial",
+        "_model": "sam2",
+        "_prompt": "point",
+        "_cluster": "rumaila",
+        "_pilot_idx": 37,
+        "_well_ids": [
+          13014262474
+        ],
+        "_well_count": 1,
+        "_confidence": 0.667,
+        "_sam_iou": 0.007,
+        "_area_ha": 4.174,
+        "_rectangularity": 0.667,
+        "_aspect_ratio": 1.21,
         "_imagery": "esri",
         "_capture_date": "2025-03-14"
       }
@@ -1762,19 +3464,216 @@
         "industrial": "wellsite",
         "landuse": "industrial",
         "_model": "sam2",
+        "_prompt": "point",
         "_cluster": "rumaila",
         "_pilot_idx": 38,
         "_well_ids": [
           13014262335
         ],
         "_well_count": 1,
-        "_confidence": 0.493,
+        "_confidence": 0.596,
         "_sam_iou": 0.408,
         "_area_ha": 3.122,
         "_rectangularity": 0.596,
         "_aspect_ratio": 1.02,
         "_imagery": "esri",
         "_capture_date": "2025-03-14"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              47.3827865,
+              30.6373418
+            ],
+            [
+              47.3847455,
+              30.6372202
+            ],
+            [
+              47.3849253,
+              30.6393846
+            ],
+            [
+              47.3829662,
+              30.6395062
+            ],
+            [
+              47.3827865,
+              30.6373418
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "industrial": "wellsite",
+        "landuse": "industrial",
+        "_model": "sam2",
+        "_prompt": "point",
+        "_cluster": "rumaila",
+        "_pilot_idx": 39,
+        "_well_ids": [
+          13014262338
+        ],
+        "_well_count": 1,
+        "_confidence": 0.608,
+        "_sam_iou": 0.002,
+        "_area_ha": 4.532,
+        "_rectangularity": 0.608,
+        "_aspect_ratio": 1.28,
+        "_imagery": "esri",
+        "_capture_date": "2024-12-22"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              47.3877403,
+              30.6558197
+            ],
+            [
+              47.3852033,
+              30.6558942
+            ],
+            [
+              47.3851348,
+              30.6541514
+            ],
+            [
+              47.3876718,
+              30.6540769
+            ],
+            [
+              47.3877403,
+              30.6558197
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "industrial": "wellsite",
+        "landuse": "industrial",
+        "_model": "sam2",
+        "_prompt": "point",
+        "_cluster": "rumaila",
+        "_pilot_idx": 40,
+        "_well_ids": [
+          13014262506
+        ],
+        "_well_count": 1,
+        "_confidence": 0.77,
+        "_sam_iou": 0.737,
+        "_area_ha": 4.706,
+        "_rectangularity": 0.77,
+        "_aspect_ratio": 1.26,
+        "_imagery": "esri",
+        "_capture_date": "2024-12-22"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              47.3126134,
+              30.6848646
+            ],
+            [
+              47.3108973,
+              30.684885
+            ],
+            [
+              47.3108623,
+              30.6826853
+            ],
+            [
+              47.3125784,
+              30.6826649
+            ],
+            [
+              47.3126134,
+              30.6848646
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "industrial": "wellsite",
+        "landuse": "industrial",
+        "_model": "sam2",
+        "_prompt": "point",
+        "_cluster": "rumaila",
+        "_pilot_idx": 42,
+        "_well_ids": [
+          13045413338
+        ],
+        "_well_count": 1,
+        "_confidence": 0.648,
+        "_sam_iou": 0.924,
+        "_area_ha": 4.012,
+        "_rectangularity": 0.648,
+        "_aspect_ratio": 1.48,
+        "_imagery": "esri",
+        "_capture_date": "2025-01-15"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              47.3393034,
+              30.6914605
+            ],
+            [
+              47.341324,
+              30.6914433
+            ],
+            [
+              47.3413447,
+              30.6932551
+            ],
+            [
+              47.339324,
+              30.6932723
+            ],
+            [
+              47.3393034,
+              30.6914605
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "industrial": "wellsite",
+        "landuse": "industrial",
+        "_model": "sam2",
+        "_prompt": "box",
+        "_cluster": "rumaila",
+        "_pilot_idx": 43,
+        "_well_ids": [
+          13014262400
+        ],
+        "_well_count": 1,
+        "_confidence": 0.9,
+        "_sam_iou": 0.315,
+        "_area_ha": 3.891,
+        "_rectangularity": 0.9,
+        "_aspect_ratio": 1.04,
+        "_imagery": "esri",
+        "_capture_date": "2025-01-15"
       }
     },
     {
@@ -1810,13 +3709,14 @@
         "industrial": "wellsite",
         "landuse": "industrial",
         "_model": "sam2",
+        "_prompt": "point",
         "_cluster": "rumaila",
         "_pilot_idx": 44,
         "_well_ids": [
           13014262403
         ],
         "_well_count": 1,
-        "_confidence": 0.797,
+        "_confidence": 0.845,
         "_sam_iou": 0.757,
         "_area_ha": 3.469,
         "_rectangularity": 0.845,
@@ -1858,17 +3758,67 @@
         "industrial": "wellsite",
         "landuse": "industrial",
         "_model": "sam2",
+        "_prompt": "point",
         "_cluster": "rumaila",
         "_pilot_idx": 45,
         "_well_ids": [
           13014262365
         ],
         "_well_count": 1,
-        "_confidence": 0.837,
+        "_confidence": 0.76,
         "_sam_iou": 0.9,
         "_area_ha": 3.787,
         "_rectangularity": 0.76,
         "_aspect_ratio": 1.32,
+        "_imagery": "esri",
+        "_capture_date": "2024-12-22"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              47.3973104,
+              30.6927857
+            ],
+            [
+              47.3973966,
+              30.6946769
+            ],
+            [
+              47.39517,
+              30.6947527
+            ],
+            [
+              47.3950837,
+              30.6928615
+            ],
+            [
+              47.3973104,
+              30.6927857
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "industrial": "wellsite",
+        "landuse": "industrial",
+        "_model": "sam2",
+        "_prompt": "box",
+        "_cluster": "rumaila",
+        "_pilot_idx": 46,
+        "_well_ids": [
+          13014262340
+        ],
+        "_well_count": 1,
+        "_confidence": 0.876,
+        "_sam_iou": 0.338,
+        "_area_ha": 4.482,
+        "_rectangularity": 0.876,
+        "_aspect_ratio": 1.02,
         "_imagery": "esri",
         "_capture_date": "2024-12-22"
       }
@@ -1906,17 +3856,67 @@
         "industrial": "wellsite",
         "landuse": "industrial",
         "_model": "sam2",
+        "_prompt": "point",
         "_cluster": "rumaila",
         "_pilot_idx": 47,
         "_well_ids": [
           13014262385
         ],
         "_well_count": 1,
-        "_confidence": 0.317,
+        "_confidence": 0.679,
         "_sam_iou": 0.021,
         "_area_ha": 0.535,
         "_rectangularity": 0.679,
         "_aspect_ratio": 2.2,
+        "_imagery": "esri",
+        "_capture_date": "2025-01-15"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              47.3102938,
+              30.7038611
+            ],
+            [
+              47.3083042,
+              30.7039157
+            ],
+            [
+              47.3082403,
+              30.7021756
+            ],
+            [
+              47.3102299,
+              30.702121
+            ],
+            [
+              47.3102938,
+              30.7038611
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "industrial": "wellsite",
+        "landuse": "industrial",
+        "_model": "sam2",
+        "_prompt": "box",
+        "_cluster": "rumaila",
+        "_pilot_idx": 48,
+        "_well_ids": [
+          13014262353
+        ],
+        "_well_count": 1,
+        "_confidence": 0.897,
+        "_sam_iou": 0.726,
+        "_area_ha": 3.682,
+        "_rectangularity": 0.897,
+        "_aspect_ratio": 1.01,
         "_imagery": "esri",
         "_capture_date": "2025-01-15"
       }
@@ -1954,13 +3954,14 @@
         "industrial": "wellsite",
         "landuse": "industrial",
         "_model": "sam2",
+        "_prompt": "point",
         "_cluster": "rumaila",
         "_pilot_idx": 49,
         "_well_ids": [
           13014262343
         ],
         "_well_count": 1,
-        "_confidence": 0.53,
+        "_confidence": 0.714,
         "_sam_iou": 0.379,
         "_area_ha": 1.638,
         "_rectangularity": 0.714,
@@ -2002,13 +4003,14 @@
         "industrial": "wellsite",
         "landuse": "industrial",
         "_model": "sam2",
+        "_prompt": "point",
         "_cluster": "rumaila",
         "_pilot_idx": 50,
         "_well_ids": [
           13974347260
         ],
         "_well_count": 1,
-        "_confidence": 0.854,
+        "_confidence": 0.803,
         "_sam_iou": 0.896,
         "_area_ha": 3.138,
         "_rectangularity": 0.803,

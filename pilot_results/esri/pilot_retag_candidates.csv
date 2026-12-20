@@ -1,0 +1,13 @@
+cluster,pilot_idx,well_osm_id,polygon,polygon_area_ha,osm_url
+kirkuk,6,13173435457,way/1433327969,0.73,https://www.openstreetmap.org/way/1433327969
+kirkuk,36,4560180081,way/460341976,1.14,https://www.openstreetmap.org/way/460341976
+kirkuk,37,4560074537,way/460334141,1.22,https://www.openstreetmap.org/way/460334141
+kirkuk,39,4558508849,way/460174716,0.87,https://www.openstreetmap.org/way/460174716
+kirkuk,40,4558711841,way/460197341,0.64,https://www.openstreetmap.org/way/460197341
+kirkuk,41,4558508812,way/460174710,0.64,https://www.openstreetmap.org/way/460174710
+kirkuk,42,4558508792,way/460174703,0.78,https://www.openstreetmap.org/way/460174703
+kirkuk,43,4558506968,way/460174700,0.67,https://www.openstreetmap.org/way/460174700
+kirkuk,44,4558711868,way/460197346,0.82,https://www.openstreetmap.org/way/460197346
+kirkuk,46,4558508809,way/460174707,0.67,https://www.openstreetmap.org/way/460174707
+kirkuk,47,4558649216,way/460189714,0.63,https://www.openstreetmap.org/way/460189714
+kirkuk,50,4559319987,way/460197321,0.81,https://www.openstreetmap.org/way/460197321
