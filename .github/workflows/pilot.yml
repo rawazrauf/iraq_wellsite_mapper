@@ -37,8 +37,8 @@ jobs:
       - name: Install CPU PyTorch + samgeo (SAM 2)
         run: |
           python -m pip install --upgrade pip
-          pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
-          pip install "segment-geospatial[samgeo2]" shapely pyproj geopandas rasterio mercantile pillow requests tqdm pandas scipy huggingface_hub
+          pip install "torch==2.6.0" "torchvision==0.21.0" --index-url https://download.pytorch.org/whl/cpu
+          pip install "torch==2.6.0" "torchvision==0.21.0" --extra-index-url https://download.pytorch.org/whl/cpu "segment-geospatial[samgeo2]" shapely pyproj geopandas rasterio mercantile pillow requests tqdm pandas scipy huggingface_hub
 
       - name: Build script from notebook
         run: |
@@ -47,7 +47,9 @@ jobs:
           grep -n '^IMAGERY_SOURCE\|^RUN_SAM' run_pilot.py
 
       - name: Run pilot
-        run: python run_pilot.py 2>&1 | tee pilot_log.txt
+        run: |
+          set -o pipefail
+          python run_pilot.py 2>&1 | tee pilot_log.txt
 
       - name: Commit outputs
         if: always()
