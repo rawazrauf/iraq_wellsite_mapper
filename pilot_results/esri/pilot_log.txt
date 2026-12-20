@@ -1,26 +1,38 @@
 Configured: imagery=esri, z=18, chip=300.0m, SAM2=True, SAM3=False
+Seeded Overpass cache from data/overpass_missing_wells.json
+Using cached Overpass result: pilot_outputs/overpass_missing_wells.json
+Total unmapped petroleum_well nodes in Iraq: 1990
+Excluded 36 mis-tagged / suspect nodes -> pilot_excluded_nodes.csv; 1954 wells remain
+Cluster 'rumaila': 821 unmapped wells in bbox -> sampled 50
+Cluster 'kirkuk': 193 unmapped wells in bbox -> sampled 50
 Querying https://overpass-api.de/api/interpreter (attempt 1)...
-  Error from https://overpass-api.de/api/interpreter: HTTPSConnectionPool(host='overpass-api.de', port=443): Max retries exceeded with url: /api/interpreter (Caused by NewConnectionError("HTTPSConnection(host='overpass-api.de', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable"))
+  Error from https://overpass-api.de/api/interpreter: HTTPSConnectionPool(host='overpass-api.de', port=443): Max retries exceeded with url: /api/interpreter (Caused by NewConnectionError("HTTPSConnection(host='overpass-api.de', port=443): Failed to establish a new connection: [Errno 111] Connection refused"))
+Querying https://overpass.private.coffee/api/interpreter (attempt 1)...
+  Error from https://overpass.private.coffee/api/interpreter: Expecting value: line 1 column 1 (char 0)
+Querying https://lz4.overpass-api.de/api/interpreter (attempt 1)...
+  Error from https://lz4.overpass-api.de/api/interpreter: HTTPSConnectionPool(host='lz4.overpass-api.de', port=443): Max retries exceeded with url: /api/interpreter (Caused by NewConnectionError("HTTPSConnection(host='lz4.overpass-api.de', port=443): Failed to establish a new connection: [Errno 111] Connection refused"))
 Querying https://overpass.kumi.systems/api/interpreter (attempt 1)...
   Error from https://overpass.kumi.systems/api/interpreter: Expecting value: line 1 column 1 (char 0)
-Querying https://lz4.overpass-api.de/api/interpreter (attempt 1)...
-  Error from https://lz4.overpass-api.de/api/interpreter: HTTPSConnectionPool(host='lz4.overpass-api.de', port=443): Max retries exceeded with url: /api/interpreter (Caused by NewConnectionError("HTTPSConnection(host='lz4.overpass-api.de', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable"))
 Querying https://overpass-api.de/api/interpreter (attempt 2)...
-  Error from https://overpass-api.de/api/interpreter: HTTPSConnectionPool(host='overpass-api.de', port=443): Max retries exceeded with url: /api/interpreter (Caused by NewConnectionError("HTTPSConnection(host='overpass-api.de', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable"))
+  Error from https://overpass-api.de/api/interpreter: HTTPSConnectionPool(host='overpass-api.de', port=443): Max retries exceeded with url: /api/interpreter (Caused by NewConnectionError("HTTPSConnection(host='overpass-api.de', port=443): Failed to establish a new connection: [Errno 111] Connection refused"))
+Querying https://overpass.private.coffee/api/interpreter (attempt 2)...
+  Error from https://overpass.private.coffee/api/interpreter: Expecting value: line 1 column 1 (char 0)
+Querying https://lz4.overpass-api.de/api/interpreter (attempt 2)...
+  Error from https://lz4.overpass-api.de/api/interpreter: HTTPSConnectionPool(host='lz4.overpass-api.de', port=443): Max retries exceeded with url: /api/interpreter (Caused by NewConnectionError("HTTPSConnection(host='lz4.overpass-api.de', port=443): Failed to establish a new connection: [Errno 111] Connection refused"))
 Querying https://overpass.kumi.systems/api/interpreter (attempt 2)...
   Error from https://overpass.kumi.systems/api/interpreter: Expecting value: line 1 column 1 (char 0)
-Querying https://lz4.overpass-api.de/api/interpreter (attempt 2)...
-  Error from https://lz4.overpass-api.de/api/interpreter: HTTPSConnectionPool(host='lz4.overpass-api.de', port=443): Max retries exceeded with url: /api/interpreter (Caused by NewConnectionError("HTTPSConnection(host='lz4.overpass-api.de', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable"))
 Querying https://overpass-api.de/api/interpreter (attempt 3)...
-  Error from https://overpass-api.de/api/interpreter: HTTPSConnectionPool(host='overpass-api.de', port=443): Max retries exceeded with url: /api/interpreter (Caused by NewConnectionError("HTTPSConnection(host='overpass-api.de', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable"))
+  Error from https://overpass-api.de/api/interpreter: HTTPSConnectionPool(host='overpass-api.de', port=443): Max retries exceeded with url: /api/interpreter (Caused by NewConnectionError("HTTPSConnection(host='overpass-api.de', port=443): Failed to establish a new connection: [Errno 111] Connection refused"))
+Querying https://overpass.private.coffee/api/interpreter (attempt 3)...
+  Error from https://overpass.private.coffee/api/interpreter: Expecting value: line 1 column 1 (char 0)
+Querying https://lz4.overpass-api.de/api/interpreter (attempt 3)...
+  Error from https://lz4.overpass-api.de/api/interpreter: HTTPSConnectionPool(host='lz4.overpass-api.de', port=443): Max retries exceeded with url: /api/interpreter (Caused by NewConnectionError("HTTPSConnection(host='lz4.overpass-api.de', port=443): Failed to establish a new connection: [Errno 111] Connection refused"))
 Querying https://overpass.kumi.systems/api/interpreter (attempt 3)...
   Error from https://overpass.kumi.systems/api/interpreter: Expecting value: line 1 column 1 (char 0)
-Querying https://lz4.overpass-api.de/api/interpreter (attempt 3)...
-  Error from https://lz4.overpass-api.de/api/interpreter: HTTPSConnectionPool(host='lz4.overpass-api.de', port=443): Max retries exceeded with url: /api/interpreter (Caused by NewConnectionError("HTTPSConnection(host='lz4.overpass-api.de', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable"))
 Traceback (most recent call last):
-  File "/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py", line 146, in <module>
-    gap_data = run_overpass(GAP_QUERY, WORK_DIR / "overpass_missing_wells.json")
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py", line 143, in run_overpass
+  File "/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py", line 281, in <module>
+    ex_data = run_overpass(existing_query, WORK_DIR / f"overpass_existing_{cluster_name}.json")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py", line 158, in run_overpass
     raise RuntimeError(f"All Overpass endpoints failed. Last error: {last_err}")
-RuntimeError: All Overpass endpoints failed. Last error: HTTPSConnectionPool(host='lz4.overpass-api.de', port=443): Max retries exceeded with url: /api/interpreter (Caused by NewConnectionError("HTTPSConnection(host='lz4.overpass-api.de', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable"))
+RuntimeError: All Overpass endpoints failed. Last error: Expecting value: line 1 column 1 (char 0)
