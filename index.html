@@ -29,6 +29,10 @@
   .corner.sel { background:#ff3b30; }
   .mid { width:16px !important; height:16px !important; margin:-8px 0 0 -8px !important; border-radius:50%; background:#fff9; border:2px solid #ffeb00; }
   .wellpin { width:14px !important; height:14px !important; margin:-7px 0 0 -7px !important; border-radius:50%; background:#e11; border:2px solid #fff; }
+  #map { position:relative; }
+  #loupe { position:absolute; top:12px; width:220px; height:220px; border-radius:50%; overflow:hidden; border:3px solid #ffeb00; box-shadow:0 4px 18px #000a; z-index:1500; display:none; pointer-events:none; }
+  #loupe::after { content:""; position:absolute; left:50%; top:50%; width:26px; height:26px; margin:-13px 0 0 -13px; pointer-events:none; z-index:1000;
+    background:linear-gradient(#ff3b30,#ff3b30) center/2px 100% no-repeat, linear-gradient(#ff3b30,#ff3b30) center/100% 2px no-repeat; }
   #done { display:none; padding:30px; text-align:center; }
 </style>
 </head>
@@ -44,7 +48,7 @@
     </select>
     <button id="login">Log in to OSM</button>
   </header>
-  <div id="map"></div>
+  <div id="map"><div id="loupe"></div></div>
   <div id="info"></div>
   <div id="bar">
     <button class="rej" id="bReject">Reject</button>
@@ -103,6 +107,35 @@ layers.bing.getTileUrl = function (c) { return `https://ecn.t${(c.x + c.y) % 4}.
 let curLayer = "esri"; layers.esri.addTo(map);
 $("imagery").onchange = (e) => { map.removeLayer(layers[curLayer]); curLayer = e.target.value; layers[curLayer].addTo(map); };
 
+// ---------- Magnifier: while dragging a corner, a round zoomed view shows what is under it ----------
+const LOUPE_ZOOM_STEP = 2;
+const loupeEl = $("loupe");
+// Leaflet must not take touches from the loupe; it lives inside #map but outside the map panes
+L.DomEvent.disableClickPropagation(loupeEl);
+const loupeMap = L.map(loupeEl, { zoomControl: false, attributionControl: false, dragging: false, touchZoom: false,
+  scrollWheelZoom: false, doubleClickZoom: false, boxZoom: false, keyboard: false, fadeAnimation: false, zoomAnimation: false });
+const loupeTiles = {
+  esri: L.tileLayer(layers.esri._url, { maxZoom: 21, maxNativeZoom: 19 }),
+  bing: L.tileLayer("", { maxZoom: 21, maxNativeZoom: 19 }),
+};
+loupeTiles.bing.getTileUrl = layers.bing.getTileUrl;
+let loupeLayer = null, loupeOutline = null;
+function loupeShow(latlng) {
+  if (loupeEl.style.display !== "block") {
+    loupeEl.style.display = "block"; loupeMap.invalidateSize();
+    if (loupeLayer !== loupeTiles[curLayer]) { if (loupeLayer) loupeMap.removeLayer(loupeLayer); loupeLayer = loupeTiles[curLayer].addTo(loupeMap); }
+  }
+  // put the loupe on the side away from the finger
+  const pt = map.latLngToContainerPoint(latlng);
+  const left = pt.x > map.getSize().x / 2;
+  loupeEl.style.left = left ? "12px" : ""; loupeEl.style.right = left ? "" : "12px";
+  loupeMap.setView(latlng, Math.min(map.getZoom() + LOUPE_ZOOM_STEP, 21), { animate: false });
+  const ll = corners.map((c) => c.getLatLng());
+  if (loupeOutline) loupeOutline.setLatLngs([...ll, ll[0]]);
+  else loupeOutline = L.polyline([...ll, ll[0]], { color: "#ffeb00", weight: 1.5, opacity: 0.9 }).addTo(loupeMap);
+}
+function loupeHide() { loupeEl.style.display = "none"; }
+
 let poly = null, corners = [], mids = [], selected = null, wellMarker = null, neighbours = L.layerGroup().addTo(map);
 
 function currentCoords() { return corners.map((m) => { const p = m.getLatLng(); return [+p.lng.toFixed(7), +p.lat.toFixed(7)]; }); }
@@ -117,8 +150,9 @@ function selectCorner(m) {
 }
 function addCorner(latlng, at) {
   const m = L.marker(latlng, { draggable: true, icon: L.divIcon({ className: "corner" }) }).addTo(map);
-  m.on("drag", () => { poly.setLatLngs(corners.map((c) => c.getLatLng())); renderMids(); });
+  m.on("drag", () => { poly.setLatLngs(corners.map((c) => c.getLatLng())); renderMids(); loupeShow(m.getLatLng()); });
   m.on("dragstart", () => selectCorner(m));
+  m.on("dragend", loupeHide);
   m.on("click", () => selectCorner(m));
   corners.splice(at, 0, m);
   return m;
@@ -130,7 +164,8 @@ function renderMids() {
     const mid = L.marker([(a.lat + b.lat) / 2, (a.lng + b.lng) / 2], { draggable: true, icon: L.divIcon({ className: "mid" }) }).addTo(map);
     const insert = (latlng) => { const m = addCorner(latlng, i + 1); poly.setLatLngs(corners.map((x) => x.getLatLng())); renderMids(); selectCorner(m); };
     mid.on("click", () => insert(mid.getLatLng()));
-    mid.on("dragend", () => insert(mid.getLatLng()));
+    mid.on("drag", () => loupeShow(mid.getLatLng()));
+    mid.on("dragend", () => { loupeHide(); insert(mid.getLatLng()); });
     mids.push(mid);
   });
 }
