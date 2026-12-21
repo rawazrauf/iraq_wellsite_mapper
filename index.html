@@ -73,7 +73,7 @@ const CONFIG = {
   CHANGESET_COMMENT: "Add wellsite areas around petroleum wells in Iraq (SAM-proposed, each human-validated on imagery) #IraqWellsiteMapper",
   OVERPASS: ["https://overpass-api.de/api/interpreter", "https://overpass.private.coffee/api/interpreter"],
 };
-const REDIRECT_URI = location.origin + location.pathname;
+const REDIRECT_URI = location.origin + location.pathname.replace(/index\.html$/, ""); // must match the registered URI exactly
 const STORE_KEY = "iwm_decisions_v1";
 
 // ---------------- Small helpers ----------------
