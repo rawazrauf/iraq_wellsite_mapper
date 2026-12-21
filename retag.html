@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>Iraq Wellsite Mapper — Retag</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+  :root { --bg:#16181d; --fg:#f2f2f2; --mut:#9aa0a6; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; height:100%; background:var(--bg); color:var(--fg); font:15px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+  #app { display:flex; flex-direction:column; height:100%; }
+  header { display:flex; gap:8px; align-items:center; padding:8px 10px; padding-top:max(8px, env(safe-area-inset-top)); background:#0f1115; flex-wrap:wrap; }
+  header .sp { flex:1; }
+  header a, header select, header span.btn { background:#262a33; color:var(--fg); border:1px solid #3a3f4b; border-radius:8px; padding:6px 10px; font-size:14px; text-decoration:none; }
+  #map { flex:1; min-height:0; }
+  #info { padding:6px 10px; font-size:13px; color:var(--mut); background:#0f1115; display:flex; gap:10px; flex-wrap:wrap; }
+  #info a { color:#8ab4f8; } #info b { color:var(--fg); font-weight:600; }
+  #bar { display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; padding:10px; background:#0f1115; }
+  #bar button { border:0; border-radius:12px; padding:16px 0; font-size:17px; font-weight:600; color:#fff; }
+  .acc { background:#1f9d55; } .rej { background:#d64545; } .skp { background:#4b5160; }
+  #bar2 { display:flex; gap:8px; padding:0 10px 10px; padding-bottom:max(10px, env(safe-area-inset-bottom)); background:#0f1115; }
+  #bar2 button { flex:1; background:#262a33; color:var(--fg); border:1px solid #3a3f4b; border-radius:10px; padding:10px 0; font-size:15px; }
+  #bar2 .up { background:#3b82f6; border-color:#3b82f6; font-weight:600; }
+  #toast { position:fixed; left:50%; top:70px; transform:translateX(-50%); background:#000c; padding:10px 14px; border-radius:10px; display:none; z-index:2000; max-width:90%; text-align:center; }
+  .wellpin { width:14px !important; height:14px !important; margin:-7px 0 0 -7px !important; border-radius:50%; background:#e11; border:2px solid #fff; }
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <b>Retag existing pads</b>
+    <span id="prog">…</span>
+    <span class="sp"></span>
+    <a href="./">← Draw pads</a>
+    <span class="btn" id="login">…</span>
+  </header>
+  <div id="map"></div>
+  <div id="info"></div>
+  <div id="bar">
+    <button class="rej" id="bReject">Not a pad</button>
+    <button class="skp" id="bSkip">Skip</button>
+    <button class="acc" id="bAccept">Tag as wellsite</button>
+  </div>
+  <div id="bar2">
+    <button id="bUndo">Undo</button>
+    <button id="bUpload" class="up">Upload (0)</button>
+  </div>
+</div>
+<div id="toast"></div>
+<script>
+"use strict";
+// Existing landuse=industrial polygons that contain an unmapped-pad petroleum well. One tap adds
+// industrial=wellsite to the existing way (all its other tags and nodes are kept as they are).
+const API = "https://api.openstreetmap.org";
+const SET = new URLSearchParams(location.search).get("set") || "basra";
+const DATA = `data/${SET}_retag.json`;
+const STORE = "iwm_retag_v1";
+const BATCH_MAX = 30;
+const COMMENT = "Tag existing industrial areas around petroleum wells in Iraq as industrial=wellsite (each checked on imagery) #IraqWellsiteMapper";
+
+const $ = (id) => document.getElementById(id);
+function toast(m, ms = 2500) { const t = $("toast"); t.textContent = m; t.style.display = "block"; clearTimeout(toast._t); toast._t = setTimeout(() => (t.style.display = "none"), ms); }
+function load(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
+function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+let items = [], idx = 0, decisions = load(STORE, {}), undoStack = [];
+const token = load("iwm_token", null); // same login as the drawing page (same site)
+
+const map = L.map("map", { zoomControl: false }).setView([30.5, 47.3], 16);
+L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", { maxZoom: 19, attribution: "Esri World Imagery" }).addTo(map);
+const layer = L.layerGroup().addTo(map);
+const wayCache = {};
+
+async function fetchWay(id) { // live way with its nodes, tags and version
+  const r = await fetch(`${API}/api/0.6/way/${id}/full.json`);
+  if (!r.ok) throw new Error(r.status === 410 ? "deleted in OSM" : "OSM " + r.status);
+  const j = await r.json();
+  const way = j.elements.find((e) => e.type === "way" && e.id === id);
+  const nodes = {}; for (const e of j.elements) if (e.type === "node") nodes[e.id] = [e.lat, e.lon];
+  return { way, latlngs: way.nodes.map((n) => nodes[n]) };
+}
+
+function counts() {
+  let a = 0, r = 0, u = 0; for (const it of items) { const d = decisions[it.id]; if (!d) continue; if (d === "accept") a++; else if (d === "reject") r++; else if (d === "uploaded") u++; }
+  $("prog").textContent = `${a + r + u}/${items.length} · ✓${a + u} ✗${r}`; $("bUpload").textContent = `Upload (${a})`;
+}
+function next(from) { for (let k = from; k < items.length; k++) if (!decisions[items[k].id]) return k; for (let k = 0; k < from; k++) if (!decisions[items[k].id]) return k; return -1; }
+
+async function show(k) {
+  counts(); layer.clearLayers();
+  if (k < 0) { $("info").textContent = "All reviewed. Upload any tagged pads."; return; }
+  idx = k; const it = items[k];
+  $("info").innerHTML = "Loading…";
+  try {
+    const w = wayCache[it.way] || (wayCache[it.way] = await fetchWay(it.way));
+    if (items[idx] !== it) return;
+    L.polygon(w.latlngs, { color: "#ff3bd4", weight: 3, fillOpacity: 0.08 }).addTo(layer);
+    L.marker([it.lat, it.lon], { icon: L.divIcon({ className: "wellpin" }), interactive: false }).addTo(layer);
+    map.fitBounds(L.latLngBounds(w.latlngs), { padding: [70, 70], maxZoom: 18 });
+    const tags = Object.entries(w.way.tags || {}).map(([k2, v]) => `${esc(k2)}=${esc(v)}`).join(" · ");
+    const done = (w.way.tags || {}).industrial === "wellsite";
+    $("info").innerHTML = `<span><a href="https://www.openstreetmap.org/way/${it.way}" target="_blank" rel="noopener">way ${it.way}</a></span><span><b>${tags || "no tags"}</b></span>` +
+      `<span><a href="https://www.openstreetmap.org/node/${it.well}" target="_blank" rel="noopener">well ${it.well}</a></span>` + (done ? `<span style="color:#ff6b6b">already tagged — skip</span>` : "");
+  } catch (e) { $("info").textContent = `way ${it.way}: ${e.message} — Skip it`; }
+}
+function decide(v) { const it = items[idx]; if (!it) return; decisions[it.id] = v; undoStack.push(it.id); save(STORE, decisions); show(next(idx + 1)); }
+$("bAccept").onclick = () => decide("accept");
+$("bReject").onclick = () => decide("reject");
+$("bSkip").onclick = () => show(next(idx + 1));
+$("bUndo").onclick = () => {
+  const id = undoStack.pop(); if (!id) return toast("Nothing to undo");
+  if (decisions[id] === "uploaded") { undoStack.push(id); return toast("Already uploaded"); }
+  delete decisions[id]; save(STORE, decisions); show(items.findIndex((i) => i.id === id));
+};
+
+// ---- upload: modify each way, adding industrial=wellsite and keeping everything else ----
+const xmlEsc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;" }[c]));
+async function api(method, path, body) {
+  const r = await fetch(`${API}/api/0.6/${path}`, { method, headers: { Authorization: `Bearer ${token}`, "Content-Type": "text/xml" }, body });
+  if (!r.ok) throw new Error(`${method} ${path}: ${r.status} ${await r.text()}`);
+  return r.text();
+}
+$("bUpload").onclick = async () => {
+  if (!token) return toast("Log in on the drawing page first (← Draw pads)", 4000);
+  const batch = items.filter((i) => decisions[i.id] === "accept").slice(0, BATCH_MAX);
+  if (!batch.length) return toast("Nothing tagged yet");
+  if (!confirm(`Add industrial=wellsite to ${batch.length} existing polygons in one changeset?`)) return;
+  $("bUpload").disabled = true;
+  try {
+    const mods = [], skipped = [];
+    for (const it of batch) {
+      const w = await fetchWay(it.way); wayCache[it.way] = w; // fresh version right before upload
+      if ((w.way.tags || {}).industrial === "wellsite") { skipped.push(it); continue; }
+      mods.push(w.way);
+    }
+    for (const it of skipped) decisions[it.id] = "uploaded";
+    if (mods.length) {
+      const cs = (await api("PUT", "changeset/create", `<osm><changeset><tag k="created_by" v="Iraq Wellsite Mapper"/><tag k="comment" v="${xmlEsc(COMMENT)}"/><tag k="source" v="Esri World Imagery"/><tag k="imagery_used" v="Esri World Imagery"/><tag k="hashtags" v="#IraqWellsiteMapper"/></changeset></osm>`)).trim();
+      const body = mods.map((w) => {
+        const tags = { ...(w.tags || {}), industrial: "wellsite" };
+        return `<way id="${w.id}" version="${w.version}" changeset="${cs}">${w.nodes.map((n) => `<nd ref="${n}"/>`).join("")}` +
+          Object.entries(tags).map(([k, v]) => `<tag k="${xmlEsc(k)}" v="${xmlEsc(v)}"/>`).join("") + `</way>`;
+      }).join("");
+      try { await api("POST", `changeset/${cs}/upload`, `<osmChange version="0.6" generator="Iraq Wellsite Mapper"><modify>${body}</modify></osmChange>`); }
+      finally { await api("PUT", `changeset/${cs}/close`, ""); }
+      const ids = new Set(mods.map((w) => w.id));
+      for (const it of batch) if (ids.has(it.way)) { decisions[it.id] = "uploaded"; delete wayCache[it.way]; }
+      toast(`Tagged ${mods.length} pads (changeset ${cs})${skipped.length ? `, ${skipped.length} already tagged` : ""}`, 6000);
+    } else toast("All already tagged");
+    save(STORE, decisions);
+  } catch (e) { toast("Upload failed: " + e.message, 8000); }
+  finally { $("bUpload").disabled = false; counts(); }
+};
+
+(async function init() {
+  $("login").textContent = token ? "Logged in ✓" : "Not logged in";
+  try { items = await (await fetch(DATA, { cache: "no-cache" })).json(); }
+  catch (e) { $("info").textContent = "No retag list for " + SET; return; }
+  show(next(0));
+})();
+</script>
+</body>
+</html>
