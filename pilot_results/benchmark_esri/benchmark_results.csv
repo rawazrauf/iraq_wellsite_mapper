@@ -12,13 +12,13 @@ sam2,basra,10,13014928033,way/1566735916,2.32,proposed,point,ok,0.276,0.793,56.3
 sam2,basra,11,6910688716,way/1550304963,4.8,proposed,box,ok,0.867,4.161,10.2,accept
 sam2,basra,12,6910688711,way/1550328863,3.61,proposed,point,ok,0.835,3.657,13.2,accept
 sam2,basra,13,6910688717,way/1550328861,3.29,proposed,point,ok,0.807,3.735,17.9,accept
-sam2,basra,14,13014928045,way/1550328862,3.95,no_pad_found,point,area_too_small|box:box_filled,,,,miss
+sam2,basra,14,13014928045,way/1550328862,3.95,proposed,box,ok,0.889,3.819,9.9,accept
 sam2,basra,15,6910688710,way/1566580634,3.19,proposed,point,ok,0.132,0.426,44.8,reject
 sam2,basra,16,14101614286,way/1566740995,2.87,proposed,point,ok,0.378,1.136,34.2,reject
 sam2,basra,17,14267054758,way/1566740983,3.37,proposed,point,ok,0.909,3.135,4.8,accept
 sam2,basra,18,14265292449,way/1566580629,4.19,proposed,box,ok,0.729,3.409,5.9,nudge
 sam2,basra,19,6910688701,way/1566580626,3.18,proposed,box,ok,0.823,3.498,10.4,accept
-sam2,basra,20,14101614254,way/1550409088,3.27,no_pad_found,point,area_too_small|box:box_filled,,,,miss
+sam2,basra,20,14101614254,way/1550409088,3.27,proposed,box,ok,0.887,3.691,6.4,accept
 sam2,basra,21,6910761834,way/1566740967,4.19,proposed,point,ok,0.669,2.89,29.3,nudge
 sam2,basra,22,6910761831,way/1550409106,2.7,proposed,point,ok,0.675,3.951,29.6,nudge
 sam2,basra,23,13930747962,way/1550409107,3.26,proposed,box,ok,0.365,1.21,49.1,reject
@@ -27,7 +27,7 @@ sam2,basra,25,6910761846,way/1566740964,3.37,no_pad_found,point,area_too_large,,
 sam2,basra,26,6910761840,way/1550409117,3.47,proposed,point,ok,0.717,4.467,11.6,nudge
 sam2,basra,27,13014928012,way/1536952617,4.07,proposed,point,ok,0.722,4.87,27.0,nudge
 sam2,basra,28,6910761877,way/1550409130,2.61,proposed,point,ok,0.603,4.273,33.5,nudge
-sam2,basra,29,13014928019,way/1566740948,4.48,no_pad_found,point,area_too_small|box:box_filled,,,,miss
+sam2,basra,29,13014928019,way/1566740948,4.48,proposed,box,ok,0.726,3.939,5.8,nudge
 sam2,basra,30,14000920441,way/1536949835,2.75,proposed,point,ok,0.725,3.593,26.2,nudge
 sam2,basra,31,14267054581,way/1566740956,3.51,proposed,point,ok,0.834,4.203,11.0,accept
 sam2,basra,32,14000920462,way/1536949838,3.94,proposed,point,ok,0.057,0.223,16.2,reject
@@ -47,7 +47,7 @@ sam2,basra,45,14101671623,way/1550413094,4.3,proposed,point,ok,0.047,0.201,25.3,
 sam2,basra,46,13119110289,way/1550413107,3.01,no_pad_found,point,area_too_small|box:overlaps_existing_wellsite,,,,miss
 sam2,basra,47,13084971790,way/1550413114,3.62,proposed,point,ok,0.942,3.564,4.1,accept
 sam2,basra,48,13119110294,way/1550415651,3.17,proposed,point,ok,0.881,3.597,7.3,accept
-sam2,basra,49,13014262325,way/1527193101,3.99,no_pad_found,point,area_too_small|box:box_filled,,,,miss
+sam2,basra,49,13014262325,way/1527193101,3.99,proposed,box,ok,0.894,3.784,9.3,accept
 sam2,basra,50,13014224883,way/1416162961,3.42,proposed,point,ok,0.846,3.158,10.5,accept
 sam2,kirkuk,1,11001998980,way/1533361218,1.89,proposed,point,ok,0.535,3.532,20.0,nudge
 sam2,kirkuk,2,6880497801,way/1433327973,1.4,proposed,point,ok,0.804,1.706,2.7,accept
@@ -95,7 +95,7 @@ sam2,kirkuk,43,4558398694,way/460174732,0.63,proposed,point,ok,0.417,0.479,23.4,
 sam2,kirkuk,44,4558508886,way/460174723,0.56,no_pad_found,point,area_too_small|box:low_rectangularity,,,,miss
 sam2,kirkuk,45,7519628765,way/1433329938,0.82,proposed,point,ok,0.501,1.296,30.5,nudge
 sam2,kirkuk,46,4558649193,way/460189709,0.75,proposed,point,ok,0.714,0.996,9.9,nudge
-sam2,kirkuk,47,4558649199,way/460189713,0.23,no_pad_found,point,area_too_small|box:box_filled,,,,miss
+sam2,kirkuk,47,4558649199,way/460189713,0.23,proposed,box,ok,0.06,3.826,6.4,reject
 sam2,kirkuk,48,4558649160,way/306379965,0.56,proposed,point,ok,0.749,0.709,8.4,nudge
 sam2,kirkuk,49,4558649272,way/460189726,0.68,proposed,box,ok,0.199,3.407,13.9,reject
 sam2,kirkuk,50,4559320037,way/460255520,0.75,proposed,point,ok,0.485,1.553,5.6,reject
