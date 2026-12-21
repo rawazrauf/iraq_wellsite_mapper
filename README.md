@@ -11,3 +11,8 @@ Pilot: 100 random wells (50 Rumaila, 50 Kirkuk) to measure accept / nudge / reje
 - `iraq_wellsite_pilot.ipynb` — the pilot (runs in Colab with GPU; SAM 2 + SAM 3)
 - `.github/workflows/pilot.yml` — the same pilot on GitHub Actions (CPU, SAM 2 only)
 - `pilot_results/` — contact sheets, proposed pads (GeoJSON), summary CSV
+
+## Validator
+`index.html` (GitHub Pages): one proposed pad at a time over Esri/Bing; drag corners to nudge, Accept / Reject / Skip / Undo;
+uploads accepted pads to OSM in changesets of max 30, in geographic order, after a live check for pads mapped since detection.
+Tags: `industrial=wellsite` + `landuse=industrial` only. Input: `data/basra_candidates.geojson` (from the Basra production run).
