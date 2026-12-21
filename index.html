@@ -71,7 +71,6 @@ const CONFIG = {
   BATCH_MAX: 30,
   TAGS: { industrial: "wellsite", landuse: "industrial" },
   CHANGESET_COMMENT: "Add wellsite areas around petroleum wells in Iraq (SAM-proposed, each human-validated on imagery) #IraqWellsiteMapper",
-  OVERPASS: ["https://overpass-api.de/api/interpreter", "https://overpass.private.coffee/api/interpreter"],
 };
 const REDIRECT_URI = location.origin + location.pathname.replace(/index\.html$/, ""); // must match the registered URI exactly
 const STORE_KEY = "iwm_decisions_v1";
@@ -215,31 +214,34 @@ $("login").onclick = () => (token ? toast("Already logged in") : login());
 
 // ---------------- Upload ----------------
 async function overlappingExisting(batch) {
-  // Live check: any wellsite / landuse=industrial way now intersecting each pad's bbox (mapped since detection)
-  let s = 90, w = 180, n = -90, e = -180;
-  for (const f of batch) for (const c of decisions[f.properties.id].coords) { s = Math.min(s, c[1]); n = Math.max(n, c[1]); w = Math.min(w, c[0]); e = Math.max(e, c[0]); }
-  const q = `[out:json][timeout:60];(way["industrial"="wellsite"](${s},${w},${n},${e});way["landuse"="industrial"](${s},${w},${n},${e}););out geom;`;
-  for (const url of CONFIG.OVERPASS) {
-    try {
-      const r = await fetch(url, { method: "POST", body: new URLSearchParams({ data: q }) });
-      if (!r.ok) continue;
-      const j = await r.json();
-      const ways = j.elements.filter((x) => x.geometry);
-      const hits = new Set();
-      for (const f of batch) {
-        const cs = decisions[f.properties.id].coords;
-        const box = [Math.min(...cs.map((c) => c[0])), Math.min(...cs.map((c) => c[1])), Math.max(...cs.map((c) => c[0])), Math.max(...cs.map((c) => c[1]))];
-        for (const wy of ways) {
-          const area = wy.bounds ? (wy.bounds.maxlat - wy.bounds.minlat) * (wy.bounds.maxlon - wy.bounds.minlon) : 0;
-          if (wy.tags.landuse === "industrial" && wy.tags.industrial !== "wellsite" && area > 0.001) continue; // big oilfield polygons don't count
-          if (wy.geometry.some((p) => p.lon >= box[0] && p.lon <= box[2] && p.lat >= box[1] && p.lat <= box[3]) ||
-              (wy.bounds && wy.bounds.minlon <= box[0] && wy.bounds.maxlon >= box[2] && wy.bounds.minlat <= box[1] && wy.bounds.maxlat >= box[3])) { hits.add(f.properties.id); break; }
-        }
-      }
-      return hits;
-    } catch (err) { /* try next mirror */ }
+  // Live check, one small OSM API /map call per pad (same server as the upload; Overpass proved unreliable).
+  // A pad is a duplicate if a wellsite or small landuse=industrial way now touches its footprint.
+  const hits = new Set();
+  for (const f of batch) {
+    const cs = decisions[f.properties.id].coords;
+    const box = [Math.min(...cs.map((c) => c[0])), Math.min(...cs.map((c) => c[1])), Math.max(...cs.map((c) => c[0])), Math.max(...cs.map((c) => c[1]))];
+    let r = null;
+    for (let attempt = 0; attempt < 3 && !(r && r.ok); attempt++) {
+      try { r = await fetch(`${CONFIG.API_URL}/api/0.6/map?bbox=${box.join(",")}`); } catch (e) { r = null; }
+      if (!(r && r.ok)) await new Promise((res) => setTimeout(res, 1500 * (attempt + 1)));
+    }
+    if (!(r && r.ok)) throw new Error(`OSM API check failed (${r ? r.status : "network"})`);
+    const doc = new DOMParser().parseFromString(await r.text(), "text/xml");
+    const nodes = {};
+    for (const n of doc.getElementsByTagName("node")) nodes[n.getAttribute("id")] = [+n.getAttribute("lon"), +n.getAttribute("lat")];
+    for (const w of doc.getElementsByTagName("way")) {
+      const tags = {}; for (const t of w.getElementsByTagName("tag")) tags[t.getAttribute("k")] = t.getAttribute("v");
+      if (tags.industrial !== "wellsite" && tags.landuse !== "industrial") continue;
+      const pts = [...w.getElementsByTagName("nd")].map((nd) => nodes[nd.getAttribute("ref")]).filter(Boolean);
+      if (!pts.length) continue;
+      const wb = [Math.min(...pts.map((p) => p[0])), Math.min(...pts.map((p) => p[1])), Math.max(...pts.map((p) => p[0])), Math.max(...pts.map((p) => p[1]))];
+      if (tags.industrial !== "wellsite" && (wb[2] - wb[0]) * (wb[3] - wb[1]) > 0.001) continue; // big oilfield polygons don't count
+      const nodeInside = pts.some((p) => p[0] >= box[0] && p[0] <= box[2] && p[1] >= box[1] && p[1] <= box[3]);
+      const covers = wb[0] <= box[0] && wb[2] >= box[2] && wb[1] <= box[1] && wb[3] >= box[3];
+      if (nodeInside || covers) { hits.add(f.properties.id); break; }
+    }
   }
-  throw new Error("Overpass unavailable for the duplicate check");
+  return hits;
 }
 function osmChangeXml(batch, csId) {
   let nid = -1, wid = -1; const parts = [];
