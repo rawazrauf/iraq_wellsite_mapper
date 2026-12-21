@@ -1,0 +1,134 @@
+name: Region production run (SAM 2, CPU, 4 shards)
+
+# Start: commit a region name (south, wasit, ...) into run_region.trigger, or run manually
+on:
+  push:
+    branches: [main]
+    paths:
+      - "run_region.trigger"
+  workflow_dispatch:
+    inputs:
+      region:
+        description: "Region (see REGIONS in the notebook)"
+        default: "south"
+
+permissions:
+  contents: write
+
+jobs:
+  shard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    env:
+      PILOT_MODE: run
+      REGION: ${{ inputs.region }}
+      SHARD_INDEX: ${{ matrix.shard }}
+      SHARD_COUNT: "4"
+      RUN_SAM2: "1"
+      RUN_SAM3: "0"
+      SAM2_BUILD_CUDA: "0"
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Region from trigger file
+        if: ${{ !inputs.region }}
+        run: echo "REGION=$(tr -d '[:space:]' < run_region.trigger)" >> "$GITHUB_ENV"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install CPU PyTorch + samgeo (SAM 2)
+        run: |
+          python -m pip install --upgrade pip
+          pip install "torch==2.6.0" "torchvision==0.21.0" --index-url https://download.pytorch.org/whl/cpu
+          pip install "torch==2.6.0" "torchvision==0.21.0" --extra-index-url https://download.pytorch.org/whl/cpu "segment-geospatial[samgeo2]" shapely pyproj geopandas rasterio mercantile pillow requests tqdm pandas scipy huggingface_hub
+      - name: Build script from notebook
+        run: python scripts/nb_to_script.py iraq_wellsite_pilot.ipynb run_pilot.py
+      - name: Run shard
+        run: |
+          set -o pipefail
+          python run_pilot.py 2>&1 | tee shard_log.txt
+      - name: Keep shard outputs
+        if: always()
+        run: |
+          mkdir -p out
+          cp pilot_outputs/candidates.geojson pilot_outputs/pilot_summary.csv out/ 2>/dev/null || true
+          cp shard_log.txt out/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shard-${{ matrix.shard }}
+          path: out/
+
+  merge:
+    needs: shard
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Region from trigger file
+        run: echo "REGION=${{ inputs.region }}" >> "$GITHUB_ENV"; [ -n "${{ inputs.region }}" ] || echo "REGION=$(tr -d '[:space:]' < run_region.trigger)" >> "$GITHUB_ENV"
+      - run: pip install shapely
+      - uses: actions/download-artifact@v4
+        with:
+          path: shards
+      - name: Merge shards into the validator input
+        run: |
+          python3 - <<'PY'
+          import json, glob, csv, os, math
+          REGION = os.environ["REGION"]
+          feats, rows = [], []
+          for d in sorted(glob.glob("shards/shard-*")):
+              f = os.path.join(d, "candidates.geojson")
+              if os.path.exists(f):
+                  feats += json.load(open(f))["features"]
+              s = os.path.join(d, "pilot_summary.csv")
+              if os.path.exists(s):
+                  rows += list(csv.DictReader(open(s)))
+          # geographic order: 0.05 deg rows, snake west/east, so batches stay compact
+          def key(ft):
+              p = ft["properties"]; r = math.floor((40.0 - p["well_lat"]) / 0.05)
+              return (r, p["well_lon"] if r % 2 == 0 else -p["well_lon"])
+          feats.sort(key=key)
+          # cross-shard dedupe: two wells on one pad -> keep the first, list both wells
+          from shapely.geometry import shape, Point
+          from shapely.strtree import STRtree
+          g = [shape(x["geometry"]) for x in feats]; t = STRtree(g); drop = set()
+          for i, a in enumerate(g):
+              if i in drop: continue
+              for j in sorted(int(j) for j in t.query(a)):
+                  if j <= i or j in drop: continue
+                  inter = a.intersection(g[j]).area
+                  if inter <= 0: continue
+                  pj = feats[j]["properties"]
+                  if inter / a.union(g[j]).area >= 0.3 or a.contains(Point(pj["well_lon"], pj["well_lat"])):
+                      drop.add(j)
+                      feats[i]["properties"]["wells"] += [w for w in pj["wells"] if w not in feats[i]["properties"]["wells"]]
+          feats = [x for k, x in enumerate(feats) if k not in drop]
+          print(f"dedupe: merged {len(drop)} duplicate pads")
+          if not feats:
+              raise SystemExit("No candidates found in the shard artifacts - refusing to overwrite data/" + REGION + "_candidates.geojson")
+          os.makedirs("data", exist_ok=True)
+          json.dump({"type": "FeatureCollection", "features": feats}, open(f"data/{REGION}_candidates.geojson", "w"))
+          os.makedirs(f"pilot_results/run_{REGION}", exist_ok=True)
+          if rows:
+              with open(f"pilot_results/run_{REGION}/summary.csv", "w", newline="") as fh:
+                  w = csv.DictWriter(fh, fieldnames=rows[0].keys()); w.writeheader(); w.writerows(rows)
+          st = {}
+          for r in rows: st[r["status"]] = st.get(r["status"], 0) + 1
+          print(f"{len(feats)} candidate pads from {len(rows)} wells; statuses: {st}")
+          PY
+          mkdir -p pilot_results/run_${REGION} && cp shards/shard-*/shard_log.txt pilot_results/run_${REGION}/ 2>/dev/null || true
+          for d in shards/shard-*; do cp "$d/shard_log.txt" "pilot_results/run_${REGION}/$(basename $d)_log.txt" 2>/dev/null || true; done
+          rm -f pilot_results/run_${REGION}/shard_log.txt
+      - name: Commit
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add data/${REGION}_candidates.geojson pilot_results/run_${REGION}
+          git commit -m "${REGION} candidates for the validator" || echo "nothing to commit"
+          git pull --rebase -X theirs -q
+          git push

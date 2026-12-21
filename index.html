@@ -45,6 +45,10 @@
     <b>Wellsite Validator</b>
     <span id="prog">…</span>
     <span class="sp"></span>
+    <select id="region" aria-label="Region">
+      <option value="basra">Basra</option>
+      <option value="south">Maysan · Dhi Qar · Muthanna</option>
+    </select>
     <select id="imagery" aria-label="Imagery">
       <option value="esri">Esri</option>
       <option value="bing">Bing</option>
@@ -77,13 +81,21 @@ const CONFIG = {
   OSM_CLIENT_ID: "pPovoF_Pci96CtanXTkKiAOxVGU1p1eTapaPrq0RhoY",
   OSM_URL: "https://www.openstreetmap.org",
   API_URL: "https://api.openstreetmap.org",
-  CANDIDATES: "data/basra_candidates.geojson",
+  REGIONS: ["basra", "south"],
   BATCH_MAX: 30,
   TAGS: { industrial: "wellsite", landuse: "industrial" },
   CHANGESET_COMMENT: "Add wellsite areas around petroleum wells in Iraq (SAM-proposed, each human-validated on imagery) #IraqWellsiteMapper",
 };
 const REDIRECT_URI = location.origin + location.pathname.replace(/index\.html$/, ""); // must match the registered URI exactly
-const STORE_KEY = "iwm_decisions_v1";
+const STORE_KEY = "iwm_decisions_v1"; // shared across regions: keys are well ids
+const REGION = (() => {
+  const q = new URLSearchParams(location.search).get("region");
+  let r = q || (() => { try { return localStorage.getItem("iwm_region"); } catch (e) { return null; } })() || "basra";
+  if (!CONFIG.REGIONS.includes(r)) r = "basra";
+  try { localStorage.setItem("iwm_region", r); } catch (e) {}
+  return r;
+})();
+CONFIG.CANDIDATES = `data/${REGION}_candidates.geojson`;
 
 // ---------------- Small helpers ----------------
 const $ = (id) => document.getElementById(id);
@@ -438,11 +450,14 @@ $("bUpload").onclick = async () => {
 };
 
 // ---------------- Start ----------------
+$("region").value = REGION;
+$("region").onchange = (e) => { try { localStorage.setItem("iwm_region", e.target.value); } catch (err) {} location.href = REDIRECT_URI + "?region=" + e.target.value; };
 (async function init() {
   await handleRedirect().catch((e) => toast("Login error: " + e.message, 5000));
   whoAmI().catch(() => {});
   try {
     const r = await fetch(CONFIG.CANDIDATES, { cache: "no-cache" });
+    if (!r.ok) { $("info").textContent = "This region is still being processed — check back later."; return; }
     features = (await r.json()).features;
   } catch (e) { $("info").textContent = "Could not load candidates (" + CONFIG.CANDIDATES + ")"; return; }
   show(nextUndecided(0));
