@@ -4,9 +4,7 @@ on:
   push:
     branches: [main]
     paths:
-      - "iraq_wellsite_pilot.ipynb"
-      - ".github/workflows/pilot.yml"
-      - "scripts/**"
+      - "run_pilot.trigger"
   workflow_dispatch:
     inputs:
       imagery:
