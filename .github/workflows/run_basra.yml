@@ -99,5 +99,5 @@ jobs:
           git config user.email "github-actions@users.noreply.github.com"
           git add data/basra_candidates.geojson pilot_results/run_basra
           git commit -m "Basra candidates for the validator" || echo "nothing to commit"
-          git pull --rebase -q || true
+          git pull --rebase -X theirs -q
           git push
