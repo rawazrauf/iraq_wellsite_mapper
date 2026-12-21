@@ -56,7 +56,7 @@ jobs:
 
   merge:
     needs: shard
-    if: always()
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -80,6 +80,8 @@ jobs:
               p = ft["properties"]; r = int((31.4 - p["well_lat"]) / 0.05)
               return (r, p["well_lon"] if r % 2 == 0 else -p["well_lon"])
           feats.sort(key=key)
+          if not feats:
+              raise SystemExit("No candidates found in the shard artifacts - refusing to overwrite data/basra_candidates.geojson")
           os.makedirs("data", exist_ok=True)
           json.dump({"type": "FeatureCollection", "features": feats}, open("data/basra_candidates.geojson", "w"))
           os.makedirs("pilot_results/run_basra", exist_ok=True)
