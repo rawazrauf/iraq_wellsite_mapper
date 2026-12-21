@@ -26,6 +26,8 @@
   #bar2 .up { background:var(--acc); border-color:var(--acc); font-weight:600; }
   #toast { position:fixed; left:50%; top:70px; transform:translateX(-50%); background:#000c; padding:10px 14px; border-radius:10px; display:none; z-index:2000; max-width:90%; text-align:center; }
   .corner { width:22px !important; height:22px !important; margin:-11px 0 0 -11px !important; border-radius:50%; background:#ffeb00; border:3px solid #000; }
+  .corner.sel { background:#ff3b30; }
+  .mid { width:16px !important; height:16px !important; margin:-8px 0 0 -8px !important; border-radius:50%; background:#fff9; border:2px solid #ffeb00; }
   .wellpin { width:14px !important; height:14px !important; margin:-7px 0 0 -7px !important; border-radius:50%; background:#e11; border:2px solid #fff; }
   #done { display:none; padding:30px; text-align:center; }
 </style>
@@ -52,6 +54,7 @@
   <div id="bar2">
     <button id="bUndo">Undo</button>
     <button id="bReset">Reset shape</button>
+    <button id="bDelPt">Remove point</button>
     <button id="bUpload" class="up">Upload (0)</button>
   </div>
 </div>
@@ -100,23 +103,53 @@ layers.bing.getTileUrl = function (c) { return `https://ecn.t${(c.x + c.y) % 4}.
 let curLayer = "esri"; layers.esri.addTo(map);
 $("imagery").onchange = (e) => { map.removeLayer(layers[curLayer]); curLayer = e.target.value; layers[curLayer].addTo(map); };
 
-let poly = null, corners = [], wellMarker = null, neighbours = L.layerGroup().addTo(map);
+let poly = null, corners = [], mids = [], selected = null, wellMarker = null, neighbours = L.layerGroup().addTo(map);
 
 function currentCoords() { return corners.map((m) => { const p = m.getLatLng(); return [+p.lng.toFixed(7), +p.lat.toFixed(7)]; }); }
 function originalCoords(f) { return f.geometry.coordinates[0].slice(0, 4).map((c) => [c[0], c[1]]); }
-function changed(f, coords) { const o = originalCoords(f); return coords.some((c, i) => Math.abs(c[0] - o[i][0]) > 1e-7 || Math.abs(c[1] - o[i][1]) > 1e-7); }
+function changed(f, coords) { const o = originalCoords(f); return coords.length !== o.length || coords.some((c, i) => Math.abs(c[0] - o[i][0]) > 1e-7 || Math.abs(c[1] - o[i][1]) > 1e-7); }
+
+// Shape editing: drag a yellow corner; tap or drag a small white midpoint to add a corner there;
+// tap a corner to select it (red) and press "Remove point" to delete it.
+function selectCorner(m) {
+  if (selected && selected._icon) selected._icon.classList.remove("sel");
+  selected = m; if (m && m._icon) m._icon.classList.add("sel");
+}
+function addCorner(latlng, at) {
+  const m = L.marker(latlng, { draggable: true, icon: L.divIcon({ className: "corner" }) }).addTo(map);
+  m.on("drag", () => { poly.setLatLngs(corners.map((c) => c.getLatLng())); renderMids(); });
+  m.on("dragstart", () => selectCorner(m));
+  m.on("click", () => selectCorner(m));
+  corners.splice(at, 0, m);
+  return m;
+}
+function renderMids() {
+  mids.forEach((m) => map.removeLayer(m)); mids = [];
+  corners.forEach((c, i) => {
+    const a = c.getLatLng(), b = corners[(i + 1) % corners.length].getLatLng();
+    const mid = L.marker([(a.lat + b.lat) / 2, (a.lng + b.lng) / 2], { draggable: true, icon: L.divIcon({ className: "mid" }) }).addTo(map);
+    const insert = (latlng) => { const m = addCorner(latlng, i + 1); poly.setLatLngs(corners.map((x) => x.getLatLng())); renderMids(); selectCorner(m); };
+    mid.on("click", () => insert(mid.getLatLng()));
+    mid.on("dragend", () => insert(mid.getLatLng()));
+    mids.push(mid);
+  });
+}
+function removeSelected() {
+  if (!selected) return toast("Tap a corner first (it turns red)");
+  if (corners.length <= 3) return toast("A pad needs at least 3 corners");
+  const k = corners.indexOf(selected); if (k < 0) return;
+  map.removeLayer(selected); corners.splice(k, 1); selected = null;
+  poly.setLatLngs(corners.map((c) => c.getLatLng())); renderMids();
+}
 
 function drawCandidate(f, coords) {
   if (poly) map.removeLayer(poly);
-  corners.forEach((m) => map.removeLayer(m)); corners = [];
+  corners.forEach((m) => map.removeLayer(m)); corners = []; selected = null;
   if (wellMarker) map.removeLayer(wellMarker);
   const ll = coords.map((c) => [c[1], c[0]]);
   poly = L.polygon(ll, { color: "#ffeb00", weight: 3, fillOpacity: 0.08 }).addTo(map);
-  ll.forEach((p) => {
-    const m = L.marker(p, { draggable: true, icon: L.divIcon({ className: "corner" }) }).addTo(map);
-    m.on("drag", () => poly.setLatLngs(corners.map((c) => c.getLatLng())));
-    corners.push(m);
-  });
+  ll.forEach((p) => addCorner(p, corners.length));
+  renderMids();
   const p = f.properties;
   wellMarker = L.marker([p.well_lat, p.well_lon], { icon: L.divIcon({ className: "wellpin" }), interactive: false }).addTo(map);
   map.fitBounds(poly.getBounds(), { padding: [70, 70], maxZoom: 18 });
@@ -168,6 +201,7 @@ function decide(v) {
 $("bAccept").onclick = () => decide("accept");
 $("bReject").onclick = () => decide("reject");
 $("bSkip").onclick = () => { const n = nextUndecided(idx + 1); show(n === idx ? nextUndecided(idx + 1) : n); };
+$("bDelPt").onclick = removeSelected;
 $("bReset").onclick = () => { const f = features[idx]; if (f) drawCandidate(f, originalCoords(f)); };
 $("bUndo").onclick = () => {
   const id = undoStack.pop(); if (!id) return toast("Nothing to undo");
