@@ -121,12 +121,31 @@ CONFIG.CANDIDATES = `data/${REGION}_candidates.geojson`;
 const $ = (id) => document.getElementById(id);
 function toast(msg, ms = 2500) { const t = $("toast"); t.textContent = msg; t.style.display = "block"; clearTimeout(toast._t); toast._t = setTimeout(() => (t.style.display = "none"), ms); }
 function load(key, dflt) { try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : dflt; } catch (e) { return dflt; } }
-function save(key, v) { try { localStorage.setItem(key, JSON.stringify(v)); } catch (e) { /* storage unavailable: keep in memory */ } }
+function save(key, v) {
+  try {
+    if (key === "iwm_decisions_v1") { // keep pads another tab already uploaded marked as uploaded
+      const stored = JSON.parse(localStorage.getItem(key) || "{}");
+      for (const [id, d] of Object.entries(stored)) if (d && d.v === "uploaded" && (!v[id] || v[id].v !== "uploaded")) v[id] = d;
+    }
+    localStorage.setItem(key, JSON.stringify(v));
+  } catch (e) { /* storage unavailable: keep in memory */ }
+}
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
 // ---------------- State ----------------
 let features = [];          // candidate features in queue order
 let decisions = load(STORE_KEY, {}); // id -> {v:"accept"|"reject"|"uploaded", coords:[[lon,lat]x4], cs?}
+// Several tabs may have the page open: merge with what's stored instead of overwriting it.
+// "uploaded" always wins, so a pad uploaded in one tab is never offered for upload again in another.
+function mergeStored() {
+  const stored = load(STORE_KEY, {});
+  for (const [id, d] of Object.entries(stored)) {
+    const mine = decisions[id];
+    if (!mine || d.v === "uploaded" || (mine.v !== "uploaded" && !undoStack.includes(id))) decisions[id] = d;
+  }
+}
+window.addEventListener("storage", (e) => { if (e.key === STORE_KEY) { mergeStored(); if (features.length) refreshCounts(); } });
+document.addEventListener("visibilitychange", () => { if (!document.hidden) { mergeStored(); if (features.length) refreshCounts(); } });
 let undoStack = [];         // ids in order decided (for undo)
 let idx = 0;
 let token = load("iwm_token", null);
@@ -545,7 +564,7 @@ async function api(method, path, body) {
 $("bUpload").onclick = async () => {
   if (!token) return toast("Log in to OSM first");
   const accepted = features.filter((f) => decisions[f.properties.id] && decisions[f.properties.id].v === "accept");
-  if (!accepted.length) return toast("Nothing accepted yet");
+  if (!accepted.length) { refreshCounts(); return toast("Nothing accepted yet"); }
   const batch = accepted.slice(0, CONFIG.BATCH_MAX); // queue order = geographic order, so a batch stays compact
   if (!confirm(`Upload ${batch.length} wellsite polygons to OSM in one changeset?`)) return;
   $("bUpload").disabled = true;
