@@ -32,11 +32,18 @@ jobs:
       RUN_SAM2: "1"
       RUN_SAM3: "0"
       PILOT_MODE: ${{ inputs.mode || 'benchmark' }}
+      BENCH_REGION: basra_kirkuk
       SAM2_BUILD_CUDA: "0"
       PYTHONUNBUFFERED: "1"
     steps:
       - uses: actions/checkout@v4
 
+      - name: Settings from trigger file ("mode bench_region", e.g. "benchmark krg")
+        if: ${{ !inputs.mode }}
+        run: |
+          read -r M R < run_pilot.trigger || true
+          [ -n "$M" ] && echo "PILOT_MODE=$M" >> "$GITHUB_ENV"
+          [ -n "$R" ] && echo "BENCH_REGION=$R" >> "$GITHUB_ENV"
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
@@ -61,7 +68,7 @@ jobs:
       - name: Commit outputs
         if: always()
         run: |
-          OUT=pilot_results/${{ inputs.mode || 'benchmark' }}_${{ inputs.imagery || 'esri' }}
+          OUT=pilot_results/${PILOT_MODE}_${BENCH_REGION}_${{ inputs.imagery || 'esri' }}
           mkdir -p "$OUT"
           cp pilot_outputs/*.png pilot_outputs/*.geojson pilot_outputs/*.csv "$OUT"/ 2>/dev/null || true
           cp pilot_log.txt "$OUT"/ 2>/dev/null || true
@@ -70,6 +77,6 @@ jobs:
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
           git add pilot_results data
-          git commit -m "Pilot results (${{ inputs.imagery || 'esri' }}, SAM 2 CPU)" || echo "nothing to commit"
+          git commit -m "Pilot results ${PILOT_MODE} ${BENCH_REGION}" || echo "nothing to commit"
           git pull --rebase -q || true
           git push
