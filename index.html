@@ -73,7 +73,7 @@
   </div>
   <div id="ovbar">
     <button class="skp" id="bBack">Back to queue</button>
-    <button class="acc" id="bAddWell">Add well here</button>
+    <button class="acc" id="bAddWell">Add pad / well here</button>
   </div>
   <div id="bar2">
     <button id="bUndo">Undo</button>
@@ -351,7 +351,7 @@ function nextUndecided(from) {
 const ADDED_KEY = "iwm_added_v1"; // wells added here: kept as extra candidates until uploaded
 const ovLayer = L.layerGroup(), ovCanvas = L.canvas({ padding: 0.3 });
 const LIVE_ZOOM = 14; // below this the snapshot is drawn (the OSM API refuses larger areas)
-let overview = null, ovTimer = null;
+let overview = null, ovTimer = null, liveWells = []; // liveWells: [{id, lat, lon}] from the last live fetch
 async function loadOverview() {
   if (overview !== null) return overview;
   overview = { wells: [], pads: [], snapshot: "" };
@@ -373,11 +373,15 @@ async function drawOverview() {
     try {
       const r = await fetch(`${CONFIG.API_URL}/api/0.6/map?bbox=${[b.getWest(), b.getSouth(), b.getEast(), b.getNorth()].map((v) => v.toFixed(5)).join(",")}`);
       if (r.ok) {
-        const doc = new DOMParser().parseFromString(await r.text(), "text/xml"), nodes = {};
+        const doc = new DOMParser().parseFromString(await r.text(), "text/xml"), nodes = {}; liveWells = [];
         for (const n of doc.getElementsByTagName("node")) {
           nodes[n.getAttribute("id")] = [+n.getAttribute("lat"), +n.getAttribute("lon")];
-          for (const t of n.getElementsByTagName("tag")) if (t.getAttribute("k") === "man_made" && t.getAttribute("v") === "petroleum_well")
-            { L.circleMarker(nodes[n.getAttribute("id")], wellStyle("#e11")).addTo(ovLayer); nW++; }
+          for (const t of n.getElementsByTagName("tag")) if (t.getAttribute("k") === "man_made" && t.getAttribute("v") === "petroleum_well") {
+            const ll = nodes[n.getAttribute("id")];
+            liveWells.push({ id: +n.getAttribute("id"), lat: ll[0], lon: ll[1] });
+            // tap a well to put the cross on it
+            L.circleMarker(ll, { ...wellStyle("#e11"), interactive: true, renderer: undefined }).on("click", () => map.panTo(ll)).addTo(ovLayer); nW++;
+          }
         }
         for (const w of doc.getElementsByTagName("way")) {
           const tags = {}; for (const t of w.getElementsByTagName("tag")) tags[t.getAttribute("k")] = t.getAttribute("v");
@@ -401,7 +405,7 @@ async function drawOverview() {
   }
   const cnt = `<b>${nW} wells, ${nP} pads in OSM in this view</b>`;
   if (z < LIVE_ZOOM) $("info").innerHTML = `<span class="key">${cnt} · snapshot ${esc((overview && overview.snapshot) || "")} · red = well, magenta = pad, green = mapped here, white = your queue · live data from zoom ${LIVE_ZOOM}</span>`;
-  else $("info").innerHTML = `<span class="key">${cnt} (live) · red = well, magenta = pad, green = mapped here · put the cross on a missing well and tap “Add well here”</span>`;
+  else $("info").innerHTML = `<span class="key">${cnt} (live) · red = well, magenta = pad, green = mapped here · tap a well (or put the cross on a missing one) and tap “Add pad / well here”</span>`;
 }
 function enterOverview() {
   document.body.classList.add("ov");
@@ -416,16 +420,22 @@ $("bOverview").onclick = () => (document.body.classList.contains("ov") ? leaveOv
 $("bBack").onclick = leaveOverview;
 $("bAddWell").onclick = () => {
   if (map.getZoom() < 16) return toast("Zoom in on the well first");
-  const c = map.getCenter(), lat = +c.lat.toFixed(7), lon = +c.lng.toFixed(7);
+  const c = map.getCenter();
+  // a well already in OSM within 25 m of the cross: draw a pad for it instead of adding a second well
+  const near = liveWells.map((w) => ({ w, d: map.distance(c, [w.lat, w.lon]) })).sort((a, b) => a.d - b.d)[0];
+  const existing = near && near.d <= 25 ? near.w : null;
+  const lat = existing ? existing.lat : +c.lat.toFixed(7), lon = existing ? existing.lon : +c.lng.toFixed(7);
   // starting pad: an 80 m square around the new well, to be shaped like any other pad
   const dLat = 40 / 111320, dLon = 40 / (111320 * Math.cos((lat * Math.PI) / 180));
   const ring = [[lon - dLon, lat - dLat], [lon + dLon, lat - dLat], [lon + dLon, lat + dLat], [lon - dLon, lat + dLat]].map((p) => [+p[0].toFixed(7), +p[1].toFixed(7)]);
   const f = { type: "Feature", geometry: { type: "Polygon", coordinates: [[...ring, ring[0]]] },
-    properties: { id: `new${Date.now()}`, newWell: true, wells: [], well_lat: lat, well_lon: lon, area_ha: 0.64, prompt: "added by hand", capture_date: "" } };
+    properties: existing
+      ? { id: `pad${existing.id}`, wells: [existing.id], well_lat: lat, well_lon: lon, area_ha: 0.64, prompt: "added by hand", capture_date: "" }
+      : { id: `new${Date.now()}`, newWell: true, wells: [], well_lat: lat, well_lon: lon, area_ha: 0.64, prompt: "added by hand", capture_date: "" } };
   const added = load(ADDED_KEY, []); added.push(f); save(ADDED_KEY, added);
   features.splice(idx, 0, f);
   document.body.classList.remove("ov"); map.off("moveend", scheduleOverview); map.removeLayer(ovLayer);
-  show(idx); toast("New well added — shape its pad, then Accept (or Reject to drop it)", 4000);
+  show(idx); toast(existing ? "Pad for existing well — shape it, then Accept" : "New well added — shape its pad, then Accept (or Reject to drop it)", 4000);
 };
 
 function show(k) {
