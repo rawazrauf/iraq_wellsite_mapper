@@ -1,0 +1,805 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          43.771502,
+          35.90901
+        ]
+      },
+      "properties": {
+        "pilot_idx": 1,
+        "cluster": "krg",
+        "osm_id": 9520501782,
+        "truth_polygon": "way/460255514"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          43.7851329,
+          35.9090236
+        ]
+      },
+      "properties": {
+        "pilot_idx": 2,
+        "cluster": "krg",
+        "osm_id": 9935086243,
+        "truth_polygon": "way/1084172175"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          43.7917102,
+          35.914774
+        ]
+      },
+      "properties": {
+        "pilot_idx": 3,
+        "cluster": "krg",
+        "osm_id": 6881341052,
+        "truth_polygon": "way/460252917"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          43.7940659,
+          35.9060357
+        ]
+      },
+      "properties": {
+        "pilot_idx": 4,
+        "cluster": "krg",
+        "osm_id": 6881353728,
+        "truth_polygon": "way/460252914"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          43.7775925,
+          35.924365
+        ]
+      },
+      "properties": {
+        "pilot_idx": 5,
+        "cluster": "krg",
+        "osm_id": 4559297371,
+        "truth_polygon": "way/460252865"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          43.7977213,
+          35.9174937
+        ]
+      },
+      "properties": {
+        "pilot_idx": 6,
+        "cluster": "krg",
+        "osm_id": 4559297940,
+        "truth_polygon": "way/460252918"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          43.7586384,
+          35.9303868
+        ]
+      },
+      "properties": {
+        "pilot_idx": 7,
+        "cluster": "krg",
+        "osm_id": 4559297390,
+        "truth_polygon": "way/309822731"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          43.7761868,
+          35.9296341
+        ]
+      },
+      "properties": {
+        "pilot_idx": 8,
+        "cluster": "krg",
+        "osm_id": 4559297389,
+        "truth_polygon": "way/460252868"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          43.7829886,
+          35.9312772
+        ]
+      },
+      "properties": {
+        "pilot_idx": 9,
+        "cluster": "krg",
+        "osm_id": 4559297571,
+        "truth_polygon": "way/460252898"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          43.7552318,
+          35.9408956
+        ]
+      },
+      "properties": {
+        "pilot_idx": 10,
+        "cluster": "krg",
+        "osm_id": 6881365437,
+        "truth_polygon": "way/460252894"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          44.5055156,
+          35.9944934
+        ]
+      },
+      "properties": {
+        "pilot_idx": 11,
+        "cluster": "krg",
+        "osm_id": 3504960642,
+        "truth_polygon": "way/1416336920"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          43.6902805,
+          36.0029064
+        ]
+      },
+      "properties": {
+        "pilot_idx": 12,
+        "cluster": "krg",
+        "osm_id": 4559263158,
+        "truth_polygon": "way/460248411"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          44.5147473,
+          35.9986444
+        ]
+      },
+      "properties": {
+        "pilot_idx": 13,
+        "cluster": "krg",
+        "osm_id": 13015732588,
+        "truth_polygon": "way/1416336928"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          44.5233196,
+          36.0011382
+        ]
+      },
+      "properties": {
+        "pilot_idx": 14,
+        "cluster": "krg",
+        "osm_id": 3504960636,
+        "truth_polygon": "way/1416336918"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          44.5307944,
+          35.9970723
+        ]
+      },
+      "properties": {
+        "pilot_idx": 15,
+        "cluster": "krg",
+        "osm_id": 3504960635,
+        "truth_polygon": "way/303261917"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          44.5139764,
+          36.0148841
+        ]
+      },
+      "properties": {
+        "pilot_idx": 16,
+        "cluster": "krg",
+        "osm_id": 8765044491,
+        "truth_polygon": "way/1416336925"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          44.5247495,
+          36.0065324
+        ]
+      },
+      "properties": {
+        "pilot_idx": 17,
+        "cluster": "krg",
+        "osm_id": 3504960637,
+        "truth_polygon": "way/1416336922"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          43.6746205,
+          36.0227356
+        ]
+      },
+      "properties": {
+        "pilot_idx": 18,
+        "cluster": "krg",
+        "osm_id": 9935086468,
+        "truth_polygon": "way/1084159815"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          44.504979,
+          36.0155365
+        ]
+      },
+      "properties": {
+        "pilot_idx": 19,
+        "cluster": "krg",
+        "osm_id": 3504960641,
+        "truth_polygon": "way/1416336924"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          44.5144284,
+          36.016547
+        ]
+      },
+      "properties": {
+        "pilot_idx": 20,
+        "cluster": "krg",
+        "osm_id": 8765066841,
+        "truth_polygon": "way/1416336926"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          44.5167084,
+          36.0150637
+        ]
+      },
+      "properties": {
+        "pilot_idx": 21,
+        "cluster": "krg",
+        "osm_id": 3504960638,
+        "truth_polygon": "way/1416336927"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          44.5260443,
+          36.0162453
+        ]
+      },
+      "properties": {
+        "pilot_idx": 22,
+        "cluster": "krg",
+        "osm_id": 5385760333,
+        "truth_polygon": "way/1416336921"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          43.6730202,
+          36.0296347
+        ]
+      },
+      "properties": {
+        "pilot_idx": 23,
+        "cluster": "krg",
+        "osm_id": 4559262963,
+        "truth_polygon": "way/460248400"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          43.6731272,
+          36.0267159
+        ]
+      },
+      "properties": {
+        "pilot_idx": 24,
+        "cluster": "krg",
+        "osm_id": 9935086469,
+        "truth_polygon": "way/1084159816"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          43.6599502,
+          36.0381401
+        ]
+      },
+      "properties": {
+        "pilot_idx": 25,
+        "cluster": "krg",
+        "osm_id": 9935086486,
+        "truth_polygon": "way/1084159814"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          43.6584685,
+          36.0494221
+        ]
+      },
+      "properties": {
+        "pilot_idx": 26,
+        "cluster": "krg",
+        "osm_id": 4559262973,
+        "truth_polygon": "way/460248402"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          43.6411497,
+          36.0817306
+        ]
+      },
+      "properties": {
+        "pilot_idx": 27,
+        "cluster": "krg",
+        "osm_id": 9520432001,
+        "truth_polygon": "way/460248375"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          43.6466605,
+          36.0772938
+        ]
+      },
+      "properties": {
+        "pilot_idx": 28,
+        "cluster": "krg",
+        "osm_id": 13256652356,
+        "truth_polygon": "way/1444782290"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          43.7509801,
+          36.1847035
+        ]
+      },
+      "properties": {
+        "pilot_idx": 29,
+        "cluster": "krg",
+        "osm_id": 4559230076,
+        "truth_polygon": "way/1084191596"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          43.6303567,
+          36.2001746
+        ]
+      },
+      "properties": {
+        "pilot_idx": 30,
+        "cluster": "krg",
+        "osm_id": 6881322771,
+        "truth_polygon": "way/1084191632"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          43.708754,
+          36.2025768
+        ]
+      },
+      "properties": {
+        "pilot_idx": 31,
+        "cluster": "krg",
+        "osm_id": 9520462966,
+        "truth_polygon": "way/1084191613"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          43.5745552,
+          36.2098144
+        ]
+      },
+      "properties": {
+        "pilot_idx": 32,
+        "cluster": "krg",
+        "osm_id": 6881364417,
+        "truth_polygon": "way/1049958560"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          43.2794232,
+          36.7292219
+        ]
+      },
+      "properties": {
+        "pilot_idx": 33,
+        "cluster": "krg",
+        "osm_id": 13915212012,
+        "truth_polygon": "way/1526828565"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          42.5168123,
+          37.0847181
+        ]
+      },
+      "properties": {
+        "pilot_idx": 34,
+        "cluster": "krg",
+        "osm_id": 9548719197,
+        "truth_polygon": "way/1416338447"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          42.535662,
+          37.0832596
+        ]
+      },
+      "properties": {
+        "pilot_idx": 35,
+        "cluster": "krg",
+        "osm_id": 9548693474,
+        "truth_polygon": "way/1416338450"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          42.5446317,
+          37.0814308
+        ]
+      },
+      "properties": {
+        "pilot_idx": 36,
+        "cluster": "krg",
+        "osm_id": 9548649550,
+        "truth_polygon": "way/1416338451"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          42.5622789,
+          37.0810271
+        ]
+      },
+      "properties": {
+        "pilot_idx": 37,
+        "cluster": "krg",
+        "osm_id": 9548731685,
+        "truth_polygon": "way/1416338452"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          42.5699329,
+          37.0792748
+        ]
+      },
+      "properties": {
+        "pilot_idx": 38,
+        "cluster": "krg",
+        "osm_id": 9548735185,
+        "truth_polygon": "way/1416338453"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          42.5824864,
+          37.0787829
+        ]
+      },
+      "properties": {
+        "pilot_idx": 39,
+        "cluster": "krg",
+        "osm_id": 9548696853,
+        "truth_polygon": "way/1416338454"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          42.7739035,
+          37.1371672
+        ]
+      },
+      "properties": {
+        "pilot_idx": 40,
+        "cluster": "krg",
+        "osm_id": 9520427790,
+        "truth_polygon": "way/967291617"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          42.7834928,
+          37.1406414
+        ]
+      },
+      "properties": {
+        "pilot_idx": 41,
+        "cluster": "krg",
+        "osm_id": 9520414847,
+        "truth_polygon": "way/967291619"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          42.7884306,
+          37.1414209
+        ]
+      },
+      "properties": {
+        "pilot_idx": 42,
+        "cluster": "krg",
+        "osm_id": 9520418845,
+        "truth_polygon": "way/967291623"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          42.7910654,
+          37.1403021
+        ]
+      },
+      "properties": {
+        "pilot_idx": 43,
+        "cluster": "krg",
+        "osm_id": 9520392267,
+        "truth_polygon": "way/967291624"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          42.7992157,
+          37.1419792
+        ]
+      },
+      "properties": {
+        "pilot_idx": 44,
+        "cluster": "krg",
+        "osm_id": 9520427829,
+        "truth_polygon": "way/1550888697"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          42.8146231,
+          37.1449677
+        ]
+      },
+      "properties": {
+        "pilot_idx": 45,
+        "cluster": "krg",
+        "osm_id": 9520398060,
+        "truth_polygon": "way/1550888695"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          42.8200091,
+          37.1460299
+        ]
+      },
+      "properties": {
+        "pilot_idx": 46,
+        "cluster": "krg",
+        "osm_id": 9520428923,
+        "truth_polygon": "way/1550888694"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          42.8241077,
+          37.1456927
+        ]
+      },
+      "properties": {
+        "pilot_idx": 47,
+        "cluster": "krg",
+        "osm_id": 9520392296,
+        "truth_polygon": "way/1550888693"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          42.8285198,
+          37.1470336
+        ]
+      },
+      "properties": {
+        "pilot_idx": 48,
+        "cluster": "krg",
+        "osm_id": 9520378198,
+        "truth_polygon": "way/1550888692"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          42.8311268,
+          37.1477209
+        ]
+      },
+      "properties": {
+        "pilot_idx": 49,
+        "cluster": "krg",
+        "osm_id": 9520414845,
+        "truth_polygon": "way/1550888691"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          42.8332159,
+          37.1472426
+        ]
+      },
+      "properties": {
+        "pilot_idx": 50,
+        "cluster": "krg",
+        "osm_id": 9520416616,
+        "truth_polygon": "way/1550888690"
+      }
+    }
+  ]
+}
