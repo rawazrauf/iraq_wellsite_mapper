@@ -1,0 +1,371 @@
+Configured: imagery=esri, z=18, chip=300.0m, SAM2=True, SAM3=False
+Seeded Overpass cache from data/overpass_allwells_basra.json
+Seeded Overpass cache from data/overpass_existing_kirkuk.json
+Seeded Overpass cache from data/overpass_allwells_kirkuk.json
+Seeded Overpass cache from data/overpass_existing_basra.json
+Seeded Overpass cache from data/overpass_missing_wells.json
+Seeded Overpass cache from data/overpass_existing_rumaila.json
+Using cached Overpass result: pilot_outputs/overpass_missing_wells.json
+Total unmapped petroleum_well nodes in Iraq: 1990
+Excluded 36 mis-tagged / suspect nodes -> pilot_excluded_nodes.csv; 1954 wells remain
+Cluster 'wasit': 31 unmapped wells in bbox -> sampled 31
+Querying https://overpass-api.de/api/interpreter (attempt 1)...
+  HTTP 502 from https://overpass-api.de/api/interpreter
+Querying https://overpass.private.coffee/api/interpreter (attempt 1)...
+  Non-JSON reply from https://overpass.private.coffee/api/interpreter: '<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"\n    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd'
+Querying https://lz4.overpass-api.de/api/interpreter (attempt 1)...
+  HTTP 502 from https://lz4.overpass-api.de/api/interpreter
+Querying https://overpass.kumi.systems/api/interpreter (attempt 1)...
+  Non-JSON reply from https://overpass.kumi.systems/api/interpreter: '<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"\n    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd'
+Querying https://overpass-api.de/api/interpreter (attempt 2)...
+  HTTP 502 from https://overpass-api.de/api/interpreter
+Querying https://overpass.private.coffee/api/interpreter (attempt 2)...
+  Non-JSON reply from https://overpass.private.coffee/api/interpreter: '<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"\n    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd'
+Querying https://lz4.overpass-api.de/api/interpreter (attempt 2)...
+  HTTP 502 from https://lz4.overpass-api.de/api/interpreter
+Querying https://overpass.kumi.systems/api/interpreter (attempt 2)...
+  Non-JSON reply from https://overpass.kumi.systems/api/interpreter: '<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"\n    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd'
+Overpass unavailable for 'wasit' (All Overpass endpoints failed. Last error: None); falling back to the OSM API around each pilot well
+OSM API map calls:   0%|          | 0/31 [00:00<?, ?it/s]OSM API map calls:   3%|▎         | 1/31 [00:01<00:39,  1.33s/it]OSM API map calls:   6%|▋         | 2/31 [00:02<00:34,  1.21s/it]OSM API map calls:  10%|▉         | 3/31 [00:03<00:35,  1.26s/it]OSM API map calls:  13%|█▎        | 4/31 [00:05<00:34,  1.28s/it]OSM API map calls:  16%|█▌        | 5/31 [00:06<00:33,  1.29s/it]OSM API map calls:  19%|█▉        | 6/31 [00:07<00:32,  1.30s/it]OSM API map calls:  23%|██▎       | 7/31 [00:09<00:31,  1.30s/it]OSM API map calls:  26%|██▌       | 8/31 [00:10<00:30,  1.31s/it]OSM API map calls:  29%|██▉       | 9/31 [00:11<00:29,  1.32s/it]OSM API map calls:  32%|███▏      | 10/31 [00:13<00:27,  1.33s/it]OSM API map calls:  35%|███▌      | 11/31 [00:14<00:26,  1.32s/it]OSM API map calls:  39%|███▊      | 12/31 [00:15<00:24,  1.31s/it]OSM API map calls:  42%|████▏     | 13/31 [00:16<00:23,  1.31s/it]OSM API map calls:  45%|████▌     | 14/31 [00:18<00:22,  1.32s/it]OSM API map calls:  48%|████▊     | 15/31 [00:19<00:21,  1.32s/it]OSM API map calls:  52%|█████▏    | 16/31 [00:20<00:19,  1.32s/it]OSM API map calls:  55%|█████▍    | 17/31 [00:22<00:18,  1.31s/it]OSM API map calls:  58%|█████▊    | 18/31 [00:23<00:17,  1.31s/it]OSM API map calls:  61%|██████▏   | 19/31 [00:24<00:16,  1.35s/it]OSM API map calls:  65%|██████▍   | 20/31 [00:26<00:14,  1.34s/it]OSM API map calls:  68%|██████▊   | 21/31 [00:27<00:13,  1.33s/it]OSM API map calls:  71%|███████   | 22/31 [00:28<00:12,  1.34s/it]OSM API map calls:  74%|███████▍  | 23/31 [00:30<00:10,  1.33s/it]OSM API map calls:  77%|███████▋  | 24/31 [00:31<00:09,  1.34s/it]OSM API map calls:  81%|████████  | 25/31 [00:32<00:08,  1.34s/it]OSM API map calls:  84%|████████▍ | 26/31 [00:34<00:06,  1.33s/it]OSM API map calls:  87%|████████▋ | 27/31 [00:35<00:05,  1.33s/it]OSM API map calls:  90%|█████████ | 28/31 [00:36<00:03,  1.33s/it]OSM API map calls:  94%|█████████▎| 29/31 [00:38<00:02,  1.32s/it]OSM API map calls:  97%|█████████▋| 30/31 [00:39<00:01,  1.32s/it]OSM API map calls: 100%|██████████| 31/31 [00:40<00:00,  1.33s/it]OSM API map calls: 100%|██████████| 31/31 [00:40<00:00,  1.32s/it]
+OSM API fallback: 7 wellsite/industrial ways around 31 wells
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:376: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(WGS84_TO_UTM, poly_wgs)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:433: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  pt = shapely_transform(WGS84_TO_UTM, Point(w["lon"], w["lat"]))
+Retag candidates (well inside small landuse=industrial without industrial=wellsite): 6 -> pilot_retag_candidates.csv
+Loaded 6 blocking OSM polygons (existing wellsites + landuse=industrial <= 10.0 ha); ignored 1 large oilfield landuse=industrial polygons.
+Fetching esri z18 chips:   0%|          | 0/31 [00:00<?, ?it/s]Fetching esri z18 chips:   3%|▎         | 1/31 [00:00<00:27,  1.08it/s]Fetching esri z18 chips:   6%|▋         | 2/31 [00:01<00:16,  1.77it/s]Fetching esri z18 chips:  13%|█▎        | 4/31 [00:01<00:08,  3.11it/s]Fetching esri z18 chips:  16%|█▌        | 5/31 [00:02<00:09,  2.70it/s]Fetching esri z18 chips:  19%|█▉        | 6/31 [00:02<00:08,  2.79it/s]Fetching esri z18 chips:  23%|██▎       | 7/31 [00:02<00:07,  3.33it/s]Fetching esri z18 chips:  26%|██▌       | 8/31 [00:02<00:06,  3.70it/s]Fetching esri z18 chips:  29%|██▉       | 9/31 [00:02<00:05,  4.14it/s]Fetching esri z18 chips:  32%|███▏      | 10/31 [00:03<00:07,  2.75it/s]Fetching esri z18 chips:  35%|███▌      | 11/31 [00:03<00:06,  3.26it/s]Fetching esri z18 chips:  39%|███▊      | 12/31 [00:03<00:05,  3.74it/s]Fetching esri z18 chips:  45%|████▌     | 14/31 [00:04<00:05,  2.87it/s]Fetching esri z18 chips:  52%|█████▏    | 16/31 [00:05<00:04,  3.75it/s]Fetching esri z18 chips:  55%|█████▍    | 17/31 [00:05<00:03,  4.13it/s]Fetching esri z18 chips:  58%|█████▊    | 18/31 [00:05<00:04,  2.86it/s]Fetching esri z18 chips:  61%|██████▏   | 19/31 [00:06<00:03,  3.46it/s]Fetching esri z18 chips:  65%|██████▍   | 20/31 [00:06<00:03,  3.53it/s]Fetching esri z18 chips:  71%|███████   | 22/31 [00:06<00:02,  3.52it/s]Fetching esri z18 chips:  74%|███████▍  | 23/31 [00:07<00:02,  3.52it/s]Fetching esri z18 chips:  77%|███████▋  | 24/31 [00:07<00:01,  3.58it/s]Fetching esri z18 chips:  81%|████████  | 25/31 [00:07<00:01,  3.68it/s]Fetching esri z18 chips:  87%|████████▋ | 27/31 [00:08<00:01,  3.34it/s]Fetching esri z18 chips:  90%|█████████ | 28/31 [00:08<00:00,  3.42it/s]Fetching esri z18 chips:  97%|█████████▋| 30/31 [00:09<00:00,  3.89it/s]Fetching esri z18 chips: 100%|██████████| 31/31 [00:09<00:00,  2.97it/s]Fetching esri z18 chips: 100%|██████████| 31/31 [00:09<00:00,  3.20it/s]
+Prepared 31 georeferenced chips. Sample size: 596x595 px
+Chips with missing esri tiles at z18: 0 (these are skipped, reason=no_imagery)
+Imagery capture dates: 2021-01-16 .. 2025-03-01 (31/31 known)
+Post-processing module ready.
+To use SamGeo 3, install it as:
+	pip install segment-geospatial[samgeo3]
+Loading SAM 2 (sam2-hiera-large) via samgeo...
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+SAM 2 inference:   0%|          | 0/31 [00:00<?, ?it/s]/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:699: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  well_pt_utm = shapely_transform(WGS84_TO_UTM, Point(chip["lon"], chip["lat"]))
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:741: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:793: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  mrr_wgs = orient(shapely_transform(UTM_TO_WGS84, mrr_utm), sign=1.0)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:741: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:793: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  mrr_wgs = orient(shapely_transform(UTM_TO_WGS84, mrr_utm), sign=1.0)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:741: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:793: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  mrr_wgs = orient(shapely_transform(UTM_TO_WGS84, mrr_utm), sign=1.0)
+SAM 2 inference:   3%|▎         | 1/31 [00:05<02:48,  5.63s/it]/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:699: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  well_pt_utm = shapely_transform(WGS84_TO_UTM, Point(chip["lon"], chip["lat"]))
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:741: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:793: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  mrr_wgs = orient(shapely_transform(UTM_TO_WGS84, mrr_utm), sign=1.0)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:741: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:793: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  mrr_wgs = orient(shapely_transform(UTM_TO_WGS84, mrr_utm), sign=1.0)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:741: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:793: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  mrr_wgs = orient(shapely_transform(UTM_TO_WGS84, mrr_utm), sign=1.0)
+SAM 2 inference:   6%|▋         | 2/31 [00:11<02:47,  5.78s/it]/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:699: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  well_pt_utm = shapely_transform(WGS84_TO_UTM, Point(chip["lon"], chip["lat"]))
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:741: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:741: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:793: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  mrr_wgs = orient(shapely_transform(UTM_TO_WGS84, mrr_utm), sign=1.0)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:741: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:793: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  mrr_wgs = orient(shapely_transform(UTM_TO_WGS84, mrr_utm), sign=1.0)
+SAM 2 inference:  10%|▉         | 3/31 [00:17<02:41,  5.77s/it]/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:699: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  well_pt_utm = shapely_transform(WGS84_TO_UTM, Point(chip["lon"], chip["lat"]))
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:741: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:793: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  mrr_wgs = orient(shapely_transform(UTM_TO_WGS84, mrr_utm), sign=1.0)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:741: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:793: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  mrr_wgs = orient(shapely_transform(UTM_TO_WGS84, mrr_utm), sign=1.0)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:741: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:793: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  mrr_wgs = orient(shapely_transform(UTM_TO_WGS84, mrr_utm), sign=1.0)
+SAM 2 inference:  13%|█▎        | 4/31 [00:23<02:35,  5.77s/it]/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:699: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  well_pt_utm = shapely_transform(WGS84_TO_UTM, Point(chip["lon"], chip["lat"]))
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:741: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:741: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:741: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:793: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  mrr_wgs = orient(shapely_transform(UTM_TO_WGS84, mrr_utm), sign=1.0)
+SAM 2 inference:  16%|█▌        | 5/31 [00:28<02:30,  5.80s/it]/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:699: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  well_pt_utm = shapely_transform(WGS84_TO_UTM, Point(chip["lon"], chip["lat"]))
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:741: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:793: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  mrr_wgs = orient(shapely_transform(UTM_TO_WGS84, mrr_utm), sign=1.0)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:741: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:793: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  mrr_wgs = orient(shapely_transform(UTM_TO_WGS84, mrr_utm), sign=1.0)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:741: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:793: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  mrr_wgs = orient(shapely_transform(UTM_TO_WGS84, mrr_utm), sign=1.0)
+SAM 2 inference:  19%|█▉        | 6/31 [00:34<02:24,  5.80s/it]/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:699: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  well_pt_utm = shapely_transform(WGS84_TO_UTM, Point(chip["lon"], chip["lat"]))
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:741: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:793: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  mrr_wgs = orient(shapely_transform(UTM_TO_WGS84, mrr_utm), sign=1.0)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:741: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:741: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:793: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  mrr_wgs = orient(shapely_transform(UTM_TO_WGS84, mrr_utm), sign=1.0)
+SAM 2 inference:  23%|██▎       | 7/31 [00:40<02:19,  5.82s/it]/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:699: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  well_pt_utm = shapely_transform(WGS84_TO_UTM, Point(chip["lon"], chip["lat"]))
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:741: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:793: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  mrr_wgs = orient(shapely_transform(UTM_TO_WGS84, mrr_utm), sign=1.0)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:741: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:741: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:793: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  mrr_wgs = orient(shapely_transform(UTM_TO_WGS84, mrr_utm), sign=1.0)
+SAM 2 inference:  26%|██▌       | 8/31 [00:46<02:13,  5.82s/it]/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:699: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  well_pt_utm = shapely_transform(WGS84_TO_UTM, Point(chip["lon"], chip["lat"]))
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:741: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:741: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:793: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  mrr_wgs = orient(shapely_transform(UTM_TO_WGS84, mrr_utm), sign=1.0)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:741: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:793: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  mrr_wgs = orient(shapely_transform(UTM_TO_WGS84, mrr_utm), sign=1.0)
+SAM 2 inference:  29%|██▉       | 9/31 [00:52<02:07,  5.79s/it]/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:699: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  well_pt_utm = shapely_transform(WGS84_TO_UTM, Point(chip["lon"], chip["lat"]))
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:741: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:741: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:793: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  mrr_wgs = orient(shapely_transform(UTM_TO_WGS84, mrr_utm), sign=1.0)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:741: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+SAM 2 inference:  32%|███▏      | 10/31 [00:57<02:00,  5.74s/it]/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:699: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  well_pt_utm = shapely_transform(WGS84_TO_UTM, Point(chip["lon"], chip["lat"]))
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:741: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:741: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:793: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  mrr_wgs = orient(shapely_transform(UTM_TO_WGS84, mrr_utm), sign=1.0)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:741: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:793: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  mrr_wgs = orient(shapely_transform(UTM_TO_WGS84, mrr_utm), sign=1.0)
+SAM 2 inference:  35%|███▌      | 11/31 [01:03<01:54,  5.71s/it]/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:699: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  well_pt_utm = shapely_transform(WGS84_TO_UTM, Point(chip["lon"], chip["lat"]))
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:741: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:741: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:793: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  mrr_wgs = orient(shapely_transform(UTM_TO_WGS84, mrr_utm), sign=1.0)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:741: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:793: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  mrr_wgs = orient(shapely_transform(UTM_TO_WGS84, mrr_utm), sign=1.0)
+SAM 2 inference:  39%|███▊      | 12/31 [01:08<01:48,  5.69s/it]/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:699: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  well_pt_utm = shapely_transform(WGS84_TO_UTM, Point(chip["lon"], chip["lat"]))
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:741: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:741: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:741: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:793: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  mrr_wgs = orient(shapely_transform(UTM_TO_WGS84, mrr_utm), sign=1.0)
+SAM 2 inference:  42%|████▏     | 13/31 [01:14<01:43,  5.75s/it]/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:699: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  well_pt_utm = shapely_transform(WGS84_TO_UTM, Point(chip["lon"], chip["lat"]))
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:741: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:793: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  mrr_wgs = orient(shapely_transform(UTM_TO_WGS84, mrr_utm), sign=1.0)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:741: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:793: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  mrr_wgs = orient(shapely_transform(UTM_TO_WGS84, mrr_utm), sign=1.0)
+SAM 2 inference:  45%|████▌     | 14/31 [01:20<01:37,  5.74s/it]/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:699: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  well_pt_utm = shapely_transform(WGS84_TO_UTM, Point(chip["lon"], chip["lat"]))
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:741: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:793: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  mrr_wgs = orient(shapely_transform(UTM_TO_WGS84, mrr_utm), sign=1.0)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:741: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:793: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  mrr_wgs = orient(shapely_transform(UTM_TO_WGS84, mrr_utm), sign=1.0)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:741: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:793: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  mrr_wgs = orient(shapely_transform(UTM_TO_WGS84, mrr_utm), sign=1.0)
+SAM 2 inference:  48%|████▊     | 15/31 [01:26<01:31,  5.71s/it]/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:699: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  well_pt_utm = shapely_transform(WGS84_TO_UTM, Point(chip["lon"], chip["lat"]))
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:741: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:741: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:793: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  mrr_wgs = orient(shapely_transform(UTM_TO_WGS84, mrr_utm), sign=1.0)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:741: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:793: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  mrr_wgs = orient(shapely_transform(UTM_TO_WGS84, mrr_utm), sign=1.0)
+SAM 2 inference:  52%|█████▏    | 16/31 [01:31<01:25,  5.67s/it]/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:699: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  well_pt_utm = shapely_transform(WGS84_TO_UTM, Point(chip["lon"], chip["lat"]))
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:741: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:793: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  mrr_wgs = orient(shapely_transform(UTM_TO_WGS84, mrr_utm), sign=1.0)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:741: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:793: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  mrr_wgs = orient(shapely_transform(UTM_TO_WGS84, mrr_utm), sign=1.0)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:741: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:793: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  mrr_wgs = orient(shapely_transform(UTM_TO_WGS84, mrr_utm), sign=1.0)
+SAM 2 inference:  55%|█████▍    | 17/31 [01:37<01:19,  5.66s/it]/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:699: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  well_pt_utm = shapely_transform(WGS84_TO_UTM, Point(chip["lon"], chip["lat"]))
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:741: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:741: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:793: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  mrr_wgs = orient(shapely_transform(UTM_TO_WGS84, mrr_utm), sign=1.0)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:741: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:793: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  mrr_wgs = orient(shapely_transform(UTM_TO_WGS84, mrr_utm), sign=1.0)
+SAM 2 inference:  58%|█████▊    | 18/31 [01:43<01:13,  5.64s/it]/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:699: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  well_pt_utm = shapely_transform(WGS84_TO_UTM, Point(chip["lon"], chip["lat"]))
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:741: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:793: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  mrr_wgs = orient(shapely_transform(UTM_TO_WGS84, mrr_utm), sign=1.0)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:741: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:793: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  mrr_wgs = orient(shapely_transform(UTM_TO_WGS84, mrr_utm), sign=1.0)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:741: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:793: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  mrr_wgs = orient(shapely_transform(UTM_TO_WGS84, mrr_utm), sign=1.0)
+SAM 2 inference:  61%|██████▏   | 19/31 [01:48<01:07,  5.62s/it]/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:699: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  well_pt_utm = shapely_transform(WGS84_TO_UTM, Point(chip["lon"], chip["lat"]))
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:741: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:741: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:793: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  mrr_wgs = orient(shapely_transform(UTM_TO_WGS84, mrr_utm), sign=1.0)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:741: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:793: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  mrr_wgs = orient(shapely_transform(UTM_TO_WGS84, mrr_utm), sign=1.0)
+SAM 2 inference:  65%|██████▍   | 20/31 [01:54<01:01,  5.59s/it]/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:699: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  well_pt_utm = shapely_transform(WGS84_TO_UTM, Point(chip["lon"], chip["lat"]))
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:741: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:741: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:793: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  mrr_wgs = orient(shapely_transform(UTM_TO_WGS84, mrr_utm), sign=1.0)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:741: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:793: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  mrr_wgs = orient(shapely_transform(UTM_TO_WGS84, mrr_utm), sign=1.0)
+SAM 2 inference:  68%|██████▊   | 21/31 [01:59<00:55,  5.57s/it]/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:699: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  well_pt_utm = shapely_transform(WGS84_TO_UTM, Point(chip["lon"], chip["lat"]))
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:741: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:741: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:793: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  mrr_wgs = orient(shapely_transform(UTM_TO_WGS84, mrr_utm), sign=1.0)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:741: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:793: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  mrr_wgs = orient(shapely_transform(UTM_TO_WGS84, mrr_utm), sign=1.0)
+SAM 2 inference:  71%|███████   | 22/31 [02:05<00:50,  5.56s/it]/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:699: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  well_pt_utm = shapely_transform(WGS84_TO_UTM, Point(chip["lon"], chip["lat"]))
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:741: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:741: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:793: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  mrr_wgs = orient(shapely_transform(UTM_TO_WGS84, mrr_utm), sign=1.0)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:741: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:793: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  mrr_wgs = orient(shapely_transform(UTM_TO_WGS84, mrr_utm), sign=1.0)
+SAM 2 inference:  74%|███████▍  | 23/31 [02:10<00:44,  5.56s/it]/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:699: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  well_pt_utm = shapely_transform(WGS84_TO_UTM, Point(chip["lon"], chip["lat"]))
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:741: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:793: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  mrr_wgs = orient(shapely_transform(UTM_TO_WGS84, mrr_utm), sign=1.0)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:741: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:793: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  mrr_wgs = orient(shapely_transform(UTM_TO_WGS84, mrr_utm), sign=1.0)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:741: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:793: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  mrr_wgs = orient(shapely_transform(UTM_TO_WGS84, mrr_utm), sign=1.0)
+SAM 2 inference:  77%|███████▋  | 24/31 [02:16<00:38,  5.57s/it]/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:699: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  well_pt_utm = shapely_transform(WGS84_TO_UTM, Point(chip["lon"], chip["lat"]))
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:741: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:793: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  mrr_wgs = orient(shapely_transform(UTM_TO_WGS84, mrr_utm), sign=1.0)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:741: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:793: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  mrr_wgs = orient(shapely_transform(UTM_TO_WGS84, mrr_utm), sign=1.0)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:741: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:793: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  mrr_wgs = orient(shapely_transform(UTM_TO_WGS84, mrr_utm), sign=1.0)
+SAM 2 inference:  81%|████████  | 25/31 [02:21<00:33,  5.59s/it]/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:699: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  well_pt_utm = shapely_transform(WGS84_TO_UTM, Point(chip["lon"], chip["lat"]))
+SAM 2 inference: 100%|██████████| 31/31 [02:21<00:00,  4.58s/it]
+SAM 2 finished 31 chips in 142.0s (4.58s/well)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:835: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  cand_pt = shapely_transform(WGS84_TO_UTM, Point(cand["lon"], cand["lat"]))
+Completed models: ['sam2']
+Exported 25 proposed 4-node pads -> pilot_outputs/pilot_sam2_pads.geojson
+
+=== PILOT DETECTION SUMMARY (Found vs Not Found) ===
+
+--- SAM2 ---
+  Rumaila (hard)  | Found:  0/0 (  0.0%) [pads=0, multi-well=0] | Not found:  0 | Retag:  0 | Box-prompt pads:  0 | Med area: nan ha | Med rect: nan
+  Kirkuk (easy)   | Found:  0/0 (  0.0%) [pads=0, multi-well=0] | Not found:  0 | Retag:  0 | Box-prompt pads:  0 | Med area: nan ha | Med rect: nan
+  OVERALL         | Found: 25/31 ( 80.6%) [pads=25, multi-well=0] | Not found:  0 | Retag:  6 | Box-prompt pads:  0 | Med area: 1.06 ha | Med rect: 0.93
+candidates.geojson: 25 pads for the validator (shard 1/4)
