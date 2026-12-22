@@ -1,0 +1,384 @@
+Configured: imagery=esri, z=18, chip=300.0m, SAM2=True, SAM3=False
+Seeded Overpass cache from data/overpass_allwells_krg.json
+Seeded Overpass cache from data/overpass_existing_krg.json
+Seeded Overpass cache from data/overpass_allwells_basra.json
+Seeded Overpass cache from data/overpass_existing_rumaila.json
+Seeded Overpass cache from data/overpass_existing_kirkuk.json
+Seeded Overpass cache from data/overpass_existing_basra.json
+Seeded Overpass cache from data/overpass_missing_wells.json
+Seeded Overpass cache from data/overpass_allwells_kirkuk.json
+Using cached Overpass result: pilot_outputs/overpass_missing_wells.json
+Total unmapped petroleum_well nodes in Iraq: 1990
+Excluded 36 mis-tagged / suspect nodes -> pilot_excluded_nodes.csv; 1954 wells remain
+Cluster 'c33p5_42p0': 0 unmapped wells in bbox -> sampled 0
+Cluster 'c33p5_44p0': 0 unmapped wells in bbox -> sampled 0
+Cluster 'c33p5_44p5': 0 unmapped wells in bbox -> sampled 0
+Cluster 'c34p0_41p5': 0 unmapped wells in bbox -> sampled 0
+Cluster 'c34p0_42p0': 0 unmapped wells in bbox -> sampled 0
+Cluster 'c34p0_42p5': 0 unmapped wells in bbox -> sampled 0
+Cluster 'c34p5_44p5': 0 unmapped wells in bbox -> sampled 0
+Cluster 'c34p5_45p0': 2 unmapped wells in bbox -> sampled 2
+Cluster 'c34p5_45p5': 1 unmapped wells in bbox -> sampled 1
+Cluster 'c35p0_43p5': 0 unmapped wells in bbox -> sampled 0
+Cluster 'c35p0_44p0': 2 unmapped wells in bbox -> sampled 2
+Cluster 'c35p0_45p0': 6 unmapped wells in bbox -> sampled 6
+Cluster 'c35p0_45p5': 1 unmapped wells in bbox -> sampled 1
+Cluster 'c35p5_45p0': 2 unmapped wells in bbox -> sampled 2
+Cluster 'c35p5_45p5': 1 unmapped wells in bbox -> sampled 1
+Cluster 'c36p0_43p0': 3 unmapped wells in bbox -> sampled 3
+Cluster 'c36p0_43p5': 1 unmapped wells in bbox -> sampled 1
+Cluster 'c36p5_42p5': 0 unmapped wells in bbox -> sampled 0
+Cluster 'c37p0_42p0': 1 unmapped wells in bbox -> sampled 1
+Cluster 'c37p0_42p5': 3 unmapped wells in bbox -> sampled 3
+Querying https://overpass-api.de/api/interpreter (attempt 1)...
+  HTTP 502 from https://overpass-api.de/api/interpreter
+Querying https://overpass.private.coffee/api/interpreter (attempt 1)...
+  Non-JSON reply from https://overpass.private.coffee/api/interpreter: '<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"\n    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd'
+Querying https://lz4.overpass-api.de/api/interpreter (attempt 1)...
+Querying https://overpass-api.de/api/interpreter (attempt 1)...
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:413: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(WGS84_TO_UTM, poly_wgs)
+Querying https://overpass-api.de/api/interpreter (attempt 1)...
+  HTTP 502 from https://overpass-api.de/api/interpreter
+Querying https://overpass.private.coffee/api/interpreter (attempt 1)...
+  Non-JSON reply from https://overpass.private.coffee/api/interpreter: '<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"\n    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd'
+Querying https://lz4.overpass-api.de/api/interpreter (attempt 1)...
+  HTTP 502 from https://lz4.overpass-api.de/api/interpreter
+Querying https://overpass.kumi.systems/api/interpreter (attempt 1)...
+  Non-JSON reply from https://overpass.kumi.systems/api/interpreter: '<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"\n    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd'
+Querying https://overpass-api.de/api/interpreter (attempt 2)...
+Querying https://overpass-api.de/api/interpreter (attempt 1)...
+Querying https://overpass-api.de/api/interpreter (attempt 1)...
+Querying https://overpass-api.de/api/interpreter (attempt 1)...
+  HTTP 502 from https://overpass-api.de/api/interpreter
+Querying https://overpass.private.coffee/api/interpreter (attempt 1)...
+  Non-JSON reply from https://overpass.private.coffee/api/interpreter: '<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"\n    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd'
+Querying https://lz4.overpass-api.de/api/interpreter (attempt 1)...
+Querying https://overpass-api.de/api/interpreter (attempt 1)...
+  HTTP 502 from https://overpass-api.de/api/interpreter
+Querying https://overpass.private.coffee/api/interpreter (attempt 1)...
+  Non-JSON reply from https://overpass.private.coffee/api/interpreter: '<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"\n    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd'
+Querying https://lz4.overpass-api.de/api/interpreter (attempt 1)...
+  HTTP 502 from https://lz4.overpass-api.de/api/interpreter
+Querying https://overpass.kumi.systems/api/interpreter (attempt 1)...
+  Non-JSON reply from https://overpass.kumi.systems/api/interpreter: '<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"\n    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd'
+Querying https://overpass-api.de/api/interpreter (attempt 2)...
+  HTTP 502 from https://overpass-api.de/api/interpreter
+Querying https://overpass.private.coffee/api/interpreter (attempt 2)...
+Querying https://overpass-api.de/api/interpreter (attempt 1)...
+  HTTP 502 from https://overpass-api.de/api/interpreter
+Querying https://overpass.private.coffee/api/interpreter (attempt 1)...
+  Non-JSON reply from https://overpass.private.coffee/api/interpreter: '<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"\n    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd'
+Querying https://lz4.overpass-api.de/api/interpreter (attempt 1)...
+  HTTP 502 from https://lz4.overpass-api.de/api/interpreter
+Querying https://overpass.kumi.systems/api/interpreter (attempt 1)...
+Querying https://overpass-api.de/api/interpreter (attempt 1)...
+  HTTP 502 from https://overpass-api.de/api/interpreter
+Querying https://overpass.private.coffee/api/interpreter (attempt 1)...
+  HTTP 504 from https://overpass.private.coffee/api/interpreter
+Querying https://lz4.overpass-api.de/api/interpreter (attempt 1)...
+  HTTP 502 from https://lz4.overpass-api.de/api/interpreter
+Querying https://overpass.kumi.systems/api/interpreter (attempt 1)...
+  Non-JSON reply from https://overpass.kumi.systems/api/interpreter: '<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"\n    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd'
+Querying https://overpass-api.de/api/interpreter (attempt 2)...
+Querying https://overpass-api.de/api/interpreter (attempt 1)...
+  HTTP 502 from https://overpass-api.de/api/interpreter
+Querying https://overpass.private.coffee/api/interpreter (attempt 1)...
+  Non-JSON reply from https://overpass.private.coffee/api/interpreter: '<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"\n    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd'
+Querying https://lz4.overpass-api.de/api/interpreter (attempt 1)...
+  HTTP 502 from https://lz4.overpass-api.de/api/interpreter
+Querying https://overpass.kumi.systems/api/interpreter (attempt 1)...
+  Non-JSON reply from https://overpass.kumi.systems/api/interpreter: '<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"\n    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd'
+Querying https://overpass-api.de/api/interpreter (attempt 2)...
+  HTTP 502 from https://overpass-api.de/api/interpreter
+Querying https://overpass.private.coffee/api/interpreter (attempt 2)...
+  HTTP 504 from https://overpass.private.coffee/api/interpreter
+Querying https://lz4.overpass-api.de/api/interpreter (attempt 2)...
+Querying https://overpass-api.de/api/interpreter (attempt 1)...
+Querying https://overpass-api.de/api/interpreter (attempt 1)...
+Querying https://overpass-api.de/api/interpreter (attempt 1)...
+  HTTP 502 from https://overpass-api.de/api/interpreter
+Querying https://overpass.private.coffee/api/interpreter (attempt 1)...
+  Non-JSON reply from https://overpass.private.coffee/api/interpreter: '<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"\n    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd'
+Querying https://lz4.overpass-api.de/api/interpreter (attempt 1)...
+  HTTP 504 from https://lz4.overpass-api.de/api/interpreter
+Querying https://overpass.kumi.systems/api/interpreter (attempt 1)...
+  Non-JSON reply from https://overpass.kumi.systems/api/interpreter: '<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"\n    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd'
+Querying https://overpass-api.de/api/interpreter (attempt 2)...
+Querying https://overpass-api.de/api/interpreter (attempt 1)...
+  HTTP 502 from https://overpass-api.de/api/interpreter
+Querying https://overpass.private.coffee/api/interpreter (attempt 1)...
+  Non-JSON reply from https://overpass.private.coffee/api/interpreter: '<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"\n    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd'
+Querying https://lz4.overpass-api.de/api/interpreter (attempt 1)...
+  HTTP 502 from https://lz4.overpass-api.de/api/interpreter
+Querying https://overpass.kumi.systems/api/interpreter (attempt 1)...
+  Non-JSON reply from https://overpass.kumi.systems/api/interpreter: '<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"\n    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd'
+Querying https://overpass-api.de/api/interpreter (attempt 2)...
+  HTTP 502 from https://overpass-api.de/api/interpreter
+Querying https://overpass.private.coffee/api/interpreter (attempt 2)...
+  Non-JSON reply from https://overpass.private.coffee/api/interpreter: '<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"\n    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd'
+Querying https://lz4.overpass-api.de/api/interpreter (attempt 2)...
+  HTTP 502 from https://lz4.overpass-api.de/api/interpreter
+Querying https://overpass.kumi.systems/api/interpreter (attempt 2)...
+  Non-JSON reply from https://overpass.kumi.systems/api/interpreter: '<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"\n    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd'
+Overpass unavailable for 'c35p5_45p0' (All Overpass endpoints failed. Last error: None); falling back to the OSM API around each pilot well
+OSM API map calls:   0%|          | 0/2 [00:00<?, ?it/s]OSM API map calls:  50%|█████     | 1/2 [00:01<00:01,  1.38s/it]OSM API map calls: 100%|██████████| 2/2 [00:02<00:00,  1.35s/it]OSM API map calls: 100%|██████████| 2/2 [00:02<00:00,  1.35s/it]
+OSM API fallback: 0 wellsite/industrial ways around 2 wells
+Querying https://overpass-api.de/api/interpreter (attempt 1)...
+  HTTP 502 from https://overpass-api.de/api/interpreter
+Querying https://overpass.private.coffee/api/interpreter (attempt 1)...
+  Non-JSON reply from https://overpass.private.coffee/api/interpreter: '<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"\n    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd'
+Querying https://lz4.overpass-api.de/api/interpreter (attempt 1)...
+  HTTP 502 from https://lz4.overpass-api.de/api/interpreter
+Querying https://overpass.kumi.systems/api/interpreter (attempt 1)...
+  Non-JSON reply from https://overpass.kumi.systems/api/interpreter: '<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"\n    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd'
+Querying https://overpass-api.de/api/interpreter (attempt 2)...
+  HTTP 502 from https://overpass-api.de/api/interpreter
+Querying https://overpass.private.coffee/api/interpreter (attempt 2)...
+  Non-JSON reply from https://overpass.private.coffee/api/interpreter: '<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"\n    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd'
+Querying https://lz4.overpass-api.de/api/interpreter (attempt 2)...
+  HTTP 502 from https://lz4.overpass-api.de/api/interpreter
+Querying https://overpass.kumi.systems/api/interpreter (attempt 2)...
+  Non-JSON reply from https://overpass.kumi.systems/api/interpreter: '<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"\n    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd'
+Overpass unavailable for 'c35p5_45p5' (All Overpass endpoints failed. Last error: None); falling back to the OSM API around each pilot well
+OSM API map calls:   0%|          | 0/1 [00:00<?, ?it/s]OSM API map calls: 100%|██████████| 1/1 [00:01<00:00,  1.33s/it]OSM API map calls: 100%|██████████| 1/1 [00:01<00:00,  1.33s/it]
+OSM API fallback: 0 wellsite/industrial ways around 1 wells
+Querying https://overpass-api.de/api/interpreter (attempt 1)...
+  HTTP 502 from https://overpass-api.de/api/interpreter
+Querying https://overpass.private.coffee/api/interpreter (attempt 1)...
+  Non-JSON reply from https://overpass.private.coffee/api/interpreter: '<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"\n    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd'
+Querying https://lz4.overpass-api.de/api/interpreter (attempt 1)...
+  HTTP 502 from https://lz4.overpass-api.de/api/interpreter
+Querying https://overpass.kumi.systems/api/interpreter (attempt 1)...
+  Non-JSON reply from https://overpass.kumi.systems/api/interpreter: '<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"\n    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd'
+Querying https://overpass-api.de/api/interpreter (attempt 2)...
+Querying https://overpass-api.de/api/interpreter (attempt 1)...
+  HTTP 502 from https://overpass-api.de/api/interpreter
+Querying https://overpass.private.coffee/api/interpreter (attempt 1)...
+  Non-JSON reply from https://overpass.private.coffee/api/interpreter: '<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"\n    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd'
+Querying https://lz4.overpass-api.de/api/interpreter (attempt 1)...
+  HTTP 502 from https://lz4.overpass-api.de/api/interpreter
+Querying https://overpass.kumi.systems/api/interpreter (attempt 1)...
+  Non-JSON reply from https://overpass.kumi.systems/api/interpreter: '<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"\n    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd'
+Querying https://overpass-api.de/api/interpreter (attempt 2)...
+  HTTP 502 from https://overpass-api.de/api/interpreter
+Querying https://overpass.private.coffee/api/interpreter (attempt 2)...
+  Non-JSON reply from https://overpass.private.coffee/api/interpreter: '<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"\n    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd'
+Querying https://lz4.overpass-api.de/api/interpreter (attempt 2)...
+  HTTP 502 from https://lz4.overpass-api.de/api/interpreter
+Querying https://overpass.kumi.systems/api/interpreter (attempt 2)...
+  Non-JSON reply from https://overpass.kumi.systems/api/interpreter: '<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"\n    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd'
+Overpass unavailable for 'c36p0_43p5' (All Overpass endpoints failed. Last error: None); falling back to the OSM API around each pilot well
+OSM API map calls:   0%|          | 0/1 [00:00<?, ?it/s]OSM API map calls: 100%|██████████| 1/1 [00:01<00:00,  1.34s/it]OSM API map calls: 100%|██████████| 1/1 [00:01<00:00,  1.34s/it]
+OSM API fallback: 1 wellsite/industrial ways around 1 wells
+Querying https://overpass-api.de/api/interpreter (attempt 1)...
+  HTTP 502 from https://overpass-api.de/api/interpreter
+Querying https://overpass.private.coffee/api/interpreter (attempt 1)...
+  Non-JSON reply from https://overpass.private.coffee/api/interpreter: '<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"\n    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd'
+Querying https://lz4.overpass-api.de/api/interpreter (attempt 1)...
+  HTTP 502 from https://lz4.overpass-api.de/api/interpreter
+Querying https://overpass.kumi.systems/api/interpreter (attempt 1)...
+  Non-JSON reply from https://overpass.kumi.systems/api/interpreter: '<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"\n    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd'
+Querying https://overpass-api.de/api/interpreter (attempt 2)...
+  HTTP 502 from https://overpass-api.de/api/interpreter
+Querying https://overpass.private.coffee/api/interpreter (attempt 2)...
+Querying https://overpass-api.de/api/interpreter (attempt 1)...
+Querying https://overpass-api.de/api/interpreter (attempt 1)...
+  HTTP 502 from https://overpass-api.de/api/interpreter
+Querying https://overpass.private.coffee/api/interpreter (attempt 1)...
+  Non-JSON reply from https://overpass.private.coffee/api/interpreter: '<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"\n    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd'
+Querying https://lz4.overpass-api.de/api/interpreter (attempt 1)...
+  HTTP 502 from https://lz4.overpass-api.de/api/interpreter
+Querying https://overpass.kumi.systems/api/interpreter (attempt 1)...
+  Non-JSON reply from https://overpass.kumi.systems/api/interpreter: '<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"\n    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd'
+Querying https://overpass-api.de/api/interpreter (attempt 2)...
+  HTTP 502 from https://overpass-api.de/api/interpreter
+Querying https://overpass.private.coffee/api/interpreter (attempt 2)...
+  Non-JSON reply from https://overpass.private.coffee/api/interpreter: '<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"\n    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd'
+Querying https://lz4.overpass-api.de/api/interpreter (attempt 2)...
+  HTTP 502 from https://lz4.overpass-api.de/api/interpreter
+Querying https://overpass.kumi.systems/api/interpreter (attempt 2)...
+  Non-JSON reply from https://overpass.kumi.systems/api/interpreter: '<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"\n    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd'
+Overpass unavailable for 'c37p0_42p5' (All Overpass endpoints failed. Last error: None); falling back to the OSM API around each pilot well
+OSM API map calls:   0%|          | 0/3 [00:00<?, ?it/s]OSM API map calls:  33%|███▎      | 1/3 [00:01<00:02,  1.35s/it]OSM API map calls:  67%|██████▋   | 2/3 [00:02<00:01,  1.37s/it]OSM API map calls: 100%|██████████| 3/3 [00:04<00:00,  1.36s/it]OSM API map calls: 100%|██████████| 3/3 [00:04<00:00,  1.36s/it]
+OSM API fallback: 1 wellsite/industrial ways around 3 wells
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:470: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  pt = shapely_transform(WGS84_TO_UTM, Point(w["lon"], w["lat"]))
+Retag candidates (well inside small landuse=industrial without industrial=wellsite): 6 -> pilot_retag_candidates.csv
+Loaded 1614 blocking OSM polygons (existing wellsites + landuse=industrial <= 10.0 ha); ignored 173 large oilfield landuse=industrial polygons.
+Fetching esri z18 chips:   0%|          | 0/23 [00:00<?, ?it/s]Fetching esri z18 chips:   4%|▍         | 1/23 [00:01<00:28,  1.30s/it]Fetching esri z18 chips:  13%|█▎        | 3/23 [00:01<00:09,  2.21it/s]Fetching esri z18 chips:  22%|██▏       | 5/23 [00:02<00:07,  2.34it/s]Fetching esri z18 chips:  26%|██▌       | 6/23 [00:02<00:07,  2.18it/s]Fetching esri z18 chips:  35%|███▍      | 8/23 [00:03<00:05,  2.62it/s]Fetching esri z18 chips:  39%|███▉      | 9/23 [00:03<00:04,  2.89it/s]Fetching esri z18 chips:  43%|████▎     | 10/23 [00:04<00:04,  3.10it/s]Fetching esri z18 chips:  48%|████▊     | 11/23 [00:04<00:04,  2.83it/s]Fetching esri z18 chips:  52%|█████▏    | 12/23 [00:04<00:04,  2.60it/s]Fetching esri z18 chips:  57%|█████▋    | 13/23 [00:05<00:03,  2.72it/s]Fetching esri z18 chips:  61%|██████    | 14/23 [00:05<00:02,  3.22it/s]Fetching esri z18 chips:  65%|██████▌   | 15/23 [00:06<00:03,  2.18it/s]Fetching esri z18 chips:  70%|██████▉   | 16/23 [00:06<00:02,  2.72it/s]Fetching esri z18 chips:  74%|███████▍  | 17/23 [00:06<00:01,  3.09it/s]Fetching esri z18 chips:  83%|████████▎ | 19/23 [00:07<00:01,  2.26it/s]Fetching esri z18 chips:  91%|█████████▏| 21/23 [00:07<00:00,  3.18it/s]Fetching esri z18 chips:  96%|█████████▌| 22/23 [00:09<00:00,  1.94it/s]Fetching esri z18 chips: 100%|██████████| 23/23 [00:09<00:00,  2.12it/s]Fetching esri z18 chips: 100%|██████████| 23/23 [00:09<00:00,  2.41it/s]
+Prepared 23 georeferenced chips. Sample size: 611x611 px
+Chips with missing esri tiles at z18: 0 (these are skipped, reason=no_imagery)
+Imagery capture dates: 2019-01-11 .. 2024-12-16 (23/23 known)
+Post-processing module ready.
+To use SamGeo 3, install it as:
+	pip install segment-geospatial[samgeo3]
+Loading SAM 2 (sam2-hiera-large) via samgeo...
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+SAM 2 inference:   0%|          | 0/23 [00:00<?, ?it/s]/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:736: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  well_pt_utm = shapely_transform(WGS84_TO_UTM, Point(chip["lon"], chip["lat"]))
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:778: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:778: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:830: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  mrr_wgs = orient(shapely_transform(UTM_TO_WGS84, mrr_utm), sign=1.0)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:778: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:830: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  mrr_wgs = orient(shapely_transform(UTM_TO_WGS84, mrr_utm), sign=1.0)
+SAM 2 inference:   4%|▍         | 1/23 [00:07<02:53,  7.87s/it]/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:736: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  well_pt_utm = shapely_transform(WGS84_TO_UTM, Point(chip["lon"], chip["lat"]))
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:778: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:778: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:778: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+SAM 2 inference:   9%|▊         | 2/23 [00:15<02:44,  7.84s/it]/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:736: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  well_pt_utm = shapely_transform(WGS84_TO_UTM, Point(chip["lon"], chip["lat"]))
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:778: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:778: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:778: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+SAM 2 inference:  13%|█▎        | 3/23 [00:23<02:37,  7.89s/it]/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:736: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  well_pt_utm = shapely_transform(WGS84_TO_UTM, Point(chip["lon"], chip["lat"]))
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:778: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:778: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+SAM 2 inference:  17%|█▋        | 4/23 [00:31<02:28,  7.81s/it]/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:736: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  well_pt_utm = shapely_transform(WGS84_TO_UTM, Point(chip["lon"], chip["lat"]))
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:778: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:778: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+SAM 2 inference:  22%|██▏       | 5/23 [00:38<02:19,  7.75s/it]/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:736: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  well_pt_utm = shapely_transform(WGS84_TO_UTM, Point(chip["lon"], chip["lat"]))
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:778: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:778: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:778: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+SAM 2 inference:  26%|██▌       | 6/23 [00:47<02:13,  7.85s/it]/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:736: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  well_pt_utm = shapely_transform(WGS84_TO_UTM, Point(chip["lon"], chip["lat"]))
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:778: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:778: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:830: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  mrr_wgs = orient(shapely_transform(UTM_TO_WGS84, mrr_utm), sign=1.0)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:778: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+SAM 2 inference:  30%|███       | 7/23 [00:54<02:04,  7.78s/it]/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:736: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  well_pt_utm = shapely_transform(WGS84_TO_UTM, Point(chip["lon"], chip["lat"]))
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:778: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:778: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:830: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  mrr_wgs = orient(shapely_transform(UTM_TO_WGS84, mrr_utm), sign=1.0)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:778: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+SAM 2 inference:  35%|███▍      | 8/23 [01:02<01:56,  7.74s/it]/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:736: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  well_pt_utm = shapely_transform(WGS84_TO_UTM, Point(chip["lon"], chip["lat"]))
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:778: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:778: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:830: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  mrr_wgs = orient(shapely_transform(UTM_TO_WGS84, mrr_utm), sign=1.0)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:778: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+SAM 2 inference:  39%|███▉      | 9/23 [01:10<01:48,  7.74s/it]/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:736: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  well_pt_utm = shapely_transform(WGS84_TO_UTM, Point(chip["lon"], chip["lat"]))
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:778: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:778: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:830: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  mrr_wgs = orient(shapely_transform(UTM_TO_WGS84, mrr_utm), sign=1.0)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:778: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:830: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  mrr_wgs = orient(shapely_transform(UTM_TO_WGS84, mrr_utm), sign=1.0)
+SAM 2 inference:  48%|████▊     | 11/23 [01:17<01:11,  5.94s/it]/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:736: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  well_pt_utm = shapely_transform(WGS84_TO_UTM, Point(chip["lon"], chip["lat"]))
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:778: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:778: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:830: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  mrr_wgs = orient(shapely_transform(UTM_TO_WGS84, mrr_utm), sign=1.0)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:778: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+SAM 2 inference:  52%|█████▏    | 12/23 [01:25<01:10,  6.37s/it]/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:736: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  well_pt_utm = shapely_transform(WGS84_TO_UTM, Point(chip["lon"], chip["lat"]))
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:778: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:778: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:830: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  mrr_wgs = orient(shapely_transform(UTM_TO_WGS84, mrr_utm), sign=1.0)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:778: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:830: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  mrr_wgs = orient(shapely_transform(UTM_TO_WGS84, mrr_utm), sign=1.0)
+SAM 2 inference:  57%|█████▋    | 13/23 [01:33<01:07,  6.72s/it]/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:736: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  well_pt_utm = shapely_transform(WGS84_TO_UTM, Point(chip["lon"], chip["lat"]))
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:778: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:778: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+SAM 2 inference:  61%|██████    | 14/23 [01:40<01:02,  6.96s/it]/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:736: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  well_pt_utm = shapely_transform(WGS84_TO_UTM, Point(chip["lon"], chip["lat"]))
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:778: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:778: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:778: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+SAM 2 inference:  65%|██████▌   | 15/23 [01:48<00:57,  7.15s/it]/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:736: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  well_pt_utm = shapely_transform(WGS84_TO_UTM, Point(chip["lon"], chip["lat"]))
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:778: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:778: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+SAM 2 inference:  70%|██████▉   | 16/23 [01:56<00:50,  7.28s/it]/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:736: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  well_pt_utm = shapely_transform(WGS84_TO_UTM, Point(chip["lon"], chip["lat"]))
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:778: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:778: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:830: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  mrr_wgs = orient(shapely_transform(UTM_TO_WGS84, mrr_utm), sign=1.0)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:778: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+SAM 2 inference:  91%|█████████▏| 21/23 [02:03<00:06,  3.42s/it]/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:736: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  well_pt_utm = shapely_transform(WGS84_TO_UTM, Point(chip["lon"], chip["lat"]))
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:778: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:778: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:830: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  mrr_wgs = orient(shapely_transform(UTM_TO_WGS84, mrr_utm), sign=1.0)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:778: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  poly_utm = shapely_transform(MERC_TO_UTM, poly_merc)
+SAM 2 inference: 100%|██████████| 23/23 [02:11<00:00,  3.56s/it]SAM 2 inference: 100%|██████████| 23/23 [02:11<00:00,  5.72s/it]
+SAM 2 finished 23 chips in 131.6s (5.72s/well)
+/home/runner/work/iraq_wellsite_mapper/iraq_wellsite_mapper/run_pilot.py:872: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  cand_pt = shapely_transform(WGS84_TO_UTM, Point(cand["lon"], cand["lat"]))
+Completed models: ['sam2']
+Exported 9 proposed 4-node pads -> pilot_outputs/pilot_sam2_pads.geojson
+
+=== PILOT DETECTION SUMMARY (Found vs Not Found) ===
+
+--- SAM2 ---
+  Rumaila (hard)  | Found:  0/0 (  0.0%) [pads=0, multi-well=0] | Not found:  0 | Retag:  0 | Box-prompt pads:  0 | Med area: nan ha | Med rect: nan
+  Kirkuk (easy)   | Found:  0/0 (  0.0%) [pads=0, multi-well=0] | Not found:  0 | Retag:  0 | Box-prompt pads:  0 | Med area: nan ha | Med rect: nan
+  OVERALL         | Found:  9/23 ( 39.1%) [pads=9, multi-well=0] | Not found:  8 | Retag:  6 | Box-prompt pads:  0 | Med area: 0.38 ha | Med rect: 0.77
+    Rejection breakdown: {'area_too_small': 8}
+candidates.geojson: 17 pads for the validator (shard 1/4)
