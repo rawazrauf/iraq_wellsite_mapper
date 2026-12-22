@@ -12,6 +12,7 @@ REGIONS = {
     "south": [(31.20, 46.60, 32.70, 47.90), (30.50, 45.70, 31.80, 47.00), (29.00, 44.50, 31.20, 46.40), (29.90, 46.40, 31.30, 46.90)],
     "wasit": [(32.00, 44.60, 33.60, 46.60)],
     "krg": [(35.90, 42.50, 37.40, 45.00)],
+    "kirkuk": [(35.00, 43.60, 35.90, 44.70)],
 }
 MIRRORS = ["https://overpass.private.coffee/api/interpreter", "https://overpass-api.de/api/interpreter",
            "https://overpass.kumi.systems/api/interpreter", "https://maps.mail.ru/osm/tools/overpass/api/interpreter"]
