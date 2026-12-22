@@ -1,0 +1,34 @@
+name: Overview snapshot
+
+# Start: commit region names (one per line, e.g. "south") into overview.trigger, or run manually
+on:
+  push:
+    branches: [main]
+    paths:
+      - "overview.trigger"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests shapely pyproj
+      - name: Build snapshots
+        run: |
+          for r in $(cat overview.trigger); do python scripts/make_overview.py "$r"; done
+      - name: Commit
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add data/overview_*.json
+          git commit -m "Overview snapshots: $(tr '\n' ' ' < overview.trigger)" || echo "nothing to commit"
+          git pull --rebase -X theirs -q
+          git push
