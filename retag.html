@@ -40,6 +40,7 @@
     <b>Retag existing pads</b>
     <span id="prog">…</span>
     <span class="sp"></span>
+    <select id="set" aria-label="Area"><option value="basra">Basra</option><option value="south">Maysan · Dhi Qar · Muthanna</option></select>
     <a href="./">← Draw pads</a>
     <span class="btn" id="login">…</span>
   </header>
@@ -315,6 +316,8 @@ $("bUpload").onclick = async () => {
   finally { $("bUpload").disabled = false; counts(); }
 };
 
+$("set").value = SET;
+$("set").onchange = (e) => { location.href = "retag.html?set=" + e.target.value; };
 (async function init() {
   $("login").textContent = token ? "Logged in ✓" : "Not logged in";
   try { items = await (await fetch(DATA, { cache: "no-cache" })).json(); }
