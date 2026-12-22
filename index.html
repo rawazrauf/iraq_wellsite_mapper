@@ -350,7 +350,8 @@ async function showOsmContext(f) {
 
 function showInfo(f) {
   const p = f.properties;
-  const wells = p.newWell ? `<span class="warn">NEW well (added by you) — will be created with the pad</span>` : (p.wells || []).map((w) => `<a href="${CONFIG.OSM_URL}/node/${w}" target="_blank" rel="noopener">node ${w}</a>`).join(", ");
+  const handNote = p.model === "hand" ? `<span class="warn">no pad detected — shape it by hand, or Reject if there's no pad</span>` : "";
+  const wells = handNote + (p.newWell ? `<span class="warn">NEW well (added by you) — will be created with the pad</span>` : (p.wells || []).map((w) => `<a href="${CONFIG.OSM_URL}/node/${w}" target="_blank" rel="noopener">node ${w}</a>`).join(", "));
   $("info").innerHTML = `<span>${esc(p.area_ha)} ha</span><span>imagery ${esc(p.capture_date)}</span><span>${wells}</span>` +
     `<span class="key">magenta = already in OSM · green dashed = accepted here</span><span class="warn" id="ovl"></span>`;
   showOsmContext(f);
