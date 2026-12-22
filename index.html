@@ -36,6 +36,11 @@
   #loupe { position:absolute; top:12px; width:220px; height:220px; border-radius:50%; overflow:hidden; border:3px solid #ffeb00; box-shadow:0 4px 18px #000a; z-index:1500; display:none; pointer-events:none; }
   #loupe::after { content:""; position:absolute; left:50%; top:50%; width:26px; height:26px; margin:-13px 0 0 -13px; pointer-events:none; z-index:1000;
     background:linear-gradient(#ff3b30,#ff3b30) center/2px 100% no-repeat, linear-gradient(#ff3b30,#ff3b30) center/100% 2px no-repeat; }
+  #cross { position:absolute; left:50%; top:50%; width:34px; height:34px; margin:-17px 0 0 -17px; z-index:1400; pointer-events:none; display:none;
+    background:linear-gradient(#fff,#fff) center/2px 100% no-repeat, linear-gradient(#fff,#fff) center/100% 2px no-repeat; filter:drop-shadow(0 0 2px #000); }
+  #ovbar { display:none; grid-template-columns:1fr 1fr; gap:8px; padding:10px; padding-bottom:max(10px, env(safe-area-inset-bottom)); background:#0f1115; }
+  #ovbar button { border:0; border-radius:12px; padding:16px 0; font-size:17px; font-weight:600; color:#fff; }
+  body.ov #bar, body.ov #bar2 { display:none; } body.ov #ovbar { display:grid; } body.ov #cross { display:block; }
   #done { display:none; padding:30px; text-align:center; }
 </style>
 </head>
@@ -53,15 +58,20 @@
       <option value="esri">Esri</option>
       <option value="bing">Bing</option>
     </select>
+    <button id="bOverview">Overview</button>
     <a href="retag.html" style="background:#262a33;color:#f2f2f2;border:1px solid #3a3f4b;border-radius:8px;padding:6px 10px;font-size:14px;text-decoration:none">Retag</a>
     <button id="login">Log in to OSM</button>
   </header>
-  <div id="map"><div id="loupe"></div></div>
+  <div id="map"><div id="loupe"></div><div id="cross"></div></div>
   <div id="info"></div>
   <div id="bar">
     <button class="rej" id="bReject">Reject</button>
     <button class="skp" id="bSkip">Skip</button>
     <button class="acc" id="bAccept">Accept</button>
+  </div>
+  <div id="ovbar">
+    <button class="skp" id="bBack">Back to queue</button>
+    <button class="acc" id="bAddWell">Add well here</button>
   </div>
   <div id="bar2">
     <button id="bUndo">Undo</button>
@@ -251,6 +261,7 @@ function drawCandidate(f, coords) {
 // ---------- Live OSM context: existing wellsite / small industrial polygons around the current pad (magenta) ----------
 const osmLayer = L.layerGroup().addTo(map);
 const osmCache = {};   // candidate id -> [ [ [lon,lat],... ], ... ]
+const osmWells = {};   // candidate id -> petroleum_well nodes around it [[lon,lat]]
 async function fetchOsmAround(f) {
   const id = f.properties.id; if (osmCache[id]) return osmCache[id];
   const cs = originalCoords(f), m = 0.0012; // ~120 m margin
@@ -259,7 +270,10 @@ async function fetchOsmAround(f) {
   if (!r.ok) throw new Error("OSM " + r.status);
   const doc = new DOMParser().parseFromString(await r.text(), "text/xml");
   const nodes = {}; for (const n of doc.getElementsByTagName("node")) nodes[n.getAttribute("id")] = [+n.getAttribute("lon"), +n.getAttribute("lat")];
-  const out = [];
+  const out = []; osmWells[id] = [];
+  for (const n of doc.getElementsByTagName("node")) {
+    for (const t of n.getElementsByTagName("tag")) if (t.getAttribute("k") === "man_made" && t.getAttribute("v") === "petroleum_well") osmWells[id].push([+n.getAttribute("lon"), +n.getAttribute("lat")]);
+  }
   for (const w of doc.getElementsByTagName("way")) {
     const tags = {}; for (const t of w.getElementsByTagName("tag")) tags[t.getAttribute("k")] = t.getAttribute("v");
     if (tags.industrial !== "wellsite" && tags.landuse !== "industrial") continue;
@@ -307,7 +321,7 @@ async function showOsmContext(f) {
 
 function showInfo(f) {
   const p = f.properties;
-  const wells = (p.wells || []).map((w) => `<a href="${CONFIG.OSM_URL}/node/${w}" target="_blank" rel="noopener">node ${w}</a>`).join(", ");
+  const wells = p.newWell ? `<span class="warn">NEW well (added by you) — will be created with the pad</span>` : (p.wells || []).map((w) => `<a href="${CONFIG.OSM_URL}/node/${w}" target="_blank" rel="noopener">node ${w}</a>`).join(", ");
   $("info").innerHTML = `<span>${esc(p.area_ha)} ha</span><span>imagery ${esc(p.capture_date)}</span><span>${wells}</span>` +
     `<span class="key">magenta = already in OSM · green dashed = accepted here</span><span class="warn" id="ovl"></span>`;
   showOsmContext(f);
@@ -330,6 +344,79 @@ function nextUndecided(from) {
   for (let k = 0; k < from; k++) if (open(k)) return k;
   return -1;
 }
+// ---------------- Overview: browse the whole area to spot wells / pads nobody has mapped ----------------
+// Below z15 a snapshot (wells + pads in OSM on the snapshot date) plus this page's own work; from z15 live OSM data.
+const ADDED_KEY = "iwm_added_v1"; // wells added here: kept as extra candidates until uploaded
+const ovLayer = L.layerGroup(), ovCanvas = L.canvas({ padding: 0.3 });
+let overview = null, ovTimer = null;
+async function loadOverview() {
+  if (overview !== null) return overview;
+  try { overview = await (await fetch(`data/overview_${REGION}.json`, { cache: "no-cache" })).json(); } catch (e) { overview = { wells: [], pads: [] }; }
+  return overview;
+}
+async function drawOverview() {
+  ovLayer.clearLayers();
+  const b = map.getBounds(), z = map.getZoom(), inView = (lon, lat) => b.contains([lat, lon]);
+  const padStyle = { color: "#ff3bd4", weight: 1.5, fill: false, interactive: false, renderer: ovCanvas };
+  const wellStyle = (col) => ({ radius: z >= 15 ? 5 : 3, color: "#000", weight: 1, fillColor: col, fillOpacity: 1, interactive: false, renderer: ovCanvas });
+  if (z >= 15) { // live
+    try {
+      const r = await fetch(`${CONFIG.API_URL}/api/0.6/map?bbox=${[b.getWest(), b.getSouth(), b.getEast(), b.getNorth()].map((v) => v.toFixed(5)).join(",")}`);
+      if (r.ok) {
+        const doc = new DOMParser().parseFromString(await r.text(), "text/xml"), nodes = {};
+        for (const n of doc.getElementsByTagName("node")) {
+          nodes[n.getAttribute("id")] = [+n.getAttribute("lat"), +n.getAttribute("lon")];
+          for (const t of n.getElementsByTagName("tag")) if (t.getAttribute("k") === "man_made" && t.getAttribute("v") === "petroleum_well")
+            L.circleMarker(nodes[n.getAttribute("id")], wellStyle("#e11")).addTo(ovLayer);
+        }
+        for (const w of doc.getElementsByTagName("way")) {
+          const tags = {}; for (const t of w.getElementsByTagName("tag")) tags[t.getAttribute("k")] = t.getAttribute("v");
+          if (tags.industrial !== "wellsite" && tags.landuse !== "industrial") continue;
+          const ll = [...w.getElementsByTagName("nd")].map((nd) => nodes[nd.getAttribute("ref")]).filter(Boolean);
+          if (ll.length > 2) L.polygon(ll, padStyle).addTo(ovLayer);
+        }
+      } else toast("Zoom in further to load live OSM data", 2500);
+    } catch (e) { /* offline: snapshot below is not drawn at this zoom */ }
+  } else {
+    const ov = await loadOverview();
+    for (const p of ov.pads) if (p.some((c) => inView(c[0], c[1]))) L.polygon(p.map((c) => [c[1], c[0]]), padStyle).addTo(ovLayer);
+    for (const w of ov.wells) if (inView(w[0], w[1])) L.circleMarker([w[1], w[0]], wellStyle("#e11")).addTo(ovLayer);
+  }
+  // this page's own work on top: accepted/uploaded pads green, still-open candidates white
+  for (const f of features) {
+    const d = decisions[f.properties.id], cs = d && d.coords ? d.coords : originalCoords(f);
+    if (!cs.some((c) => inView(c[0], c[1]))) continue;
+    const col = d ? (d.v === "reject" ? null : "#1fd17a") : "#ffffff";
+    if (col) L.polygon(cs.map((c) => [c[1], c[0]]), { color: col, weight: 1.5, fill: false, dashArray: d ? null : "4 4", interactive: false, renderer: ovCanvas }).addTo(ovLayer);
+  }
+  if (z < 15) $("info").innerHTML = `<span class="key">Overview (OSM snapshot ${esc((overview && overview.snapshot) || "")}): red = well, magenta = pad in OSM, green = mapped here, white = in your queue. Zoom in for live data.</span>`;
+  else $("info").innerHTML = `<span class="key">Live OSM: red = well, magenta = pad, green = mapped here. Put the cross on a missing well and tap “Add well here”.</span>`;
+}
+function enterOverview() {
+  document.body.classList.add("ov");
+  [poly, wellMarker, ...corners, ...mids].forEach((m) => m && map.removeLayer(m)); neighbours.clearLayers(); osmLayer.clearLayers();
+  ovLayer.addTo(map); map.on("moveend", scheduleOverview); drawOverview();
+}
+function scheduleOverview() { clearTimeout(ovTimer); ovTimer = setTimeout(drawOverview, 350); }
+function leaveOverview() {
+  document.body.classList.remove("ov"); map.off("moveend", scheduleOverview); map.removeLayer(ovLayer); show(nextUndecided(idx));
+}
+$("bOverview").onclick = () => (document.body.classList.contains("ov") ? leaveOverview() : enterOverview());
+$("bBack").onclick = leaveOverview;
+$("bAddWell").onclick = () => {
+  if (map.getZoom() < 16) return toast("Zoom in on the well first");
+  const c = map.getCenter(), lat = +c.lat.toFixed(7), lon = +c.lng.toFixed(7);
+  // starting pad: an 80 m square around the new well, to be shaped like any other pad
+  const dLat = 40 / 111320, dLon = 40 / (111320 * Math.cos((lat * Math.PI) / 180));
+  const ring = [[lon - dLon, lat - dLat], [lon + dLon, lat - dLat], [lon + dLon, lat + dLat], [lon - dLon, lat + dLat]].map((p) => [+p[0].toFixed(7), +p[1].toFixed(7)]);
+  const f = { type: "Feature", geometry: { type: "Polygon", coordinates: [[...ring, ring[0]]] },
+    properties: { id: `new${Date.now()}`, newWell: true, wells: [], well_lat: lat, well_lon: lon, area_ha: 0.64, prompt: "added by hand", capture_date: "" } };
+  const added = load(ADDED_KEY, []); added.push(f); save(ADDED_KEY, added);
+  features.splice(idx, 0, f);
+  document.body.classList.remove("ov"); map.off("moveend", scheduleOverview); map.removeLayer(ovLayer);
+  show(idx); toast("New well added — shape its pad, then Accept (or Reject to drop it)", 4000);
+};
+
 function show(k) {
   if (k < 0) { $("info").textContent = "All candidates reviewed. Upload any accepted pads."; refreshCounts(); return; }
   idx = k; const f = features[k], d = decisions[f.properties.id];
@@ -400,6 +487,10 @@ async function overlappingExisting(batch) {
     const polys = await fetchOsmAround(f);
     const me = ring(decisions[id].coords), area = turf.area(turf.polygon([me]));
     const worst = Math.max(0, ...polys.map((g) => overlapM2(me, g)));
+    if (f.properties.newWell) { // someone may have added this well meanwhile: then only the pad is created
+      const pad = turf.polygon([me]);
+      f.properties.wellExists = (osmWells[id] || []).some((w) => turf.booleanPointInPolygon(turf.point(w), pad));
+    }
     if (worst > 0.3 * area) dup.add(id); else if (worst >= 20) edge.add(id);
   }
   return { dup, edge };
@@ -407,6 +498,9 @@ async function overlappingExisting(batch) {
 function osmChangeXml(batch, csId) {
   let nid = -1, wid = -1; const parts = [];
   for (const f of batch) {
+    if (f.properties.newWell && !f.properties.wellExists) {
+      parts.push(`<node id="${nid}" changeset="${csId}" lat="${f.properties.well_lat}" lon="${f.properties.well_lon}"><tag k="man_made" v="petroleum_well"/></node>`); nid--;
+    }
     const cs = decisions[f.properties.id].coords; const refs = [];
     for (const c of cs) { parts.push(`<node id="${nid}" changeset="${csId}" lat="${c[1]}" lon="${c[0]}"/>`); refs.push(nid); nid--; }
     const tags = Object.entries(CONFIG.TAGS).map(([k, v]) => `<tag k="${k}" v="${v}"/>`).join("");
@@ -444,6 +538,7 @@ $("bUpload").onclick = async () => {
     try { await api("POST", `changeset/${csId}/upload`, osmChangeXml(clean, csId)); }
     finally { await api("PUT", `changeset/${csId}/close`, ""); }
     for (const f of clean) { decisions[f.properties.id].v = "uploaded"; decisions[f.properties.id].cs = csId; }
+    save(ADDED_KEY, load(ADDED_KEY, []).filter((f) => !clean.some((c) => c.properties.id === f.properties.id)));
     save(STORE_KEY, decisions); refreshCounts();
     toast(`Uploaded ${clean.length} pads (changeset ${csId})${dup.size ? `, skipped ${dup.size} already mapped` : ""}${edge.size ? `, ${edge.size} sent back to fix` : ""}`, 6000);
   } catch (err) { toast("Upload failed: " + err.message, 8000); }
@@ -460,6 +555,8 @@ $("region").onchange = (e) => { try { localStorage.setItem("iwm_region", e.targe
     const r = await fetch(CONFIG.CANDIDATES, { cache: "no-cache" });
     if (!r.ok) { $("info").textContent = "This region is still being processed — check back later."; return; }
     features = (await r.json()).features;
+    const added = load(ADDED_KEY, []); // wells added by hand that aren't uploaded yet go first
+    features = [...added.filter((f) => !(decisions[f.properties.id] && decisions[f.properties.id].v === "uploaded")), ...features];
   } catch (e) { $("info").textContent = "Could not load candidates (" + CONFIG.CANDIDATES + ")"; return; }
   show(nextUndecided(0));
 })();
