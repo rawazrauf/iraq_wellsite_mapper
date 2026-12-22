@@ -20,7 +20,7 @@
   #info { padding:6px 10px; font-size:13px; color:var(--mut); background:#0f1115; display:flex; gap:10px; flex-wrap:wrap; }
   #info a { color:#8ab4f8; }
   #info .warn { color:#ff6b6b; font-weight:600; }
-  #info .key { color:#9aa0a6; }
+  #info .key { color:#9aa0a6; } #info .key b { color:#f2f2f2; }
   #bar { display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; padding:10px; padding-bottom:max(10px, env(safe-area-inset-bottom)); background:#0f1115; }
   #bar button { border:0; border-radius:12px; padding:16px 0; font-size:17px; font-weight:600; color:#fff; }
   .acc { background:var(--ok); } .rej { background:var(--bad); } .skp { background:#4b5160; }
@@ -348,10 +348,17 @@ function nextUndecided(from) {
 // Below z15 a snapshot (wells + pads in OSM on the snapshot date) plus this page's own work; from z15 live OSM data.
 const ADDED_KEY = "iwm_added_v1"; // wells added here: kept as extra candidates until uploaded
 const ovLayer = L.layerGroup(), ovCanvas = L.canvas({ padding: 0.3 });
+const LIVE_ZOOM = 14; // below this the snapshot is drawn (the OSM API refuses larger areas)
 let overview = null, ovTimer = null;
 async function loadOverview() {
   if (overview !== null) return overview;
-  try { overview = await (await fetch(`data/overview_${REGION}.json`, { cache: "no-cache" })).json(); } catch (e) { overview = { wells: [], pads: [] }; }
+  overview = { wells: [], pads: [], snapshot: "" };
+  for (const r of CONFIG.REGIONS) {
+    try {
+      const o = await (await fetch(`data/overview_${r}.json`, { cache: "no-cache" })).json();
+      overview.wells.push(...o.wells); overview.pads.push(...o.pads); overview.snapshot = o.snapshot;
+    } catch (e) { /* region without a snapshot yet */ }
+  }
   return overview;
 }
 async function drawOverview() {
@@ -359,7 +366,8 @@ async function drawOverview() {
   const b = map.getBounds(), z = map.getZoom(), inView = (lon, lat) => b.contains([lat, lon]);
   const padStyle = { color: "#ff3bd4", weight: 1.5, fill: false, interactive: false, renderer: ovCanvas };
   const wellStyle = (col) => ({ radius: z >= 15 ? 5 : 3, color: "#000", weight: 1, fillColor: col, fillOpacity: 1, interactive: false, renderer: ovCanvas });
-  if (z >= 15) { // live
+  let nW = 0, nP = 0;
+  if (z >= LIVE_ZOOM) { // live
     try {
       const r = await fetch(`${CONFIG.API_URL}/api/0.6/map?bbox=${[b.getWest(), b.getSouth(), b.getEast(), b.getNorth()].map((v) => v.toFixed(5)).join(",")}`);
       if (r.ok) {
@@ -367,20 +375,20 @@ async function drawOverview() {
         for (const n of doc.getElementsByTagName("node")) {
           nodes[n.getAttribute("id")] = [+n.getAttribute("lat"), +n.getAttribute("lon")];
           for (const t of n.getElementsByTagName("tag")) if (t.getAttribute("k") === "man_made" && t.getAttribute("v") === "petroleum_well")
-            L.circleMarker(nodes[n.getAttribute("id")], wellStyle("#e11")).addTo(ovLayer);
+            { L.circleMarker(nodes[n.getAttribute("id")], wellStyle("#e11")).addTo(ovLayer); nW++; }
         }
         for (const w of doc.getElementsByTagName("way")) {
           const tags = {}; for (const t of w.getElementsByTagName("tag")) tags[t.getAttribute("k")] = t.getAttribute("v");
           if (tags.industrial !== "wellsite" && tags.landuse !== "industrial") continue;
           const ll = [...w.getElementsByTagName("nd")].map((nd) => nodes[nd.getAttribute("ref")]).filter(Boolean);
-          if (ll.length > 2) L.polygon(ll, padStyle).addTo(ovLayer);
+          if (ll.length > 2) { L.polygon(ll, padStyle).addTo(ovLayer); nP++; }
         }
-      } else toast("Zoom in further to load live OSM data", 2500);
+      } else if (r.status === 400 || r.status === 509) toast("Too much data here for live view — zoom in one step", 2500);
     } catch (e) { /* offline: snapshot below is not drawn at this zoom */ }
   } else {
     const ov = await loadOverview();
-    for (const p of ov.pads) if (p.some((c) => inView(c[0], c[1]))) L.polygon(p.map((c) => [c[1], c[0]]), padStyle).addTo(ovLayer);
-    for (const w of ov.wells) if (inView(w[0], w[1])) L.circleMarker([w[1], w[0]], wellStyle("#e11")).addTo(ovLayer);
+    for (const p of ov.pads) if (p.some((c) => inView(c[0], c[1]))) { L.polygon(p.map((c) => [c[1], c[0]]), padStyle).addTo(ovLayer); nP++; }
+    for (const w of ov.wells) if (inView(w[0], w[1])) { L.circleMarker([w[1], w[0]], wellStyle("#e11")).addTo(ovLayer); nW++; }
   }
   // this page's own work on top: accepted/uploaded pads green, still-open candidates white
   for (const f of features) {
@@ -389,8 +397,9 @@ async function drawOverview() {
     const col = d ? (d.v === "reject" ? null : "#1fd17a") : "#ffffff";
     if (col) L.polygon(cs.map((c) => [c[1], c[0]]), { color: col, weight: 1.5, fill: false, dashArray: d ? null : "4 4", interactive: false, renderer: ovCanvas }).addTo(ovLayer);
   }
-  if (z < 15) $("info").innerHTML = `<span class="key">Overview (OSM snapshot ${esc((overview && overview.snapshot) || "")}): red = well, magenta = pad in OSM, green = mapped here, white = in your queue. Zoom in for live data.</span>`;
-  else $("info").innerHTML = `<span class="key">Live OSM: red = well, magenta = pad, green = mapped here. Put the cross on a missing well and tap “Add well here”.</span>`;
+  const cnt = `<b>${nW} wells, ${nP} pads in OSM in this view</b>`;
+  if (z < LIVE_ZOOM) $("info").innerHTML = `<span class="key">${cnt} · snapshot ${esc((overview && overview.snapshot) || "")} · red = well, magenta = pad, green = mapped here, white = your queue · live data from zoom ${LIVE_ZOOM}</span>`;
+  else $("info").innerHTML = `<span class="key">${cnt} (live) · red = well, magenta = pad, green = mapped here · put the cross on a missing well and tap “Add well here”</span>`;
 }
 function enterOverview() {
   document.body.classList.add("ov");
