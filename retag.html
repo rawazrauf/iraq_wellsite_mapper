@@ -223,8 +223,11 @@ async function show(k) {
     map.fitBounds(L.latLngBounds(w.latlngs), { padding: [70, 70], maxZoom: 18 });
     const tags = Object.entries(w.way.tags || {}).map(([k2, v]) => `${esc(k2)}=${esc(v)}`).join(" · ");
     const done = (w.way.tags || {}).industrial === "wellsite";
+    const other = (w.way.tags || {}).industrial && !done ? w.way.tags.industrial : null;
+    it.blocked = !!other;
     $("info").innerHTML = `<span><a href="https://www.openstreetmap.org/way/${it.way}" target="_blank" rel="noopener">way ${it.way}</a></span><span><b>${tags || "no tags"}</b></span>` +
-      `<span><a href="https://www.openstreetmap.org/node/${it.well}" target="_blank" rel="noopener">well ${it.well}</a></span>` + (done ? `<span style="color:#ff6b6b">already tagged — skip</span>` : "");
+      `<span><a href="https://www.openstreetmap.org/node/${it.well}" target="_blank" rel="noopener">well ${it.well}</a></span>` + (done ? `<span style="color:#ff6b6b">already tagged — skip</span>` : "") +
+      (other ? `<span style="color:#ff6b6b">already industrial=${esc(other)} (e.g. a GOSP) — not a well pad: tap “Not a pad”</span>` : "");
   } catch (e) { $("info").textContent = `way ${it.way}: ${e.message} — Skip it`; }
 }
 function geomChanged(it) {
@@ -235,6 +238,7 @@ function geomChanged(it) {
 }
 function decide(v) {
   const it = items[idx]; if (!it) return;
+  if (v === "accept" && it.blocked) return toast("This polygon already has another industrial=* tag — it isn't a well pad", 4000);
   decisions[it.id] = v === "accept" && geomChanged(it) ? { v, points: editorPoints() } : { v };
   undoStack.push(it.id); save(STORE, decisions); show(next(idx + 1));
 }
@@ -271,6 +275,7 @@ $("bUpload").onclick = async () => {
       const w = await fetchWay(it.way); wayCache[it.way] = w; // fresh version right before upload
       const d = decisions[it.id];
       if ((w.way.tags || {}).industrial === "wellsite" && !d.points) { skipped.push(it); continue; }
+      if ((w.way.tags || {}).industrial && w.way.tags.industrial !== "wellsite") { stale.push(it); decisions[it.id] = { v: "reject" }; continue; } // never overwrite industrial=oil etc.
       if (d.points) {
         // the way must not have changed since it was edited here, or the edit is redone on the new shape
         const open = w.way.nodes[0] === w.way.nodes[w.way.nodes.length - 1] ? w.way.nodes.slice(0, -1) : w.way.nodes;
@@ -281,7 +286,7 @@ $("bUpload").onclick = async () => {
       ch.push({ it, w, d });
     }
     for (const it of skipped) decisions[it.id] = { v: "uploaded" };
-    for (const it of stale) { delete decisions[it.id]; delete wayCache[it.way]; }
+    for (const it of stale) { if (!(decisions[it.id] && decisions[it.id].v === "reject")) delete decisions[it.id]; delete wayCache[it.way]; }
     if (ch.length) {
       const cs = (await api("PUT", "changeset/create", `<osm><changeset><tag k="created_by" v="Iraq Wellsite Mapper"/><tag k="comment" v="${xmlEsc(COMMENT)}"/><tag k="source" v="Esri World Imagery"/><tag k="imagery_used" v="Esri World Imagery"/><tag k="hashtags" v="#IraqWellsiteMapper"/></changeset></osm>`)).trim();
       const tagXml = (t) => Object.entries(t || {}).map(([k, v]) => `<tag k="${xmlEsc(k)}" v="${xmlEsc(v)}"/>`).join("");
