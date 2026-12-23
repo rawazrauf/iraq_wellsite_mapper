@@ -430,7 +430,7 @@ async function drawOverview() {
         const livePads = [];
         for (const w of doc.getElementsByTagName("way")) {
           const tags = {}; for (const t of w.getElementsByTagName("tag")) tags[t.getAttribute("k")] = t.getAttribute("v");
-          if (tags.industrial !== "wellsite" && tags.landuse !== "industrial") continue;
+          if (tags.industrial !== "wellsite") continue; // Overview shows wellsites only, not plain industrial areas
           const ll = [...w.getElementsByTagName("nd")].map((nd) => nodes[nd.getAttribute("ref")]).filter(Boolean);
           if (ll.length > 2) { L.polygon(ll, padStyle).addTo(ovLayer); livePads.push(ll); nP++; }
         }
@@ -460,9 +460,9 @@ async function drawOverview() {
     const col = d ? (d.v === "reject" ? null : "#1fd17a") : "#ffffff";
     if (col) L.polygon(cs.map((c) => [c[1], c[0]]), { color: col, weight: 1.5, fill: false, dashArray: d ? null : "4 4", interactive: false, renderer: ovCanvas }).addTo(ovLayer);
   }
-  const cnt = `<b>${nW} wells (${nNo} without a pad), ${nP} pads in this view</b>`;
-  if (z < LIVE_ZOOM) $("info").innerHTML = `<span class="key">${cnt} · snapshot ${esc((overview && overview.snapshot) || "")} · yellow = well with no pad (tap to zoom), red = well, magenta = pad${z < 11 ? " (from zoom 11)" : ""}, green = mapped here · live data from zoom ${LIVE_ZOOM}</span>`;
-  else $("info").innerHTML = `<span class="key">${cnt} (live) · yellow = no pad · tap a well, or put the cross on a missing one, then “Add pad / well here”</span>`;
+  const cnt = `<b>${nW} wells (${nNo} without a wellsite), ${nP} wellsites in this view</b>`;
+  if (z < LIVE_ZOOM) $("info").innerHTML = `<span class="key">${cnt} · snapshot ${esc((overview && overview.snapshot) || "")} · yellow = well with no wellsite (tap to zoom), red = well, magenta = wellsite${z < 11 ? " (from zoom 11)" : ""}, green = mapped here · live data from zoom ${LIVE_ZOOM}</span>`;
+  else $("info").innerHTML = `<span class="key">${cnt} (live) · yellow = no wellsite · tap a well, or put the cross on a missing one, then “Add pad / well here”</span>`;
   try { const c = map.getCenter(); localStorage.setItem(OV_VIEW_KEY, JSON.stringify([+c.lat.toFixed(5), +c.lng.toFixed(5), z])); } catch (e) {}
 }
 // Overview and the queue have different button bars, so the map changes height when switching. Leaflet must be told,

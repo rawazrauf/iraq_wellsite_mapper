@@ -1,5 +1,5 @@
 """Build data/overview_<region>.json for the validator's zoomed-out Overview:
-all petroleum wells + wellsite / small (<10 ha) landuse=industrial pads in the region, from Overpass.
+all petroleum wells + industrial=wellsite pads (plain landuse=industrial areas are left out), from Overpass.
 Usage: python scripts/make_overview.py south"""
 import json, socket, sys, time, datetime
 import requests, urllib3.util.connection as u3
@@ -43,13 +43,12 @@ def overpass(q):
 
 region = sys.argv[1]
 if region == "iraq":
-    # whole country: every well, every wellsite, and small industrial areas within 1 km of a well
+    # whole country: every well and every wellsite
     data = overpass('[out:json][timeout:600];area["ISO3166-1"="IQ"][admin_level=2]->.iq;'
-                    'node["man_made"="petroleum_well"](area.iq)->.w;'
-                    '(.w;way["industrial"="wellsite"](area.iq);way["landuse"="industrial"](around.w:1000););out geom;')
+                    '(node["man_made"="petroleum_well"](area.iq);way["industrial"="wellsite"](area.iq););out geom;')
 else:
     boxes = REGIONS[region]
-    parts = "".join(f'node["man_made"="petroleum_well"]({s},{w},{n},{e});way["industrial"="wellsite"]({s},{w},{n},{e});way["landuse"="industrial"]({s},{w},{n},{e});' for s, w, n, e in boxes)
+    parts = "".join(f'node["man_made"="petroleum_well"]({s},{w},{n},{e});way["industrial"="wellsite"]({s},{w},{n},{e});' for s, w, n, e in boxes)
     data = overpass(f"[out:json][timeout:300];({parts});out geom;")
 geod = Geod(ellps="WGS84")
 wells, pads, seen = [], [], set()
@@ -64,10 +63,10 @@ for el in data["elements"]:
         c = [(p["lon"], p["lat"]) for p in el["geometry"]]
         if len(c) < 4 or c[0] != c[-1]:
             continue
-        if el.get("tags", {}).get("industrial") != "wellsite" and abs(geod.geometry_area_perimeter(Polygon(c))[0]) > 100000:
+        if el.get("tags", {}).get("industrial") != "wellsite":
             continue
         pads.append([[round(lo, 6), round(la, 6)] for lo, la in c])
-# 4th field per well: 1 if it sits inside a pad, 0 if it has none (the page shows those in yellow)
+# 4th field per well: 1 if it sits inside a wellsite, 0 if it has none (the page shows those in yellow)
 from shapely.geometry import Point
 from shapely.strtree import STRtree
 polys = [Polygon(p) for p in pads]
