@@ -314,6 +314,7 @@ async function fetchOsmAround(f) {
     const pts = [...w.getElementsByTagName("nd")].map((nd) => nodes[nd.getAttribute("ref")]);
     if (pts.length < 4 || pts.some((p) => !p) || pts[0][0] !== pts[pts.length - 1][0] || pts[0][1] !== pts[pts.length - 1][1]) continue;
     if (tags.industrial !== "wellsite" && turf.area(turf.polygon([pts])) > 100000) continue; // >10 ha oilfield polygons don't count
+    pts.wellsite = tags.industrial === "wellsite"; // only real wellsites count as "already mapped"; other industrial areas are context
     out.push(pts);
   }
   osmCache[id] = out; return out;
@@ -325,7 +326,7 @@ function overlapM2(a, b) { // a, b: closed rings [[lon,lat],...]
 // Largest overlap of a pad (open coords) with live OSM polygons and with other pads accepted here
 function overlaps(id, coords) {
   const me = ring(coords); let osm = 0, local = 0;
-  for (const g of osmCache[id] || []) osm = Math.max(osm, overlapM2(me, g));
+  for (const g of osmCache[id] || []) if (g.wellsite) osm = Math.max(osm, overlapM2(me, g));
   for (const f of features) {
     const d = decisions[f.properties.id]; if (f.properties.id === id || !d || d.v === "reject" || !d.coords) continue;
     if (Math.abs(f.properties.well_lat - features[idx].properties.well_lat) > 0.01) continue;
@@ -354,7 +355,7 @@ async function showOsmContext(f) {
   try {
     const polys = await fetchOsmAround(f);
     if (features[idx] !== f) return;
-    for (const g of polys) L.polygon(g.map((c) => [c[1], c[0]]), { color: "#ff3bd4", weight: 2, fill: false, interactive: false }).addTo(osmLayer);
+    for (const g of polys) L.polygon(g.map((c) => [c[1], c[0]]), { color: g.wellsite ? "#ff3bd4" : "#9aa0a6", weight: 2, dashArray: g.wellsite ? null : "5 5", fill: false, interactive: false }).addTo(osmLayer);
     showOverlapWarning();
   } catch (e) { /* context only; upload re-checks */ }
 }
@@ -374,7 +375,7 @@ function showInfo(f) {
   const wells = handNote + (p.newWell ? `<span class="warn">${decisions[p.id] && decisions[p.id].wellOnly ? "NEW well inside a pad already mapped — only the well is uploaded" : "NEW well (added by you) — will be created with the pad"}</span>` : (p.wells || []).map((w) => `<a href="${CONFIG.OSM_URL}/node/${w}" target="_blank" rel="noopener">node ${w}</a>`).join(", "));
   const note = p.note ? `<span class="warn">${esc(p.note)} — Reject if this well is part of that facility</span>` : "";
   $("info").innerHTML = `<span>${esc(p.area_ha)} ha</span><span>imagery ${esc(p.capture_date)}</span><span>${wells}</span>${note}` +
-    `<span class="key">magenta = already in OSM · green dashed = accepted here</span><span class="warn" id="ovl"></span>`;
+    `<span class="key">magenta = wellsite in OSM · grey dashed = other industrial area · green dashed = accepted here</span><span class="warn" id="ovl"></span>`;
   showOsmContext(f);
 }
 
@@ -653,7 +654,7 @@ async function overlappingExisting(batch) {
       continue;
     }
     const me = ring(decisions[id].coords), area = turf.area(turf.polygon([me]));
-    const worst = Math.max(0, ...polys.map((g) => overlapM2(me, g)));
+    const worst = Math.max(0, ...polys.filter((g) => g.wellsite).map((g) => overlapM2(me, g)));
     if (f.properties.newWell) { // someone may have added this well meanwhile: then only the pad is created
       const pad = turf.polygon([me]);
       f.properties.wellExists = (osmWells[id] || []).some((w) => turf.booleanPointInPolygon(turf.point(w), pad));
