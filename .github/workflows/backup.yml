@@ -1,0 +1,34 @@
+name: Backup wells and wellsites
+
+# Start: commit anything to backup.trigger, or run it from the Actions tab. Manual only (no schedule).
+# Writes data/export/ only: GeoJSON, FlatGeobuf and GeoParquet of every oil well and wellsite in Iraq,
+# plus CHANGES.md listing what was added, edited or deleted since the previous backup.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "backup.trigger"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - run: pip install requests shapely pyproj geopandas pyogrio pyarrow
+      - run: python scripts/export_backup.py
+      - name: Commit (data/export only)
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add data/export
+          git commit -m "Backup: $(cat backup_summary.txt)" || echo "nothing to commit"
+          git pull --rebase -X theirs -q
+          git push

@@ -1,6 +1,7 @@
 # Iraq Wellsite Mapper
 
 **Open the mapper: https://rawazrauf.github.io/iraq_wellsite_mapper/**
+· **Download the data** (GeoJSON / FlatGeobuf / GeoParquet, for QGIS and cloud tools): [`data/export/`](data/export/)
 · Retag existing pads: https://rawazrauf.github.io/iraq_wellsite_mapper/retag.html
 
 Assisted OSM mapping of `industrial=wellsite` + `landuse=industrial` pads around Iraq's
@@ -39,4 +40,5 @@ Lists: `data/<region>_retag.json`.
 | `run_region.yml` | `run_region.trigger` (region name) | SAM 2 proposals for a region, 4 shards + merge → `data/<region>_candidates.geojson` |
 | `pilot.yml` | `run_pilot.trigger` (`benchmark <set>`) | Benchmark against mapped wellsites |
 | `overview.yml` | `overview.trigger` (`iraq`) | Rebuilds the Overview snapshot (`scripts/make_overview.py`) |
+| `backup.yml` | `backup.trigger` | Exports all Iraqi oil wells and wellsites from OSM to `data/export/` and logs what changed since the last backup |
 | `prune.yml` | `prune.trigger` | Removes queue/retag entries already done in OSM (`scripts/prune_done.py`); read-only towards OSM, manual only |
