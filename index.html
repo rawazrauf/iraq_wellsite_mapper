@@ -464,8 +464,12 @@ async function drawOverview() {
   else $("info").innerHTML = `<span class="key">${cnt} (live) · yellow = no pad · tap a well, or put the cross on a missing one, then “Add pad / well here”</span>`;
   try { const c = map.getCenter(); localStorage.setItem(OV_VIEW_KEY, JSON.stringify([+c.lat.toFixed(5), +c.lng.toFixed(5), z])); } catch (e) {}
 }
+// Overview and the queue have different button bars, so the map changes height when switching. Leaflet must be told,
+// or its idea of the centre (where the cross is) is off by half the height difference.
+function setOv(on) { document.body.classList.toggle("ov", on); map.invalidateSize({ pan: false }); }
+addEventListener("resize", () => map.invalidateSize({ pan: false }));
 function enterOverview(first) {
-  document.body.classList.add("ov");
+  setOv(true);
   if (first) { // start where Overview was last left, or on the whole country
     const v = load(OV_VIEW_KEY, null);
     if (v) map.setView([v[0], v[1]], v[2], { animate: false }); else map.fitBounds(IRAQ_BOUNDS, { animate: false });
@@ -476,13 +480,14 @@ function enterOverview(first) {
 function scheduleOverview() { clearTimeout(ovTimer); ovTimer = setTimeout(drawOverview, 350); }
 function leaveOverview() {
   if (!features.length) return toast("Nothing in this region's queue — pick another region in the menu");
-  document.body.classList.remove("ov"); map.off("moveend", scheduleOverview); map.removeLayer(ovLayer); show(nextUndecided(idx));
+  setOv(false); map.off("moveend", scheduleOverview); map.removeLayer(ovLayer); show(nextUndecided(idx));
 }
 $("bOverview").onclick = () => (document.body.classList.contains("ov") ? leaveOverview() : enterOverview());
 $("bCountry").onclick = () => map.fitBounds(IRAQ_BOUNDS);
 $("bBack").onclick = leaveOverview;
 $("bAddWell").onclick = () => {
   if (map.getZoom() < 16) return toast("Zoom in on the well first");
+  map.invalidateSize({ pan: false }); // make sure the centre is where the cross is drawn
   const c = map.getCenter();
   // a well already in OSM within 25 m of the cross: draw a pad for it instead of adding a second well
   const near = liveWells.map((w) => ({ w, d: map.distance(c, [w.lat, w.lon]) })).sort((a, b) => a.d - b.d)[0];
@@ -506,7 +511,7 @@ $("bAddWell").onclick = () => {
       : { id: `new${Date.now()}`, newWell: true, wells: [], well_lat: lat, well_lon: lon, area_ha: 0.64, prompt: "added by hand", capture_date: "" } };
   const added = load(ADDED_KEY, []); added.push(f); save(ADDED_KEY, added);
   features.splice(idx, 0, f);
-  document.body.classList.remove("ov"); map.off("moveend", scheduleOverview); map.removeLayer(ovLayer);
+  setOv(false); map.off("moveend", scheduleOverview); map.removeLayer(ovLayer);
   show(idx); toast(existing ? "Pad for existing well — shape it, then Accept" : "New well added — shape its pad, then Accept (or Reject to drop it)", 4000);
 };
 
