@@ -32,9 +32,15 @@ def overpass(q):
     sys.exit("Overpass unavailable")
 
 region = sys.argv[1]
-boxes = REGIONS[region]
-parts = "".join(f'node["man_made"="petroleum_well"]({s},{w},{n},{e});way["industrial"="wellsite"]({s},{w},{n},{e});way["landuse"="industrial"]({s},{w},{n},{e});' for s, w, n, e in boxes)
-data = overpass(f"[out:json][timeout:300];({parts});out geom;")
+if region == "iraq":
+    # whole country: every well, every wellsite, and small industrial areas within 1 km of a well
+    data = overpass('[out:json][timeout:600];area["ISO3166-1"="IQ"][admin_level=2]->.iq;'
+                    'node["man_made"="petroleum_well"](area.iq)->.w;'
+                    '(.w;way["industrial"="wellsite"](area.iq);way["landuse"="industrial"](around.w:1000););out geom;')
+else:
+    boxes = REGIONS[region]
+    parts = "".join(f'node["man_made"="petroleum_well"]({s},{w},{n},{e});way["industrial"="wellsite"]({s},{w},{n},{e});way["landuse"="industrial"]({s},{w},{n},{e});' for s, w, n, e in boxes)
+    data = overpass(f"[out:json][timeout:300];({parts});out geom;")
 geod = Geod(ellps="WGS84")
 wells, pads, seen = [], [], set()
 for el in data["elements"]:
@@ -42,7 +48,8 @@ for el in data["elements"]:
         continue
     seen.add((el["type"], el["id"]))
     if el["type"] == "node":
-        wells.append([round(el["lon"], 6), round(el["lat"], 6), el["id"]])
+        if el.get("tags", {}).get("man_made") == "petroleum_well":
+            wells.append([round(el["lon"], 6), round(el["lat"], 6), el["id"]])
     elif el["type"] == "way" and "geometry" in el:
         c = [(p["lon"], p["lat"]) for p in el["geometry"]]
         if len(c) < 4 or c[0] != c[-1]:
@@ -50,6 +57,15 @@ for el in data["elements"]:
         if el.get("tags", {}).get("industrial") != "wellsite" and abs(geod.geometry_area_perimeter(Polygon(c))[0]) > 100000:
             continue
         pads.append([[round(lo, 6), round(la, 6)] for lo, la in c])
+# 4th field per well: 1 if it sits inside a pad, 0 if it has none (the page shows those in yellow)
+from shapely.geometry import Point
+from shapely.strtree import STRtree
+polys = [Polygon(p) for p in pads]
+tree = STRtree(polys) if polys else None
+for w in wells:
+    pt = Point(w[0], w[1])
+    inside = tree is not None and any(polys[int(i)].buffer(0.00005).contains(pt) for i in tree.query(pt))
+    w.append(1 if inside else 0)
 out = {"snapshot": datetime.date.today().isoformat(), "wells": wells, "pads": pads}
 json.dump(out, open(f"data/overview_{region}.json", "w"), separators=(",", ":"))
-print(f"{region}: {len(wells)} wells, {len(pads)} pads")
+print(f"{region}: {len(wells)} wells ({sum(1 for w in wells if not w[3])} without a pad), {len(pads)} pads")

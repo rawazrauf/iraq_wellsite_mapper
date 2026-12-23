@@ -78,6 +78,7 @@
   </div>
   <div id="ovbar">
     <button class="skp" id="bBack">Back to queue</button>
+    <button class="skp" id="bCountry">Whole Iraq</button>
     <button class="acc" id="bAddWell">Add pad / well here</button>
   </div>
   <div id="bar2">
@@ -380,10 +381,24 @@ function nextUndecided(from) {
 const ADDED_KEY = "iwm_added_v1"; // wells added here: kept as extra candidates until uploaded
 const ovLayer = L.layerGroup(), ovCanvas = L.canvas({ padding: 0.3 });
 const LIVE_ZOOM = 14; // below this the snapshot is drawn (the OSM API refuses larger areas)
+const OV_VIEW_KEY = "iwm_ov_view"; // where Overview was last left, so each session picks up there
+const IRAQ_BOUNDS = [[29.05, 38.8], [37.4, 48.6]];
+function inRing(lat, lon, ring) { // point in polygon (ring of [lat, lon]), ray casting
+  let ins = false;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [yi, xi] = ring[i], [yj, xj] = ring[j];
+    if ((yi > lat) !== (yj > lat) && lon < ((xj - xi) * (lat - yi)) / (yj - yi) + xi) ins = !ins;
+  }
+  return ins;
+}
 let overview = null, ovTimer = null, liveWells = []; // liveWells: [{id, lat, lon}] from the last live fetch
 async function loadOverview() {
   if (overview !== null) return overview;
   overview = { wells: [], pads: [], snapshot: "" };
+  try { // whole-country snapshot first; the per-region files are the fallback
+    const r = await fetch("data/overview_iraq.json", { cache: "no-cache" });
+    if (r.ok) { const o = await r.json(); Object.assign(overview, o); return overview; }
+  } catch (e) {}
   for (const r of CONFIG.REGIONS) {
     try {
       const o = await (await fetch(`data/overview_${r}.json`, { cache: "no-cache" })).json();
@@ -397,7 +412,7 @@ async function drawOverview() {
   const b = map.getBounds(), z = map.getZoom(), inView = (lon, lat) => b.contains([lat, lon]);
   const padStyle = { color: "#ff3bd4", weight: 1.5, fill: false, interactive: false, renderer: ovCanvas };
   const wellStyle = (col) => ({ radius: z >= 15 ? 5 : 3, color: "#000", weight: 1, fillColor: col, fillOpacity: 1, interactive: false, renderer: ovCanvas });
-  let nW = 0, nP = 0;
+  let nW = 0, nP = 0, nNo = 0;
   if (z >= LIVE_ZOOM) { // live
     try {
       const r = await fetch(`${CONFIG.API_URL}/api/0.6/map?bbox=${[b.getWest(), b.getSouth(), b.getEast(), b.getNorth()].map((v) => v.toFixed(5)).join(",")}`);
@@ -408,22 +423,32 @@ async function drawOverview() {
           for (const t of n.getElementsByTagName("tag")) if (t.getAttribute("k") === "man_made" && t.getAttribute("v") === "petroleum_well") {
             const ll = nodes[n.getAttribute("id")];
             liveWells.push({ id: +n.getAttribute("id"), lat: ll[0], lon: ll[1] });
-            // tap a well to put the cross on it
-            L.circleMarker(ll, { ...wellStyle("#e11"), interactive: true, renderer: undefined }).on("click", () => map.panTo(ll)).addTo(ovLayer); nW++;
           }
         }
+        const livePads = [];
         for (const w of doc.getElementsByTagName("way")) {
           const tags = {}; for (const t of w.getElementsByTagName("tag")) tags[t.getAttribute("k")] = t.getAttribute("v");
           if (tags.industrial !== "wellsite" && tags.landuse !== "industrial") continue;
           const ll = [...w.getElementsByTagName("nd")].map((nd) => nodes[nd.getAttribute("ref")]).filter(Boolean);
-          if (ll.length > 2) { L.polygon(ll, padStyle).addTo(ovLayer); nP++; }
+          if (ll.length > 2) { L.polygon(ll, padStyle).addTo(ovLayer); livePads.push(ll); nP++; }
+        }
+        for (const w of liveWells) { // tap a well to put the cross on it; yellow = no pad around it
+          const has = livePads.some((p) => inRing(w.lat, w.lon, p));
+          if (!has) nNo++;
+          L.circleMarker([w.lat, w.lon], { ...wellStyle(has ? "#e11" : "#ffd400"), radius: has ? 5 : 7, interactive: true, renderer: undefined }).on("click", () => map.panTo([w.lat, w.lon])).addTo(ovLayer); nW++;
         }
       } else if (r.status === 400 || r.status === 509) toast("Too much data here for live view — zoom in one step", 2500);
     } catch (e) { /* offline: snapshot below is not drawn at this zoom */ }
   } else {
     const ov = await loadOverview();
-    for (const p of ov.pads) if (p.some((c) => inView(c[0], c[1]))) { L.polygon(p.map((c) => [c[1], c[0]]), padStyle).addTo(ovLayer); nP++; }
-    for (const w of ov.wells) if (inView(w[0], w[1])) { L.circleMarker([w[1], w[0]], wellStyle("#e11")).addTo(ovLayer); nW++; }
+    // pads are sub-pixel when zoomed out across the country: draw them from z11, count them always
+    for (const p of ov.pads) if (p.some((c) => inView(c[0], c[1]))) { if (z >= 11) L.polygon(p.map((c) => [c[1], c[0]]), padStyle).addTo(ovLayer); nP++; }
+    for (const w of ov.wells) if (inView(w[0], w[1])) {
+      const no = w[3] === 0; if (no) nNo++;
+      // wells without a pad are drawn last-ish and larger so they stand out; tap one to zoom to it
+      L.circleMarker([w[1], w[0]], { ...wellStyle(no ? "#ffd400" : "#e11"), radius: no ? (z >= 11 ? 6 : 4) : (z >= 15 ? 5 : z >= 9 ? 3 : 2), interactive: no, renderer: no ? undefined : ovCanvas })
+        .on("click", () => map.setView([w[1], w[0]], 17)).addTo(ovLayer); nW++;
+    }
   }
   // this page's own work on top: accepted/uploaded pads green, still-open candidates white
   for (const f of features) {
@@ -432,20 +457,27 @@ async function drawOverview() {
     const col = d ? (d.v === "reject" ? null : "#1fd17a") : "#ffffff";
     if (col) L.polygon(cs.map((c) => [c[1], c[0]]), { color: col, weight: 1.5, fill: false, dashArray: d ? null : "4 4", interactive: false, renderer: ovCanvas }).addTo(ovLayer);
   }
-  const cnt = `<b>${nW} wells, ${nP} pads in OSM in this view</b>`;
-  if (z < LIVE_ZOOM) $("info").innerHTML = `<span class="key">${cnt} · snapshot ${esc((overview && overview.snapshot) || "")} · red = well, magenta = pad, green = mapped here, white = your queue · live data from zoom ${LIVE_ZOOM}</span>`;
-  else $("info").innerHTML = `<span class="key">${cnt} (live) · red = well, magenta = pad, green = mapped here · tap a well (or put the cross on a missing one) and tap “Add pad / well here”</span>`;
+  const cnt = `<b>${nW} wells (${nNo} without a pad), ${nP} pads in this view</b>`;
+  if (z < LIVE_ZOOM) $("info").innerHTML = `<span class="key">${cnt} · snapshot ${esc((overview && overview.snapshot) || "")} · yellow = well with no pad (tap to zoom), red = well, magenta = pad${z < 11 ? " (from zoom 11)" : ""}, green = mapped here · live data from zoom ${LIVE_ZOOM}</span>`;
+  else $("info").innerHTML = `<span class="key">${cnt} (live) · yellow = no pad · tap a well, or put the cross on a missing one, then “Add pad / well here”</span>`;
+  try { const c = map.getCenter(); localStorage.setItem(OV_VIEW_KEY, JSON.stringify([+c.lat.toFixed(5), +c.lng.toFixed(5), z])); } catch (e) {}
 }
-function enterOverview() {
+function enterOverview(first) {
   document.body.classList.add("ov");
+  if (first) { // start where Overview was last left, or on the whole country
+    const v = load(OV_VIEW_KEY, null);
+    if (v) map.setView([v[0], v[1]], v[2], { animate: false }); else map.fitBounds(IRAQ_BOUNDS, { animate: false });
+  }
   [poly, wellMarker, ...corners, ...mids].forEach((m) => m && map.removeLayer(m)); neighbours.clearLayers(); osmLayer.clearLayers();
   ovLayer.addTo(map); map.on("moveend", scheduleOverview); drawOverview();
 }
 function scheduleOverview() { clearTimeout(ovTimer); ovTimer = setTimeout(drawOverview, 350); }
 function leaveOverview() {
+  if (!features.length) return toast("Nothing in this region's queue — pick another region in the menu");
   document.body.classList.remove("ov"); map.off("moveend", scheduleOverview); map.removeLayer(ovLayer); show(nextUndecided(idx));
 }
 $("bOverview").onclick = () => (document.body.classList.contains("ov") ? leaveOverview() : enterOverview());
+$("bCountry").onclick = () => map.fitBounds(IRAQ_BOUNDS);
 $("bBack").onclick = leaveOverview;
 $("bAddWell").onclick = () => {
   if (map.getZoom() < 16) return toast("Zoom in on the well first");
@@ -597,18 +629,19 @@ $("bUpload").onclick = async () => {
 
 // ---------------- Start ----------------
 $("region").value = REGION;
-$("region").onchange = (e) => { try { localStorage.setItem("iwm_region", e.target.value); } catch (err) {} location.href = REDIRECT_URI + "?region=" + e.target.value; };
+$("region").onchange = (e) => { try { localStorage.setItem("iwm_region", e.target.value); } catch (err) {} location.href = REDIRECT_URI + "?region=" + e.target.value + (document.body.classList.contains("ov") ? "" : "&mode=queue"); };
 (async function init() {
   await handleRedirect().catch((e) => toast("Login error: " + e.message, 5000));
   whoAmI().catch(() => {});
   try {
     const r = await fetch(CONFIG.CANDIDATES, { cache: "no-cache" });
-    if (!r.ok) { $("info").textContent = "This region is still being processed — check back later."; return; }
-    features = (await r.json()).features;
-    const added = load(ADDED_KEY, []); // wells added by hand that aren't uploaded yet go first
-    features = [...added.filter((f) => !(decisions[f.properties.id] && decisions[f.properties.id].v === "uploaded")), ...features];
-  } catch (e) { $("info").textContent = "Could not load candidates (" + CONFIG.CANDIDATES + ")"; return; }
-  show(nextUndecided(0));
+    if (r.ok) features = (await r.json()).features;
+  } catch (e) { /* no queue for this region: Overview still works */ }
+  const added = load(ADDED_KEY, []); // wells added by hand that aren't uploaded yet go first
+  features = [...added.filter((f) => !(decisions[f.properties.id] && decisions[f.properties.id].v === "uploaded")), ...features];
+  // Overview is the start screen (?mode=queue opens straight on the region's queue)
+  if (new URLSearchParams(location.search).get("mode") === "queue" && features.length) show(nextUndecided(0));
+  else { if (features.length) { idx = Math.max(0, nextUndecided(0)); refreshCounts(); } enterOverview(true); }
 })();
 </script>
 </body>
