@@ -24,7 +24,17 @@ def overpass(q):
             try:
                 r = requests.post(url, data={"data": q}, timeout=(20, 400), headers={"User-Agent": "IraqWellsiteMapper/0.1"})
                 if r.status_code == 200:
-                    return r.json()
+                    d = r.json()
+                    # some mirrors lag by many hours: only accept data less than 3 h old
+                    base = d.get("osm3s", {}).get("timestamp_osm_base", "")
+                    try:
+                        age = (datetime.datetime.now(datetime.timezone.utc) - datetime.datetime.fromisoformat(base.replace("Z", "+00:00"))).total_seconds()
+                    except ValueError:
+                        age = 0
+                    if age > 3 * 3600:
+                        print(url, f"stale data ({base}), trying the next mirror")
+                        continue
+                    return d
                 print(url, r.status_code)
             except Exception as e:
                 print(url, type(e).__name__, str(e)[:120])
