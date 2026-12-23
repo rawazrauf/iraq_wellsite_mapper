@@ -4,6 +4,8 @@
 · **Download the data** (GeoJSON / FlatGeobuf / GeoParquet, for QGIS and cloud tools): [`data/export/`](data/export/)
 · Retag existing pads: https://rawazrauf.github.io/iraq_wellsite_mapper/retag.html
 
+![Oil wells and wellsites in OpenStreetMap — Iraq, December 2026](images/iraq_wellsites_osm_2026-12.png)
+
 Assisted OSM mapping of `industrial=wellsite` + `landuse=industrial` pads around Iraq's
 `man_made=petroleum_well` nodes that have none (~1,990 as of Dec 2026).
 Polygons are proposed by Segment Anything (point prompt at the well) on high-resolution imagery,
