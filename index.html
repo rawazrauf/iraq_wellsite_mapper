@@ -80,6 +80,7 @@
   <div id="ovbar">
     <button class="skp" id="bBack">Back to queue</button>
     <button class="skp" id="bCountry">Whole Iraq</button>
+    <button class="skp" id="bEditId">Edit here in iD</button>
     <button class="acc" id="bAddWell">Add pad / well here</button>
   </div>
   <div id="bar2">
@@ -484,6 +485,11 @@ function leaveOverview() {
 }
 $("bOverview").onclick = () => (document.body.classList.contains("ov") ? leaveOverview() : enterOverview());
 $("bCountry").onclick = () => map.fitBounds(IRAQ_BOUNDS);
+// open the same spot in the iD editor (new tab), to fix tags the validator can't touch
+$("bEditId").onclick = () => {
+  const c = map.getCenter(), z = Math.max(16, Math.min(19, Math.round(map.getZoom())));
+  window.open(`https://www.openstreetmap.org/edit?editor=id#map=${z}/${c.lat.toFixed(6)}/${c.lng.toFixed(6)}`, "_blank");
+};
 $("bBack").onclick = leaveOverview;
 $("bAddWell").onclick = () => {
   if (map.getZoom() < 16) return toast("Zoom in on the well first");
