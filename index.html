@@ -74,6 +74,7 @@
     <button class="skp" id="bCountry">Whole Iraq</button>
     <button class="skp" id="bEditId">Edit here in iD</button>
     <button class="acc" id="bAddWell">Add pad / well here</button>
+    <button class="skp" id="bUpload2" style="background:var(--acc)">Upload (0)</button>
   </div>
   <div id="bar2">
     <button id="bUndo">Undo</button>
@@ -387,7 +388,7 @@ function counts() {
 function refreshCounts() {
   const c = counts(), done = c.acc + c.rej + c.up;
   $("prog").textContent = `${done}/${features.length} · ✓${c.acc + c.up} ✗${c.rej}`;
-  $("bUpload").textContent = `Upload (${c.acc})`;
+  $("bUpload").textContent = `Upload (${c.acc})`; $("bUpload2").textContent = `Upload (${c.acc})`;
 }
 
 const open = (k) => { const d = decisions[features[k].properties.id]; return !d || d.v === "recheck"; };
@@ -492,10 +493,11 @@ function enterOverview(first) {
 }
 function scheduleOverview() { clearTimeout(ovTimer); ovTimer = setTimeout(drawOverview, 350); }
 function leaveOverview() {
+  returnTo = null;
   if (!features.length || nextUndecided(0) < 0) return toast("No candidates left — everything is mapped or decided");
   setOv(false); map.off("moveend", scheduleOverview); map.removeLayer(ovLayer); show(nextUndecided(idx));
 }
-$("bOverview").onclick = () => (document.body.classList.contains("ov") ? leaveOverview() : enterOverview());
+$("bOverview").onclick = () => (document.body.classList.contains("ov") ? leaveOverview() : (returnTo = null, enterOverview()));
 $("bCountry").onclick = () => map.fitBounds(IRAQ_BOUNDS);
 // open the same spot in the iD editor (new tab), to fix tags the validator can't touch
 $("bEditId").onclick = () => {
@@ -529,6 +531,7 @@ $("bAddWell").onclick = () => {
       : { id: `new${Date.now()}`, newWell: true, wells: [], well_lat: lat, well_lon: lon, area_ha: 0.64, prompt: "added by hand", capture_date: "" } };
   const added = load(ADDED_KEY, []); added.push(f); save(ADDED_KEY, added);
   features.splice(idx, 0, f);
+  returnTo = { c: map.getCenter(), z: map.getZoom() }; // after Accept / Reject / Skip, go straight back here
   setOv(false); map.off("moveend", scheduleOverview); map.removeLayer(ovLayer);
   show(idx); toast(existing ? "Pad for existing well — shape it, then Accept" : "New well added — shape its pad, then Accept (or Reject to drop it)", 4000);
 };
@@ -538,6 +541,11 @@ function show(k) {
   idx = k; const f = features[k], d = decisions[f.properties.id];
   drawCandidate(f, d && d.v === "recheck" && d.coords ? d.coords : originalCoords(f)); showInfo(f); refreshCounts();
 }
+let returnTo = null; // set when a pad was started from Overview: finishing it returns there instead of moving on
+function backToOverview() {
+  const v = returnTo; returnTo = null; refreshCounts();
+  enterOverview(); map.setView(v.c, v.z, { animate: false });
+}
 function decide(v, wellOnly) {
   const f = features[idx]; if (!f) return;
   const id = f.properties.id, coords = currentCoords();
@@ -545,11 +553,12 @@ function decide(v, wellOnly) {
   if (kindOf(f) === "addwell" && wellMarker) { const q = wellMarker.getLatLng(); decisions[id].well = [+q.lng.toFixed(7), +q.lat.toFixed(7)]; decisions[id].wellOnly = true; }
   if (wellOnly) { decisions[id].wellOnly = true; toast("Well queued — it uploads on its own, the pad stays as it is"); }
   undoStack.push(id); save(STORE_KEY, decisions);
+  if (returnTo) return backToOverview();
   show(nextUndecided(idx + 1));
 }
 $("bAccept").onclick = () => decide("accept");
 $("bReject").onclick = () => decide("reject");
-$("bSkip").onclick = () => { const n = nextUndecided(idx + 1); show(n === idx ? nextUndecided(idx + 1) : n); };
+$("bSkip").onclick = () => { if (returnTo) return backToOverview(); const n = nextUndecided(idx + 1); show(n === idx ? nextUndecided(idx + 1) : n); };
 $("bDelPt").onclick = removeSelected;
 // Square the pad like iD's "Orthogonalize" (Q): near-straight corners are dropped, the rest are nudged
 // until every angle is 90°. Works in metres around the pad, so the result is square on the ground.
@@ -699,6 +708,7 @@ async function api(method, path, body) {
   if (!r.ok) throw new Error(`${method} ${path}: ${r.status} ${await r.text()}`);
   return r.text();
 }
+$("bUpload2").onclick = () => $("bUpload").onclick();
 $("bUpload").onclick = async () => {
   if (!token) return toast("Log in to OSM first");
   const accepted = features.filter((f) => decisions[f.properties.id] && decisions[f.properties.id].v === "accept");
