@@ -43,15 +43,16 @@ def overpass(q):
 
 region = sys.argv[1]
 if region == "iraq":
-    # whole country: every well and every wellsite
+    # whole country: every well, every wellsite, and the industrial areas that hold a well (for retag candidates)
     data = overpass('[out:json][timeout:600];area["ISO3166-1"="IQ"][admin_level=2]->.iq;'
-                    '(node["man_made"="petroleum_well"](area.iq);way["industrial"="wellsite"](area.iq););out geom;')
+                    'node["man_made"="petroleum_well"](area.iq)->.w;'
+                    '(.w;way["industrial"="wellsite"](area.iq);way["landuse"="industrial"](around.w:300););out geom;')
 else:
     boxes = REGIONS[region]
     parts = "".join(f'node["man_made"="petroleum_well"]({s},{w},{n},{e});way["industrial"="wellsite"]({s},{w},{n},{e});' for s, w, n, e in boxes)
     data = overpass(f"[out:json][timeout:300];({parts});out geom;")
 geod = Geod(ellps="WGS84")
-wells, pads, seen = [], [], set()
+wells, pads, pad_ids, industrial, seen = [], [], [], [], set()
 for el in data["elements"]:
     if (el["type"], el["id"]) in seen:
         continue
@@ -64,8 +65,10 @@ for el in data["elements"]:
         if len(c) < 4 or c[0] != c[-1]:
             continue
         if el.get("tags", {}).get("industrial") != "wellsite":
+            if el.get("tags", {}).get("landuse") == "industrial":
+                industrial.append((el["id"], c, el["tags"]))
             continue
-        pads.append([[round(lo, 6), round(la, 6)] for lo, la in c])
+        pads.append([[round(lo, 6), round(la, 6)] for lo, la in c]); pad_ids.append(el["id"])
 # 4th field per well: 1 if it sits inside a wellsite, 0 if it has none (the page shows those in yellow)
 from shapely.geometry import Point
 from shapely.strtree import STRtree
@@ -77,4 +80,69 @@ for w in wells:
     w.append(1 if inside else 0)
 out = {"snapshot": datetime.date.today().isoformat(), "wells": wells, "pads": pads}
 json.dump(out, open(f"data/overview_{region}.json", "w"), separators=(",", ":"))
+
+if region == "iraq":
+    # ---- The validator's queue: data/candidates.geojson ----
+    #   draw    a well with no wellsite: SAM's proposal if there is one, else a 60 m starting square
+    #   retag   a well inside a plain landuse=industrial area under 10 ha: tag that area industrial=wellsite
+    #   addwell a wellsite with no well inside: put a well node on its wellhead
+    import glob, math
+    sam = {}
+    for f in ["data/sam_proposals.geojson"] + sorted(glob.glob("data/*_candidates.geojson")):
+        try:
+            for x in json.load(open(f))["features"]:
+                p = x["properties"]; w = p.get("well") or (p.get("wells") or [None])[0]
+                if w and p.get("model", "sam2") != "hand":
+                    sam[w] = x
+        except FileNotFoundError:
+            pass
+    ind = []
+    for wid, c, tags in industrial:
+        P = Polygon(c)
+        if not P.is_valid: P = P.buffer(0)
+        ind.append((wid, c, tags, P, abs(geod.geometry_area_perimeter(P)[0])))
+    itree = STRtree([i[3] for i in ind]) if ind else None
+    cands, retag = [], {}
+    def ha(P): return round(abs(geod.geometry_area_perimeter(P)[0]) / 1e4, 3)
+    for lon, lat, wid, has in wells:
+        if has:
+            continue
+        pt = Point(lon, lat)
+        holders = sorted((ind[int(i)] for i in (itree.query(pt) if itree else []) if ind[int(i)][3].contains(pt)), key=lambda x: x[4])
+        small = [h for h in holders if h[4] <= 100000]
+        if small and small[0][2].get("industrial") in (None, "wellsite"):
+            h = small[0]
+            r = retag.setdefault(h[0], {"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [[[round(a, 7), round(b, 7)] for a, b in h[1]]]},
+                                       "properties": {"id": f"r{h[0]}", "kind": "retag", "way": h[0], "wells": [], "well_lat": lat, "well_lon": lon,
+                                                      "area_ha": round(h[4] / 1e4, 3), "name": h[2].get("name", "")}})
+            r["properties"]["wells"].append(wid)
+            continue
+        note = ""
+        if holders:
+            t = holders[0][2]
+            note = f"inside {('industrial=' + t['industrial']) if t.get('industrial') else 'a large industrial area'}" + (f" ({t['name']})" if t.get("name") else "")
+        if wid in sam:
+            g = sam[wid]["geometry"]; sp = sam[wid]["properties"]
+            props = {"area_ha": sp.get("area_ha"), "capture_date": sp.get("capture_date", ""), "model": "sam2"}
+        else:
+            dLat = 30 / 111320; dLon = 30 / (111320 * math.cos(math.radians(lat)))
+            ring = [[round(lon - dLon, 7), round(lat - dLat, 7)], [round(lon + dLon, 7), round(lat - dLat, 7)],
+                    [round(lon + dLon, 7), round(lat + dLat, 7)], [round(lon - dLon, 7), round(lat + dLat, 7)]]
+            g = {"type": "Polygon", "coordinates": [ring + [ring[0]]]}
+            props = {"area_ha": 0.36, "capture_date": "", "model": "hand"}
+        cands.append({"type": "Feature", "geometry": g, "properties": {"id": f"w{wid}", "kind": "draw", "wells": [wid], "well_lat": lat, "well_lon": lon, "note": note, **props}})
+    cands += list(retag.values())
+    wtree = STRtree([Point(w[0], w[1]) for w in wells]) if wells else None
+    for pid, ringc, P in ((pid, r, Polygon(r)) for pid, r in zip(pad_ids, pads)):
+        if not P.is_valid: P = P.buffer(0)
+        if wtree is not None and len(wtree.query(P.buffer(0.00005), predicate="intersects")):
+            continue
+        rp = P.representative_point()
+        cands.append({"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [ringc]},
+                      "properties": {"id": f"p{pid}", "kind": "addwell", "way": pid, "wells": [], "well_lat": round(rp.y, 7), "well_lon": round(rp.x, 7), "area_ha": ha(P)}})
+    # geographic order (0.1° cells, north to south), so an upload batch stays compact
+    cands.sort(key=lambda f: (-round(f["properties"]["well_lat"], 1), round(f["properties"]["well_lon"], 1), f["properties"]["well_lon"]))
+    json.dump({"type": "FeatureCollection", "snapshot": out["snapshot"], "features": cands}, open("data/candidates.geojson", "w"), separators=(",", ":"))
+    from collections import Counter
+    print("candidates:", dict(Counter(f["properties"]["kind"] for f in cands)))
 print(f"{region}: {len(wells)} wells ({sum(1 for w in wells if not w[3])} without a pad), {len(pads)} pads")

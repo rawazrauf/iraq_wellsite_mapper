@@ -1,6 +1,7 @@
-name: Overview snapshot
+name: Overview and candidates
 
-# Start: commit region names (one per line, e.g. "south") into overview.trigger, or run manually
+# Start: commit "iraq" into overview.trigger, or run it from the Actions tab. Rebuilds the Overview snapshot
+# (data/overview_iraq.json) and the validator's candidate list (data/candidates.geojson) from live OSM.
 on:
   push:
     branches: [main]
@@ -28,7 +29,7 @@ jobs:
         run: |
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
-          git add data/overview_*.json
-          git commit -m "Overview snapshots: $(tr '\n' ' ' < overview.trigger)" || echo "nothing to commit"
+          git add data/overview_*.json data/candidates.geojson
+          git commit -m "Overview + candidates: $(tr '\n' ' ' < overview.trigger)" || echo "nothing to commit"
           git pull --rebase -X theirs -q
           git push

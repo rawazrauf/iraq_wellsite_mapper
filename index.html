@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
-<title>Iraq Wellsite Mapper — Validator</title>
+<title>Iraq Wellsite Mapper</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@turf/turf@7.1.0/turf.min.js"></script>
@@ -35,6 +35,7 @@
   .corner { width:22px !important; height:22px !important; margin:-11px 0 0 -11px !important; border-radius:50%; background:#ffeb00; border:3px solid #000; }
   .corner.sel { background:#ff3b30; }
   .mid { width:16px !important; height:16px !important; margin:-8px 0 0 -8px !important; border-radius:50%; background:#fff9; border:2px solid #ffeb00; }
+  .wellpin.big { width:24px !important; height:24px !important; margin:-12px 0 0 -12px !important; border:3px solid #ffeb00; }
   .wellpin { width:14px !important; height:14px !important; margin:-7px 0 0 -7px !important; border-radius:50%; background:#e11; border:2px solid #fff; }
   #map { position:relative; }
   #loupe { position:absolute; top:12px; width:220px; height:220px; border-radius:50%; overflow:hidden; border:3px solid #ffeb00; box-shadow:0 4px 18px #000a; z-index:1500; display:none; pointer-events:none; }
@@ -51,23 +52,14 @@
 <body>
 <div id="app">
   <header>
-    <b>Wellsite Validator</b>
+    <b>Wellsite Mapper</b>
     <span id="prog">…</span>
     <span class="sp"></span>
-    <select id="region" aria-label="Region">
-      <option value="basra">Basra</option>
-      <option value="south">Maysan · Dhi Qar · Muthanna</option>
-      <option value="wasit">Wasit</option>
-      <option value="krg">Kurdistan Region</option>
-      <option value="kirkuk">Kirkuk</option>
-      <option value="remaining">Final push (Sulaymaniyah, Diyala, Salahaddin, Nineveh, Anbar)</option>
-    </select>
     <select id="imagery" aria-label="Imagery">
       <option value="esri">Esri</option>
       <option value="bing">Bing</option>
     </select>
     <button id="bOverview">Overview</button>
-    <a href="retag.html" style="background:#262a33;color:#f2f2f2;border:1px solid #3a3f4b;border-radius:8px;padding:6px 10px;font-size:14px;text-decoration:none">Retag</a>
     <button id="login">Log in to OSM</button>
   </header>
   <div id="map"><div id="loupe"></div><div id="cross"></div></div>
@@ -78,7 +70,7 @@
     <button class="acc" id="bAccept">Accept</button>
   </div>
   <div id="ovbar">
-    <button class="skp" id="bBack">Back to queue</button>
+    <button class="skp" id="bBack">Candidates</button>
     <button class="skp" id="bCountry">Whole Iraq</button>
     <button class="skp" id="bEditId">Edit here in iD</button>
     <button class="acc" id="bAddWell">Add pad / well here</button>
@@ -107,21 +99,16 @@ const CONFIG = {
   OSM_CLIENT_ID: "pPovoF_Pci96CtanXTkKiAOxVGU1p1eTapaPrq0RhoY",
   OSM_URL: "https://www.openstreetmap.org",
   API_URL: "https://api.openstreetmap.org",
-  REGIONS: ["basra", "south", "wasit", "krg", "kirkuk", "remaining"],
   BATCH_MAX: 30,
   TAGS: { industrial: "wellsite", landuse: "industrial" },
-  CHANGESET_COMMENT: "Add wellsite areas around petroleum wells in Iraq (SAM-proposed, each human-validated on imagery) #IraqWellsiteMapper",
+  CHANGESET_COMMENT: "Add wellsites and missing wells around petroleum wells in Iraq (each checked on imagery) #IraqWellsiteMapper",
+  // One Iraq-wide list, rebuilt from OSM by the overview workflow: wells without a wellsite (draw or retag) and
+  // wellsites without a well (addwell)
+  CANDIDATES: "data/candidates.geojson",
 };
 const REDIRECT_URI = location.origin + location.pathname.replace(/index\.html$/, ""); // must match the registered URI exactly
 const STORE_KEY = "iwm_decisions_v1"; // shared across regions: keys are well ids
-const REGION = (() => {
-  const q = new URLSearchParams(location.search).get("region");
-  let r = q || (() => { try { return localStorage.getItem("iwm_region"); } catch (e) { return null; } })() || "basra";
-  if (!CONFIG.REGIONS.includes(r)) r = "basra";
-  try { localStorage.setItem("iwm_region", r); } catch (e) {}
-  return r;
-})();
-CONFIG.CANDIDATES = `data/${REGION}_candidates.geojson`;
+const kindOf = (f) => f.properties.kind || "draw";
 
 // ---------------- Small helpers ----------------
 const $ = (id) => document.getElementById(id);
@@ -229,8 +216,11 @@ function loupeHide() { loupeEl.style.display = "none"; }
 
 let poly = null, corners = [], mids = [], selected = null, wellMarker = null, neighbours = L.layerGroup().addTo(map);
 
-function currentCoords() { return corners.map((m) => { const p = m.getLatLng(); return [+p.lng.toFixed(7), +p.lat.toFixed(7)]; }); }
-function originalCoords(f) { return f.geometry.coordinates[0].slice(0, 4).map((c) => [c[0], c[1]]); }
+function currentCoords() {
+  if (!corners.length && features[idx]) return originalCoords(features[idx]); // retag / addwell: the OSM outline, unchanged
+  return corners.map((m) => { const p = m.getLatLng(); return [+p.lng.toFixed(7), +p.lat.toFixed(7)]; });
+}
+function originalCoords(f) { const r = f.geometry.coordinates[0]; return r.slice(0, r.length - 1).map((c) => [c[0], c[1]]); }
 function changed(f, coords) { const o = originalCoords(f); return coords.length !== o.length || coords.some((c, i) => Math.abs(c[0] - o[i][0]) > 1e-7 || Math.abs(c[1] - o[i][1]) > 1e-7); }
 
 // Shape editing: drag a yellow corner; tap or drag a small white midpoint to add a corner there;
@@ -262,6 +252,7 @@ function renderMids() {
   });
 }
 function removeSelected() {
+  if (!corners.length) return toast("Only new pads can be reshaped here");
   if (!selected) return toast("Tap a corner first (it turns red)");
   if (corners.length <= 3) return toast("A pad needs at least 3 corners");
   const k = corners.indexOf(selected); if (k < 0) return;
@@ -271,15 +262,24 @@ function removeSelected() {
 
 function drawCandidate(f, coords) {
   if (poly) map.removeLayer(poly);
-  corners.forEach((m) => map.removeLayer(m)); corners = []; selected = null;
+  corners.forEach((m) => map.removeLayer(m)); corners = []; selected = null; renderMids();
   if (wellMarker) map.removeLayer(wellMarker);
-  const ll = coords.map((c) => [c[1], c[0]]);
-  poly = L.polygon(ll, { color: "#ffeb00", weight: 3, fillOpacity: 0.08 }).addTo(map);
-  ll.forEach((p) => addCorner(p, corners.length));
-  renderMids();
-  const p = f.properties;
+  const ll = coords.map((c) => [c[1], c[0]]), kind = kindOf(f), p = f.properties;
+  if (kind === "draw") { // editable pad
+    poly = L.polygon(ll, { color: "#ffeb00", weight: 3, fillOpacity: 0.08 }).addTo(map);
+    ll.forEach((q) => addCorner(q, corners.length));
+    renderMids();
+  } else { // the polygon already in OSM, outline only
+    poly = L.polygon(ll, { color: "#ffeb00", weight: 3, dashArray: kind === "retag" ? "6 5" : null, fillOpacity: 0.06, interactive: false }).addTo(map);
+  }
   applyNativeZoom(p.well_lat, p.well_lon).catch(() => {});
-  wellMarker = L.marker([p.well_lat, p.well_lon], { icon: L.divIcon({ className: "wellpin" }), interactive: false }).addTo(map);
+  if (kind === "addwell") { // drag the well onto the wellhead
+    const d = decisions[p.id], at = d && d.well ? [d.well[1], d.well[0]] : [p.well_lat, p.well_lon];
+    wellMarker = L.marker(at, { draggable: true, icon: L.divIcon({ className: "wellpin big" }) }).addTo(map);
+    wellMarker.on("drag", () => loupeShow(wellMarker.getLatLng())); wellMarker.on("dragend", loupeHide);
+  } else {
+    wellMarker = L.marker([p.well_lat, p.well_lon], { icon: L.divIcon({ className: "wellpin" }), interactive: false }).addTo(map);
+  }
   map.fitBounds(poly.getBounds(), { padding: [70, 70], maxZoom: 18 });
   // neighbouring candidates (faint) for context
   neighbours.clearLayers();
@@ -337,6 +337,7 @@ function overlaps(id, coords) {
 function showOverlapWarning() {
   const f = features[idx]; if (!f) return;
   const el = $("ovl"); if (!el) return;
+  if (kindOf(f) !== "draw") { el.textContent = ""; return; }
   const o = overlaps(f.properties.id, currentCoords()), worst = Math.max(o.osm, o.local);
   if (worst < 20) { el.textContent = ""; return; }
   if (worst > 0.3 * o.area && f.properties.newWell) { // the pad is in OSM but the well isn't: add just the well
@@ -359,10 +360,20 @@ async function showOsmContext(f) {
 }
 
 function showInfo(f) {
-  const p = f.properties;
+  const p = f.properties, kind = kindOf(f);
+  if (kind !== "draw") {
+    const way = `<a href="${CONFIG.OSM_URL}/way/${p.way}" target="_blank" rel="noopener">way ${p.way}</a>`;
+    $("info").innerHTML = (kind === "retag"
+      ? `<span class="warn">Well inside a plain industrial area (${esc(p.area_ha)} ha${p.name ? ", “" + esc(p.name) + "”" : ""}) — Accept tags it industrial=wellsite</span><span>${way}</span>`
+      : `<span class="warn">Wellsite with no well — drag the red dot onto the wellhead, then Accept</span><span>${way} · ${esc(p.area_ha)} ha</span>`) +
+      `<span class="key">wrong outline or tags? Reject, then fix it with “Edit here in iD” in Overview</span>`;
+    osmLayer.clearLayers();
+    return;
+  }
   const handNote = p.model === "hand" ? `<span class="warn">no pad detected — shape it by hand, or Reject if there's no pad</span>` : "";
   const wells = handNote + (p.newWell ? `<span class="warn">${decisions[p.id] && decisions[p.id].wellOnly ? "NEW well inside a pad already mapped — only the well is uploaded" : "NEW well (added by you) — will be created with the pad"}</span>` : (p.wells || []).map((w) => `<a href="${CONFIG.OSM_URL}/node/${w}" target="_blank" rel="noopener">node ${w}</a>`).join(", "));
-  $("info").innerHTML = `<span>${esc(p.area_ha)} ha</span><span>imagery ${esc(p.capture_date)}</span><span>${wells}</span>` +
+  const note = p.note ? `<span class="warn">${esc(p.note)} — Reject if this well is part of that facility</span>` : "";
+  $("info").innerHTML = `<span>${esc(p.area_ha)} ha</span><span>imagery ${esc(p.capture_date)}</span><span>${wells}</span>${note}` +
     `<span class="key">magenta = already in OSM · green dashed = accepted here</span><span class="warn" id="ovl"></span>`;
   showOsmContext(f);
 }
@@ -480,7 +491,7 @@ function enterOverview(first) {
 }
 function scheduleOverview() { clearTimeout(ovTimer); ovTimer = setTimeout(drawOverview, 350); }
 function leaveOverview() {
-  if (!features.length) return toast("Nothing in this region's queue — pick another region in the menu");
+  if (!features.length || nextUndecided(0) < 0) return toast("No candidates left — everything is mapped or decided");
   setOv(false); map.off("moveend", scheduleOverview); map.removeLayer(ovLayer); show(nextUndecided(idx));
 }
 $("bOverview").onclick = () => (document.body.classList.contains("ov") ? leaveOverview() : enterOverview());
@@ -529,7 +540,8 @@ function show(k) {
 function decide(v, wellOnly) {
   const f = features[idx]; if (!f) return;
   const id = f.properties.id, coords = currentCoords();
-  decisions[id] = { v, coords, nudged: v === "accept" && changed(f, coords) };
+  decisions[id] = { v, coords, nudged: v === "accept" && kindOf(f) === "draw" && changed(f, coords) };
+  if (kindOf(f) === "addwell" && wellMarker) { const q = wellMarker.getLatLng(); decisions[id].well = [+q.lng.toFixed(7), +q.lat.toFixed(7)]; decisions[id].wellOnly = true; }
   if (wellOnly) { decisions[id].wellOnly = true; toast("Well queued — it uploads on its own, the pad stays as it is"); }
   undoStack.push(id); save(STORE_KEY, decisions);
   show(nextUndecided(idx + 1));
@@ -569,7 +581,7 @@ function orthogonalize(ll) { // ll: [[lat, lon], ...] -> squared [[lat, lon], ..
   return pts.map((p) => [lat0 + p[1] / ky, lon0 + p[0] / kx]);
 }
 $("bSquare").onclick = () => {
-  if (!poly || !corners.length) return;
+  if (!poly || !corners.length) return toast("Only new pads can be reshaped here");
   const sq = orthogonalize(corners.map((m) => { const p = m.getLatLng(); return [p.lat, p.lng]; }));
   if (!sq) return toast("Can't square this shape — fix the corners a bit first");
   corners.forEach((m) => map.removeLayer(m)); corners = []; selected = null;
@@ -628,10 +640,16 @@ async function overlappingExisting(batch) {
   const dup = new Set(), edge = new Set();
   for (const f of batch) {
     const id = f.properties.id; delete osmCache[id];
+    if (kindOf(f) === "retag") { // re-read the way itself: skip it if someone tagged or deleted it meanwhile
+      try { f._way = await readWay(f.properties.way); } catch (e) { dup.add(id); continue; }
+      if (f._way.tags.industrial) dup.add(id);
+      continue;
+    }
     const polys = await fetchOsmAround(f);
-    if (decisions[id].wellOnly) { // just a node: skip it if a well has appeared within 15 m meanwhile
-      const here = [f.properties.well_lon, f.properties.well_lat];
-      if ((osmWells[id] || []).some((w) => turf.distance(turf.point(w), turf.point(here)) * 1000 < 15)) dup.add(id);
+    if (decisions[id].wellOnly) { // just a node: skip it if a well has appeared meanwhile (within 15 m, or inside the pad)
+      const here = decisions[id].well || [f.properties.well_lon, f.properties.well_lat];
+      const pad = kindOf(f) === "addwell" ? turf.polygon([ring(originalCoords(f))]) : null;
+      if ((osmWells[id] || []).some((w) => turf.distance(turf.point(w), turf.point(here)) * 1000 < 15 || (pad && turf.booleanPointInPolygon(turf.point(w), pad)))) dup.add(id);
       continue;
     }
     const me = ring(decisions[id].coords), area = turf.area(turf.polygon([me]));
@@ -644,12 +662,27 @@ async function overlappingExisting(batch) {
   }
   return { dup, edge };
 }
+async function readWay(id) { // current version, node list and tags of an OSM way
+  const r = await fetch(`${CONFIG.API_URL}/api/0.6/way/${id}`, { cache: "no-store" });
+  if (!r.ok) throw new Error(`way ${id}: ${r.status}`);
+  const w = new DOMParser().parseFromString(await r.text(), "text/xml").getElementsByTagName("way")[0];
+  const tags = {}; for (const t of w.getElementsByTagName("tag")) tags[t.getAttribute("k")] = t.getAttribute("v");
+  return { version: w.getAttribute("version"), nds: [...w.getElementsByTagName("nd")].map((n) => n.getAttribute("ref")), tags };
+}
+const xmlEsc = (v) => String(v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;" }[c]));
 function osmChangeXml(batch, csId) {
-  let nid = -1, wid = -1; const parts = [];
+  let nid = -1, wid = -1; const parts = [], mods = [];
   for (const f of batch) {
+    if (kindOf(f) === "retag") { // add industrial=wellsite to the existing way, everything else unchanged
+      const w = f._way, tags = { ...w.tags, industrial: "wellsite", landuse: w.tags.landuse || "industrial" };
+      mods.push(`<way id="${f.properties.way}" version="${w.version}" changeset="${csId}">${w.nds.map((r) => `<nd ref="${r}"/>`).join("")}` +
+        Object.entries(tags).map(([k, v]) => `<tag k="${xmlEsc(k)}" v="${xmlEsc(v)}"/>`).join("") + `</way>`);
+      continue;
+    }
     const wellOnly = decisions[f.properties.id].wellOnly;
     if ((f.properties.newWell && !f.properties.wellExists) || wellOnly) {
-      parts.push(`<node id="${nid}" changeset="${csId}" lat="${f.properties.well_lat}" lon="${f.properties.well_lon}"><tag k="man_made" v="petroleum_well"/></node>`); nid--;
+      const at = decisions[f.properties.id].well || [f.properties.well_lon, f.properties.well_lat];
+      parts.push(`<node id="${nid}" changeset="${csId}" lat="${at[1]}" lon="${at[0]}"><tag k="man_made" v="petroleum_well"/></node>`); nid--;
     }
     if (wellOnly) continue; // the pad is already in OSM
     const cs = decisions[f.properties.id].coords; const refs = [];
@@ -658,7 +691,7 @@ function osmChangeXml(batch, csId) {
     parts.push(`<way id="${wid}" changeset="${csId}">${refs.map((r) => `<nd ref="${r}"/>`).join("")}<nd ref="${refs[0]}"/>${tags}</way>`);
     wid--;
   }
-  return `<osmChange version="0.6" generator="Iraq Wellsite Mapper"><create>${parts.join("")}</create></osmChange>`;
+  return `<osmChange version="0.6" generator="Iraq Wellsite Mapper"><create>${parts.join("")}</create>${mods.length ? `<modify>${mods.join("")}</modify>` : ""}</osmChange>`;
 }
 async function api(method, path, body) {
   const r = await fetch(`${CONFIG.API_URL}/api/0.6/${path}`, { method, headers: { Authorization: `Bearer ${token}`, "Content-Type": "text/xml" }, body });
@@ -670,8 +703,9 @@ $("bUpload").onclick = async () => {
   const accepted = features.filter((f) => decisions[f.properties.id] && decisions[f.properties.id].v === "accept");
   if (!accepted.length) { refreshCounts(); return toast("Nothing accepted yet"); }
   const batch = accepted.slice(0, CONFIG.BATCH_MAX); // queue order = geographic order, so a batch stays compact
-  const nWo = batch.filter((f) => decisions[f.properties.id].wellOnly).length;
-  if (!confirm(`Upload ${batch.length - nWo} wellsite polygons${nWo ? ` and ${nWo} well(s) inside pads already mapped` : ""} to OSM in one changeset?`)) return;
+  const nWo = batch.filter((f) => decisions[f.properties.id].wellOnly).length, nRt = batch.filter((f) => kindOf(f) === "retag").length;
+  const parts = [[batch.length - nWo - nRt, "new wellsite(s)"], [nRt, "area(s) tagged as wellsite"], [nWo, "well(s) in existing wellsites"]].filter((x) => x[0]).map((x) => x.join(" "));
+  if (!confirm(`Upload ${parts.join(", ")} to OSM in one changeset?`)) return;
   $("bUpload").disabled = true;
   try {
     toast("Checking OSM for pads mapped since detection…", 10000);
@@ -692,24 +726,22 @@ $("bUpload").onclick = async () => {
     for (const f of clean) { decisions[f.properties.id].v = "uploaded"; decisions[f.properties.id].cs = csId; }
     save(ADDED_KEY, load(ADDED_KEY, []).filter((f) => !clean.some((c) => c.properties.id === f.properties.id)));
     save(STORE_KEY, decisions); refreshCounts();
-    toast(`Uploaded ${clean.length} pads (changeset ${csId})${dup.size ? `, skipped ${dup.size} already mapped` : ""}${edge.size ? `, ${edge.size} sent back to fix` : ""}`, 6000);
+    toast(`Uploaded ${clean.length} (changeset ${csId})${dup.size ? `, skipped ${dup.size} already mapped` : ""}${edge.size ? `, ${edge.size} sent back to fix` : ""}`, 6000);
   } catch (err) { toast("Upload failed: " + err.message, 8000); }
   finally { $("bUpload").disabled = false; refreshCounts(); }
 };
 
 // ---------------- Start ----------------
-$("region").value = REGION;
-$("region").onchange = (e) => { try { localStorage.setItem("iwm_region", e.target.value); } catch (err) {} location.href = REDIRECT_URI + "?region=" + e.target.value + (document.body.classList.contains("ov") ? "" : "&mode=queue"); };
 (async function init() {
   await handleRedirect().catch((e) => toast("Login error: " + e.message, 5000));
   whoAmI().catch(() => {});
   try {
     const r = await fetch(CONFIG.CANDIDATES, { cache: "no-cache" });
     if (r.ok) features = (await r.json()).features;
-  } catch (e) { /* no queue for this region: Overview still works */ }
+  } catch (e) { /* no candidate list: Overview still works */ }
   const added = load(ADDED_KEY, []); // wells added by hand that aren't uploaded yet go first
   features = [...added.filter((f) => !(decisions[f.properties.id] && decisions[f.properties.id].v === "uploaded")), ...features];
-  // Overview is the start screen (?mode=queue opens straight on the region's queue)
+  // Overview is the start screen (?mode=queue opens straight on the candidates)
   if (new URLSearchParams(location.search).get("mode") === "queue" && features.length) show(nextUndecided(0));
   else { if (features.length) { idx = Math.max(0, nextUndecided(0)); refreshCounts(); } enterOverview(true); }
 })();
