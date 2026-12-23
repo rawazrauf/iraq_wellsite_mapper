@@ -29,6 +29,7 @@
   .acc { background:var(--ok); } .rej { background:var(--bad); } .skp { background:#4b5160; }
   #bar2 { display:flex; gap:8px; padding:0 10px 10px; background:#0f1115; }
   #bar2 button { flex:1; min-width:0; background:#262a33; color:var(--fg); border:1px solid #3a3f4b; border-radius:10px; padding:10px 0; font-size:14px; white-space:nowrap; }
+  .inl { margin-left:6px; background:#ffd400; color:#111; border:0; border-radius:8px; padding:6px 10px; font-weight:600; font-size:14px; }
   #bar2 .up { background:var(--acc); border-color:var(--acc); font-weight:600; }
   #toast { position:fixed; left:50%; top:70px; transform:translateX(-50%); background:#000c; padding:10px 14px; border-radius:10px; display:none; z-index:2000; max-width:90%; text-align:center; }
   .corner { width:22px !important; height:22px !important; margin:-11px 0 0 -11px !important; border-radius:50%; background:#ffeb00; border:3px solid #000; }
@@ -337,6 +338,11 @@ function showOverlapWarning() {
   const el = $("ovl"); if (!el) return;
   const o = overlaps(f.properties.id, currentCoords()), worst = Math.max(o.osm, o.local);
   if (worst < 20) { el.textContent = ""; return; }
+  if (worst > 0.3 * o.area && f.properties.newWell) { // the pad is in OSM but the well isn't: add just the well
+    el.innerHTML = `This pad is already mapped. <button id="bWellOnly" class="inl">Add well only</button>`;
+    $("bWellOnly").onclick = () => decide("accept", true);
+    return;
+  }
   el.textContent = worst > 0.3 * o.area
     ? `Same pad as one already mapped (${Math.round((100 * worst) / o.area)}% overlap) — Reject`
     : `Overlaps a neighbouring pad by ${Math.round(worst)} m² — drag the shared edge apart`;
@@ -354,7 +360,7 @@ async function showOsmContext(f) {
 function showInfo(f) {
   const p = f.properties;
   const handNote = p.model === "hand" ? `<span class="warn">no pad detected — shape it by hand, or Reject if there's no pad</span>` : "";
-  const wells = handNote + (p.newWell ? `<span class="warn">NEW well (added by you) — will be created with the pad</span>` : (p.wells || []).map((w) => `<a href="${CONFIG.OSM_URL}/node/${w}" target="_blank" rel="noopener">node ${w}</a>`).join(", "));
+  const wells = handNote + (p.newWell ? `<span class="warn">${decisions[p.id] && decisions[p.id].wellOnly ? "NEW well inside a pad already mapped — only the well is uploaded" : "NEW well (added by you) — will be created with the pad"}</span>` : (p.wells || []).map((w) => `<a href="${CONFIG.OSM_URL}/node/${w}" target="_blank" rel="noopener">node ${w}</a>`).join(", "));
   $("info").innerHTML = `<span>${esc(p.area_ha)} ha</span><span>imagery ${esc(p.capture_date)}</span><span>${wells}</span>` +
     `<span class="key">magenta = already in OSM · green dashed = accepted here</span><span class="warn" id="ovl"></span>`;
   showOsmContext(f);
@@ -392,7 +398,7 @@ function inRing(lat, lon, ring) { // point in polygon (ring of [lat, lon]), ray 
   }
   return ins;
 }
-let overview = null, ovTimer = null, liveWells = []; // liveWells: [{id, lat, lon}] from the last live fetch
+let overview = null, ovTimer = null, liveWells = [], livePadsNow = []; // liveWells: [{id, lat, lon}] from the last live fetch
 async function loadOverview() {
   if (overview !== null) return overview;
   overview = { wells: [], pads: [], snapshot: "" };
@@ -433,6 +439,7 @@ async function drawOverview() {
           const ll = [...w.getElementsByTagName("nd")].map((nd) => nodes[nd.getAttribute("ref")]).filter(Boolean);
           if (ll.length > 2) { L.polygon(ll, padStyle).addTo(ovLayer); livePads.push(ll); nP++; }
         }
+        livePadsNow = livePads;
         for (const w of liveWells) { // tap a well to put the cross on it; yellow = no pad around it
           const has = livePads.some((p) => inRing(w.lat, w.lon, p));
           if (!has) nNo++;
@@ -487,6 +494,15 @@ $("bAddWell").onclick = () => {
   const near = liveWells.map((w) => ({ w, d: map.distance(c, [w.lat, w.lon]) })).sort((a, b) => a.d - b.d)[0];
   const existing = near && near.d <= 25 ? near.w : null;
   const lat = existing ? existing.lat : +c.lat.toFixed(7), lon = existing ? existing.lon : +c.lng.toFixed(7);
+  if (!existing && livePadsNow.some((p) => inRing(lat, lon, p))) { // pad mapped, well missing: queue just the well
+    const f = { type: "Feature", geometry: { type: "Polygon", coordinates: [[[lon, lat], [lon + 1e-6, lat], [lon + 1e-6, lat + 1e-6], [lon, lat]]] },
+      properties: { id: `new${Date.now()}`, newWell: true, wellOnlyHint: true, wells: [], well_lat: lat, well_lon: lon, area_ha: 0, prompt: "added by hand", capture_date: "" } };
+    const added = load(ADDED_KEY, []); added.push(f); save(ADDED_KEY, added);
+    features.splice(idx, 0, f);
+    decisions[f.properties.id] = { v: "accept", coords: originalCoords(f), wellOnly: true }; save(STORE_KEY, decisions);
+    refreshCounts();
+    return toast("Well added inside the existing pad — it uploads with your next batch (Back to queue → Upload)", 5000);
+  }
   // starting pad: an 80 m square around the new well, to be shaped like any other pad
   const dLat = 40 / 111320, dLon = 40 / (111320 * Math.cos((lat * Math.PI) / 180));
   const ring = [[lon - dLon, lat - dLat], [lon + dLon, lat - dLat], [lon + dLon, lat + dLat], [lon - dLon, lat + dLat]].map((p) => [+p[0].toFixed(7), +p[1].toFixed(7)]);
@@ -505,10 +521,11 @@ function show(k) {
   idx = k; const f = features[k], d = decisions[f.properties.id];
   drawCandidate(f, d && d.v === "recheck" && d.coords ? d.coords : originalCoords(f)); showInfo(f); refreshCounts();
 }
-function decide(v) {
+function decide(v, wellOnly) {
   const f = features[idx]; if (!f) return;
   const id = f.properties.id, coords = currentCoords();
   decisions[id] = { v, coords, nudged: v === "accept" && changed(f, coords) };
+  if (wellOnly) { decisions[id].wellOnly = true; toast("Well queued — it uploads on its own, the pad stays as it is"); }
   undoStack.push(id); save(STORE_KEY, decisions);
   show(nextUndecided(idx + 1));
 }
@@ -607,6 +624,11 @@ async function overlappingExisting(batch) {
   for (const f of batch) {
     const id = f.properties.id; delete osmCache[id];
     const polys = await fetchOsmAround(f);
+    if (decisions[id].wellOnly) { // just a node: skip it if a well has appeared within 15 m meanwhile
+      const here = [f.properties.well_lon, f.properties.well_lat];
+      if ((osmWells[id] || []).some((w) => turf.distance(turf.point(w), turf.point(here)) * 1000 < 15)) dup.add(id);
+      continue;
+    }
     const me = ring(decisions[id].coords), area = turf.area(turf.polygon([me]));
     const worst = Math.max(0, ...polys.map((g) => overlapM2(me, g)));
     if (f.properties.newWell) { // someone may have added this well meanwhile: then only the pad is created
@@ -620,9 +642,11 @@ async function overlappingExisting(batch) {
 function osmChangeXml(batch, csId) {
   let nid = -1, wid = -1; const parts = [];
   for (const f of batch) {
-    if (f.properties.newWell && !f.properties.wellExists) {
+    const wellOnly = decisions[f.properties.id].wellOnly;
+    if ((f.properties.newWell && !f.properties.wellExists) || wellOnly) {
       parts.push(`<node id="${nid}" changeset="${csId}" lat="${f.properties.well_lat}" lon="${f.properties.well_lon}"><tag k="man_made" v="petroleum_well"/></node>`); nid--;
     }
+    if (wellOnly) continue; // the pad is already in OSM
     const cs = decisions[f.properties.id].coords; const refs = [];
     for (const c of cs) { parts.push(`<node id="${nid}" changeset="${csId}" lat="${c[1]}" lon="${c[0]}"/>`); refs.push(nid); nid--; }
     const tags = Object.entries(CONFIG.TAGS).map(([k, v]) => `<tag k="${k}" v="${v}"/>`).join("");
@@ -641,7 +665,8 @@ $("bUpload").onclick = async () => {
   const accepted = features.filter((f) => decisions[f.properties.id] && decisions[f.properties.id].v === "accept");
   if (!accepted.length) { refreshCounts(); return toast("Nothing accepted yet"); }
   const batch = accepted.slice(0, CONFIG.BATCH_MAX); // queue order = geographic order, so a batch stays compact
-  if (!confirm(`Upload ${batch.length} wellsite polygons to OSM in one changeset?`)) return;
+  const nWo = batch.filter((f) => decisions[f.properties.id].wellOnly).length;
+  if (!confirm(`Upload ${batch.length - nWo} wellsite polygons${nWo ? ` and ${nWo} well(s) inside pads already mapped` : ""} to OSM in one changeset?`)) return;
   $("bUpload").disabled = true;
   try {
     toast("Checking OSM for pads mapped since detection…", 10000);
