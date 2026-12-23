@@ -58,6 +58,7 @@
     <select id="imagery" aria-label="Imagery">
       <option value="esri">Esri</option>
       <option value="bing">Bing</option>
+      <option value="mapbox">Mapbox</option>
     </select>
     <button id="bOverview">Overview</button>
     <button id="login">Log in to OSM</button>
@@ -152,8 +153,27 @@ const layers = {
   bing: L.tileLayer("", { maxZoom: 21, maxNativeZoom: 19, attribution: "Bing" }),
 };
 layers.bing.getTileUrl = function (c) { return `https://ecn.t${(c.x + c.y) % 4}.tiles.virtualearth.net/tiles/a${quadkey(c.x, c.y, c.z)}.jpeg?g=1`; };
-let curLayer = "esri"; layers.esri.addTo(map);
-$("imagery").onchange = (e) => { map.removeLayer(layers[curLayer]); curLayer = e.target.value; layers[curLayer].addTo(map); };
+// Mapbox Satellite: open for tracing into OSM with your own (free) Mapbox public token. The token is kept on this
+// device only (localStorage), never in the repo. Make it at account.mapbox.com, URL-restricted to this site.
+const MAPBOX_KEY = "iwm_mapbox_token";
+const mapboxUrl = (c) => `https://api.mapbox.com/v4/mapbox.satellite/${c.z}/${c.x}/${c.y}@2x.jpg90?access_token=${encodeURIComponent(load(MAPBOX_KEY, ""))}`;
+layers.mapbox = L.tileLayer("", { maxZoom: 21, maxNativeZoom: 19, tileSize: 256, attribution: "© Mapbox © Maxar" });
+layers.mapbox.getTileUrl = mapboxUrl;
+if (new URLSearchParams(location.search).has("resetmapbox")) save(MAPBOX_KEY, ""); // ?resetmapbox to enter a new token
+layers.mapbox.on("tileerror", () => { if (!setImagery.warned) { setImagery.warned = true; toast("Mapbox tiles refused — check the token (open the page with ?resetmapbox to enter a new one)", 6000); } });
+const IMG_KEY = "iwm_imagery";
+let curLayer = "esri";
+function setImagery(v) {
+  if (v === "mapbox" && !load(MAPBOX_KEY, "")) {
+    const t = (prompt("Paste your Mapbox public token (starts with pk.) — it stays on this device") || "").trim();
+    if (!t.startsWith("pk.")) { toast("Mapbox needs a public token starting with pk."); $("imagery").value = curLayer; return; }
+    save(MAPBOX_KEY, t);
+  }
+  if (map.hasLayer(layers[curLayer])) map.removeLayer(layers[curLayer]);
+  curLayer = v; layers[v].addTo(map); $("imagery").value = v; save(IMG_KEY, v);
+}
+$("imagery").onchange = (e) => setImagery(e.target.value);
+layers.esri.addTo(map);
 
 // ---------- Magnifier: while dragging a corner, a round zoomed view shows what is under it ----------
 const LOUPE_ZOOM_STEP = 2;
@@ -167,6 +187,7 @@ const loupeTiles = {
   bing: L.tileLayer("", { maxZoom: 21, maxNativeZoom: 19 }),
 };
 loupeTiles.bing.getTileUrl = layers.bing.getTileUrl;
+loupeTiles.mapbox = L.tileLayer("", { maxZoom: 21, maxNativeZoom: 19 }); loupeTiles.mapbox.getTileUrl = mapboxUrl;
 let loupeLayer = null, loupeOutline = null;
 
 // Esri's deepest real imagery varies by place (z17-z19 in Iraq; deeper zooms return a
@@ -729,7 +750,7 @@ $("bUpload").onclick = async () => {
     save(STORE_KEY, decisions);
     if (edge.size) toast(`${edge.size} pad(s) overlap an OSM polygon slightly — they're back in the queue to fix`, 5000);
     if (!clean.length) { if (!edge.size) toast(`All ${batch.length} already mapped — skipped`, 4000); refreshCounts(); return; }
-    const imagery = curLayer === "esri" ? "Esri World Imagery" : "Bing Maps Aerial";
+    const imagery = { esri: "Esri World Imagery", bing: "Bing Maps Aerial", mapbox: "Mapbox Satellite" }[curLayer];
     const csXml = `<osm><changeset><tag k="created_by" v="Iraq Wellsite Mapper"/><tag k="comment" v="${esc(CONFIG.CHANGESET_COMMENT)}"/><tag k="source" v="${imagery}"/><tag k="imagery_used" v="${imagery}"/><tag k="hashtags" v="#IraqWellsiteMapper"/></changeset></osm>`;
     const csId = (await api("PUT", "changeset/create", csXml)).trim();
     try { await api("POST", `changeset/${csId}/upload`, osmChangeXml(clean, csId)); }
@@ -743,6 +764,7 @@ $("bUpload").onclick = async () => {
 };
 
 // ---------------- Start ----------------
+{ const v = load(IMG_KEY, "esri"); if (v !== "esri" && layers[v] && (v !== "mapbox" || load(MAPBOX_KEY, ""))) setImagery(v); }
 (async function init() {
   await handleRedirect().catch((e) => toast("Login error: " + e.message, 5000));
   whoAmI().catch(() => {});
