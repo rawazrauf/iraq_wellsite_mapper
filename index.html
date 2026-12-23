@@ -28,7 +28,7 @@
   #bar button { border:0; border-radius:12px; padding:16px 0; font-size:17px; font-weight:600; color:#fff; }
   .acc { background:var(--ok); } .rej { background:var(--bad); } .skp { background:#4b5160; }
   #bar2 { display:flex; gap:8px; padding:0 10px 10px; background:#0f1115; }
-  #bar2 button { flex:1; background:#262a33; color:var(--fg); border:1px solid #3a3f4b; border-radius:10px; padding:10px 0; font-size:15px; }
+  #bar2 button { flex:1; min-width:0; background:#262a33; color:var(--fg); border:1px solid #3a3f4b; border-radius:10px; padding:10px 0; font-size:14px; white-space:nowrap; }
   #bar2 .up { background:var(--acc); border-color:var(--acc); font-weight:600; }
   #toast { position:fixed; left:50%; top:70px; transform:translateX(-50%); background:#000c; padding:10px 14px; border-radius:10px; display:none; z-index:2000; max-width:90%; text-align:center; }
   .corner { width:22px !important; height:22px !important; margin:-11px 0 0 -11px !important; border-radius:50%; background:#ffeb00; border:3px solid #000; }
@@ -83,8 +83,9 @@
   </div>
   <div id="bar2">
     <button id="bUndo">Undo</button>
-    <button id="bReset">Reset shape</button>
-    <button id="bDelPt">Remove point</button>
+    <button id="bReset">Reset</button>
+    <button id="bDelPt">Remove pt</button>
+    <button id="bSquare">Square</button>
     <button id="bUpload" class="up">Upload (0)</button>
   </div>
 </div>
@@ -515,6 +516,45 @@ $("bAccept").onclick = () => decide("accept");
 $("bReject").onclick = () => decide("reject");
 $("bSkip").onclick = () => { const n = nextUndecided(idx + 1); show(n === idx ? nextUndecided(idx + 1) : n); };
 $("bDelPt").onclick = removeSelected;
+// Square the pad like iD's "Orthogonalize" (Q): near-straight corners are dropped, the rest are nudged
+// until every angle is 90°. Works in metres around the pad, so the result is square on the ground.
+function orthogonalize(ll) { // ll: [[lat, lon], ...] -> squared [[lat, lon], ...] or null
+  const lat0 = ll.reduce((a, p) => a + p[0], 0) / ll.length, lon0 = ll.reduce((a, p) => a + p[1], 0) / ll.length;
+  const kx = 111320 * Math.cos((lat0 * Math.PI) / 180), ky = 110574;
+  let pts = ll.map((p) => [(p[1] - lon0) * kx, (p[0] - lat0) * ky]);
+  const sub = (a, b) => [a[0] - b[0], a[1] - b[1]], len = (v) => Math.hypot(v[0], v[1]);
+  const unit = (v) => { const l = len(v) || 1; return [v[0] / l, v[1] / l]; };
+  const cosAt = (arr, i) => { const n = arr.length; const p = unit(sub(arr[(i - 1 + n) % n], arr[i])), q = unit(sub(arr[(i + 1) % n], arr[i])); return p[0] * q[0] + p[1] * q[1]; };
+  // drop corners within ~13° of a straight line (they'd fight the squaring)
+  for (let changedPts = true; changedPts && pts.length > 4; ) {
+    changedPts = false;
+    for (let i = 0; i < pts.length; i++) if (cosAt(pts, i) < -0.975) { pts.splice(i, 1); changedPts = true; break; }
+  }
+  if (pts.length < 4) return null;
+  const score = (arr) => arr.reduce((a, _, i) => a + Math.abs(cosAt(arr, i)), 0);
+  for (let it = 0; it < 1000; it++) {
+    const motions = pts.map((b, i, arr) => {
+      const n = arr.length, a = arr[(i - 1 + n) % n], c = arr[(i + 1) % n];
+      let p = sub(a, b), q = sub(c, b); const sc = 2 * Math.min(len(p), len(q));
+      p = unit(p); q = unit(q); const dot = p[0] * q[0] + p[1] * q[1];
+      const v = unit([p[0] + q[0], p[1] + q[1]]);
+      return [v[0] * 0.1 * dot * sc, v[1] * 0.1 * dot * sc];
+    });
+    pts = pts.map((pt, i) => [pt[0] + motions[i][0], pt[1] + motions[i][1]]);
+    if (score(pts) < 1e-4 * pts.length) break;
+  }
+  if (score(pts) > 0.05 * pts.length) return null; // shape too odd to square cleanly
+  return pts.map((p) => [lat0 + p[1] / ky, lon0 + p[0] / kx]);
+}
+$("bSquare").onclick = () => {
+  if (!poly || !corners.length) return;
+  const sq = orthogonalize(corners.map((m) => { const p = m.getLatLng(); return [p.lat, p.lng]; }));
+  if (!sq) return toast("Can't square this shape — fix the corners a bit first");
+  corners.forEach((m) => map.removeLayer(m)); corners = []; selected = null;
+  sq.forEach((p) => addCorner(p, corners.length));
+  poly.setLatLngs(sq); renderMids(); showOverlapWarning();
+  toast(`Squared (${sq.length} corners)`);
+};
 $("bReset").onclick = () => { const f = features[idx]; if (f) drawCandidate(f, originalCoords(f)); };
 $("bUndo").onclick = () => {
   const id = undoStack.pop(); if (!id) return toast("Nothing to undo");
