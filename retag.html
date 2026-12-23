@@ -72,7 +72,7 @@
 // Existing landuse=industrial polygons that contain an unmapped-pad petroleum well. One tap adds
 // industrial=wellsite to the existing way (all its other tags and nodes are kept as they are).
 const API = "https://api.openstreetmap.org";
-const SET = new URLSearchParams(location.search).get("set") || "basra";
+const SET = new URLSearchParams(location.search).get("set") || "remaining";
 const DATA = `data/${SET}_retag.json`;
 const STORE = "iwm_retag_v1";
 const BATCH_MAX = 30;

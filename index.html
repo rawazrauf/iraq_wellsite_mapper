@@ -384,7 +384,7 @@ function nextUndecided(from) {
   return -1;
 }
 // ---------------- Overview: browse the whole area to spot wells / pads nobody has mapped ----------------
-// Below z15 a snapshot (wells + pads in OSM on the snapshot date) plus this page's own work; from z15 live OSM data.
+// Below LIVE_ZOOM (14) the whole-Iraq snapshot (data/overview_iraq.json) plus this page's own work; from 14 live OSM data.
 const ADDED_KEY = "iwm_added_v1"; // wells added here: kept as extra candidates until uploaded
 const ovLayer = L.layerGroup(), ovCanvas = L.canvas({ padding: 0.3 });
 const LIVE_ZOOM = 14; // below this the snapshot is drawn (the OSM API refuses larger areas)
@@ -402,16 +402,10 @@ let overview = null, ovTimer = null, liveWells = [], livePadsNow = []; // liveWe
 async function loadOverview() {
   if (overview !== null) return overview;
   overview = { wells: [], pads: [], snapshot: "" };
-  try { // whole-country snapshot first; the per-region files are the fallback
+  try {
     const r = await fetch("data/overview_iraq.json", { cache: "no-cache" });
-    if (r.ok) { const o = await r.json(); Object.assign(overview, o); return overview; }
-  } catch (e) {}
-  for (const r of CONFIG.REGIONS) {
-    try {
-      const o = await (await fetch(`data/overview_${r}.json`, { cache: "no-cache" })).json();
-      overview.wells.push(...o.wells); overview.pads.push(...o.pads); overview.snapshot = o.snapshot;
-    } catch (e) { /* region without a snapshot yet */ }
-  }
+    if (r.ok) Object.assign(overview, await r.json());
+  } catch (e) { /* no snapshot: zoom in for live data */ }
   return overview;
 }
 async function drawOverview() {

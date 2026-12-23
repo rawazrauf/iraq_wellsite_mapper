@@ -17,7 +17,26 @@ against ~3,200 well nodes. Changesets carry `#IraqWellsiteMapper`.
 - `pilot_results/` — benchmarks and per-region run summaries
 - `data/` — validator queues, retag lists and Overview snapshots
 
-## Validator
-`index.html` (GitHub Pages) opens in **Overview**: the whole country, with wells that have no pad in yellow, to find and add missing wells/pads. The queue shows one proposed pad at a time over Esri/Bing; drag corners to nudge, Accept / Reject / Skip / Undo;
-uploads accepted pads to OSM in changesets of max 30, in geographic order, after a live check for pads mapped since detection.
-Tags: `industrial=wellsite` + `landuse=industrial` only. Input: `data/basra_candidates.geojson` (from the Basra production run).
+## Validator — `index.html`
+Opens in **Overview**: the whole country from a daily-ish snapshot (`data/overview_iraq.json`), wells with no pad in yellow,
+live OSM data from zoom 14. Tap a well (or put the cross on a missing one) → **Add pad / well here**; inside a pad that's
+already mapped it adds just the well.
+
+**Queue** (region menu → Back to queue): one proposed pad at a time over Esri/Bing. Drag corners, tap midpoints to add
+points, **Remove pt**, **Square** (iD-style orthogonalize), **Reset**, magnifier while dragging, live magenta outlines of
+what's already in OSM with overlap warnings. Accept / Reject / Skip / Undo. **Upload** sends accepted pads in changesets of
+max 30 (OSM OAuth2, `write_api`), after a live re-check: >30% overlap with an existing polygon is skipped, a small overlap
+goes back to the queue. Tags: `industrial=wellsite` + `landuse=industrial`, no names.
+
+## Retag — `retag.html`
+Existing small `landuse=industrial` polygons that hold a well: add `industrial=wellsite` (other tags kept), optionally fix
+the outline. Shared nodes are locked; a different `industrial=*` value is only replaced after explicit confirmation.
+Lists: `data/<region>_retag.json`.
+
+## Workflows (all started by committing a trigger file, or by hand in the Actions tab)
+| Workflow | Trigger file | What it does |
+|---|---|---|
+| `run_region.yml` | `run_region.trigger` (region name) | SAM 2 proposals for a region, 4 shards + merge → `data/<region>_candidates.geojson` |
+| `pilot.yml` | `run_pilot.trigger` (`benchmark <set>`) | Benchmark against mapped wellsites |
+| `overview.yml` | `overview.trigger` (`iraq`) | Rebuilds the Overview snapshot (`scripts/make_overview.py`) |
+| `prune.yml` | `prune.trigger` | Removes queue/retag entries already done in OSM (`scripts/prune_done.py`); read-only towards OSM, manual only |

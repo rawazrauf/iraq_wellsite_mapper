@@ -36,7 +36,7 @@ jobs:
       SAM2_BUILD_CUDA: "0"
       PYTHONUNBUFFERED: "1"
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Settings from trigger file ("mode bench_region", e.g. "benchmark krg")
         if: ${{ !inputs.mode }}
@@ -44,7 +44,7 @@ jobs:
           read -r M R < run_pilot.trigger || true
           [ -n "$M" ] && echo "PILOT_MODE=$M" >> "$GITHUB_ENV"
           [ -n "$R" ] && echo "BENCH_REGION=$R" >> "$GITHUB_ENV"
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.11"
 

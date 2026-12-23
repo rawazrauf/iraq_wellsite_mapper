@@ -33,11 +33,11 @@ jobs:
       SAM2_BUILD_CUDA: "0"
       PYTHONUNBUFFERED: "1"
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Region from trigger file
         if: ${{ !inputs.region }}
         run: echo "REGION=$(tr -d '[:space:]' < run_region.trigger)" >> "$GITHUB_ENV"
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.11"
       - name: Install CPU PyTorch + samgeo (SAM 2)
@@ -57,7 +57,7 @@ jobs:
           mkdir -p out
           cp pilot_outputs/candidates.geojson pilot_outputs/pilot_summary.csv out/ 2>/dev/null || true
           cp shard_log.txt out/
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         if: always()
         with:
           name: shard-${{ matrix.shard }}
@@ -68,11 +68,11 @@ jobs:
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Region from trigger file
         run: echo "REGION=${{ inputs.region }}" >> "$GITHUB_ENV"; [ -n "${{ inputs.region }}" ] || echo "REGION=$(tr -d '[:space:]' < run_region.trigger)" >> "$GITHUB_ENV"
       - run: pip install shapely
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v6
         with:
           path: shards
       - name: Merge shards into the validator input
