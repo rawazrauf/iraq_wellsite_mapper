@@ -1,6 +1,6 @@
 name: Backup wells and wellsites
 
-# Start: commit anything to backup.trigger, or run it from the Actions tab. Manual only (no schedule).
+# Runs by itself on the 1st of every month (03:17 UTC). Also: commit anything to backup.trigger, or run it from the Actions tab.
 # Writes data/export/ only: GeoJSON, FlatGeobuf and GeoParquet of every oil well and wellsite in Iraq,
 # plus CHANGES.md listing what was added, edited or deleted since the previous backup.
 on:
@@ -8,6 +8,8 @@ on:
     branches: [main]
     paths:
       - "backup.trigger"
+  schedule:
+    - cron: "17 3 1 * *"
   workflow_dispatch:
 
 permissions:
